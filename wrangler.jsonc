@@ -5,5 +5,7 @@
     // Only the public/ folder is served, so config files stay private.
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by the dashboard's `npx wrangler preview` command for PR previews.
+  "previews": {}
 }
