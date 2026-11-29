@@ -2,6 +2,8 @@
   "name": "thejunglegrind-site",
   "compatibility_date": "2026-11-29",
   "assets": {
-    "directory": "."
+    // Only the public/ folder is served, so config files stay private.
+    "directory": "./public",
+    "not_found_handling": "404-page"
   }
 }
