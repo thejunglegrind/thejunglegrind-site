@@ -69,6 +69,42 @@
       ]
     },
     {
+      "@type": [
+        "SportsActivityLocation",
+        "ExerciseGym"
+      ],
+      "@id": "https://thejunglegrind.com/join#gym",
+      "name": "The Jungle Grind With Zac",
+      "url": "https://thejunglegrind.com/join",
+      "image": "https://thejunglegrind.com/img/logo-640.webp",
+      "description": "Grappling gym run by Zac Crush in Banlung, Ratanakiri Province, Cambodia.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Banlung",
+        "addressRegion": "Ratanakiri",
+        "addressCountry": "KH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.7428125,
+        "longitude": 106.9898125
+      },
+      "hasMap": "https://maps.app.goo.gl/r5eHmy2g8nYfKHrb9",
+      "founder": {
+        "@id": "https://thejunglegrind.com/about-zac#zac"
+      },
+      "parentOrganization": {
+        "@id": "https://thejunglegrind.com/#org"
+      },
+      "sameAs": [
+        "https://maps.app.goo.gl/r5eHmy2g8nYfKHrb9",
+        "https://www.youtube.com/@TheJungleGrindWithZac",
+        "https://www.instagram.com/thejunglegrindwithzac/",
+        "https://www.tiktok.com/@thejunglegrindwithzac",
+        "https://www.facebook.com/thejunglegrindwithzac/"
+      ]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://thejunglegrind.com/#site",
       "url": "https://thejunglegrind.com/",
@@ -101,6 +137,7 @@
         <a href="/#fighters">Fighters</a>
         <a href="/videos">Videos</a>
         <a href="/about-zac">About Zac</a>
+        <a href="/join">Join The Grind</a>
       </nav>
       <a class="btn btn-primary header-cta" href="https://www.youtube.com/@TheJungleGrindWithZac?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
     </div>
@@ -179,7 +216,24 @@
       </div>
     </section>
 
-    <section id="watch">
+    <section id="train">
+      <div class="wrap grid-2">
+        <div>
+          <span class="eyebrow">Train with us</span>
+          <h2 class="bubble">Join the grind</h2>
+          <p class="muted">The gym is in Banlung, Ratanakiri. Want to train with Zac and the team? Find us on the map and send Zac a message.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/join">Join The Grind</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=13.7428125,106.9898125" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=13.7428125,106.9898125&z=15&output=embed" title="Map: The Jungle Grind gym in Banlung, Cambodia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="watch" class="alt">
       <div class="wrap">
         <span class="eyebrow">Watch &amp; Follow</span>
         <h2 class="bubble">Follow the grind</h2>
@@ -203,6 +257,7 @@
           <a href="/videos">Videos</a>
           <a href="/about-zac">About Zac</a>
           <a href="/faq">FAQ</a>
+          <a href="/join">Join The Grind</a>
         </nav>
       </div>
       <nav class="socials" aria-label="The Jungle Grind on social media">
