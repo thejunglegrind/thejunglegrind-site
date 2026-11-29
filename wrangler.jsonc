@@ -1,7 +1,15 @@
 {
   "name": "thejunglegrind-site",
   "compatibility_date": "2026-11-29",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "."
-  }
+    // Only the public/ folder is served, so config files stay private.
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Static files are served directly; only the API hits the Worker.
+    "run_worker_first": ["/api/*"]
+  },
+  // Required by the dashboard's `npx wrangler preview` command for PR previews.
+  "previews": {}
 }
