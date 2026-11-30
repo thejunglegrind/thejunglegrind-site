@@ -38,12 +38,12 @@ p { margin: 0 0 16px; }
 .muted { color: var(--muted); }
 
 /* Logo-style lettering: sky-blue gradient with dark outline */
+/* Solid fill on purpose: gradient text (background-clip:text) rendered black in Safari. */
 .bubble {
-  background: linear-gradient(180deg, var(--sky-2) 0%, var(--sky) 45%, var(--sky-deep) 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
+  color: var(--sky);
   -webkit-text-stroke: 1.5px #06241a;
-  filter: drop-shadow(0 4px 0 #06241a);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 #06241a;
 }
 .sun-text { color: var(--sun-2); }
 .eyebrow {
@@ -224,3 +224,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .join { max-width: 860px; }
 .join .map { aspect-ratio: 16 / 10; }
 @media (max-width: 560px) { .join .map, .map { aspect-ratio: 1 / 1; } }
+
+/* Two-line headings: blue bubble line on top, yellow line underneath. Each line never wraps.
+   Spans stay inline (split by <br>): Safari drops the gradient text fill on block-level spans. */
+.two-line > span { white-space: nowrap; }
