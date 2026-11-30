@@ -225,6 +225,6 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .join .map { aspect-ratio: 16 / 10; }
 @media (max-width: 560px) { .join .map, .map { aspect-ratio: 1 / 1; } }
 
-/* Two-line headings: blue bubble line on top, yellow line underneath. Each line never wraps. */
-.two-line > span { display: block; white-space: nowrap; }
-.two-line > .sun-text { margin-top: 0.04em; }
+/* Two-line headings: blue bubble line on top, yellow line underneath. Each line never wraps.
+   Spans stay inline (split by <br>): Safari drops the gradient text fill on block-level spans. */
+.two-line > span { white-space: nowrap; }
