@@ -216,6 +216,11 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .faq-list .answer { padding: 0 22px 20px; color: var(--muted); }
 .faq-list .answer p:last-child { margin-bottom: 0; }
 .faq-list .answer a { color: var(--sky-2); }
+.faq-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; max-width: 860px; }
+.faq-jump a { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font-weight: 800; font-size: 0.9rem; text-decoration: none; }
+.faq-jump a:hover { border-color: var(--sky); color: var(--sky); }
+.faq-group { margin-top: 56px; scroll-margin-top: 90px; }
+.faq-group h2 { margin-bottom: 24px; }
 .faq-cta { margin-top: 40px; max-width: 860px; background: var(--bg-2); border: 2px dashed var(--line); border-radius: 18px; padding: 24px; }
 
 /* Map + Join */
