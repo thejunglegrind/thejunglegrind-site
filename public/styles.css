@@ -233,3 +233,16 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 /* Two-line headings: blue bubble line on top, yellow line underneath. Each line never wraps.
    Spans stay inline (split by <br>): Safari drops the gradient text fill on block-level spans. */
 .two-line > span { white-space: nowrap; }
+
+/* Gym page */
+.gym-photo { justify-self: center; width: min(360px, 80vw); aspect-ratio: 2 / 3; object-fit: cover; border-radius: 24px; border: 3px solid var(--sun); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.gym-hero .cta-row { margin-top: 8px; }
+.disciplines { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 30px; }
+@media (min-width: 760px) { .disciplines { grid-template-columns: repeat(3, 1fr); } }
+.discipline { background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 18px; padding: 24px; }
+.discipline:nth-child(2) { border-top-color: var(--sky); }
+.discipline:nth-child(3) { border-top-color: var(--hibiscus); }
+.discipline h3 { color: var(--sun-2); margin-bottom: 10px; }
+.discipline p { margin: 0; }
+.schedule { background: var(--card); border: 2px dashed var(--line); border-radius: 20px; padding: 26px; }
+.schedule h3 { color: var(--sky); }
