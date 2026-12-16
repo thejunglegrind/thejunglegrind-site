@@ -287,33 +287,24 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .contact-list { grid-template-columns: 1fr; }
 @media (min-width: 560px) { .contact-list { grid-template-columns: repeat(2, 1fr); } }
 
-/* MMA practice schedule */
-.practice-days { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
-@media (min-width: 560px) { .practice-days { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .practice-days { grid-template-columns: repeat(3, 1fr); } }
-.practice-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--sky); border-radius: 16px; padding: 14px 16px; min-width: 0; }
+/* MMA practice schedule
+   Cards stack their content vertically at every width so long session names wrap
+   instead of pushing the card wider. Grid tracks use minmax(0, …) so content can never
+   force a column wider than the viewport. */
+.practice-days { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.practice-day { display: flex; flex-direction: column; gap: 14px; min-width: 0; background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--sky); border-radius: 16px; padding: 18px; }
 .practice-day:nth-child(odd) { border-left-color: var(--leaf); }
-.practice-day > time { display: flex; flex-direction: column; line-height: 1.15; }
-.practice-day .dow { font-family: var(--display); font-size: clamp(1.25rem, 6vw, 1.45rem); color: var(--sky); }
+.practice-day > time { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; line-height: 1.2; }
+.practice-day .dow { font-family: var(--display); font-size: 1.5rem; color: var(--sky); }
 .practice-day .date { font-weight: 800; color: var(--muted); }
-.practice-day .times { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
-.practice-day .times li { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; min-width: 6.4em; text-align: center; font-weight: 800; color: var(--sun-2); white-space: nowrap; }
 .practice-day.is-today { border-color: var(--sun); border-left-color: var(--sun); box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.2); }
-.practice-day.is-today .date::after { content: "Today"; margin-left: 8px; vertical-align: middle; font-family: Nunito, system-ui, sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--hibiscus); color: #fff; padding: 3px 8px; border-radius: 999px; }
-.practice-empty { margin-top: 20px; }
-.practice-day .tbd { font-weight: 800; font-size: 0.9rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+.practice-day.is-today .date::after { content: "Today"; display: inline-block; margin-left: 8px; vertical-align: 2px; font-size: 0.7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--hibiscus); color: #fff; padding: 3px 8px; border-radius: 999px; line-height: 1.2; }
+.practice-day .times { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.practice-day .times li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 44px; padding: 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.practice-day .times time { flex: none; font-weight: 800; font-size: 1rem; color: var(--sun-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.practice-day .times .type { min-width: 0; text-align: right; font-size: 0.75rem; font-weight: 800; letter-spacing: .06em; line-height: 1.3; text-transform: uppercase; color: var(--sky-2); overflow-wrap: anywhere; }
 .practice-day.is-tbd { border-style: dashed; border-left-style: solid; border-left-color: var(--line); background: transparent; }
 .practice-day.is-tbd .dow { color: var(--muted); }
-.practice-day .times li { display: flex; flex-direction: column; align-items: center; line-height: 1.25; border-radius: 14px; padding: 6px 12px; }
-.practice-day .times .type { font-size: 0.72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--sky-2); }
-@media (max-width: 400px) {
-  .practice-day:not(.is-tbd) { flex-wrap: wrap; }
-  .practice-day .times { flex-direction: row; width: 100%; }
-  .practice-day .times li { flex: 1; padding: 6px 8px; }
-  .practice-day .times .type { font-size: 0.66rem; letter-spacing: .03em; }
-}
-@media (max-width: 400px) {
-  .practice-day .times { display: grid; grid-template-columns: 1fr 1fr; }
-  .practice-day .times li { white-space: normal; text-align: center; }
-}
-.practice-day .times { align-items: stretch; }
+.practice-day .tbd { align-self: flex-start; font-weight: 800; font-size: 0.9rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 999px; padding: 6px 14px; }
+.practice-empty { margin-top: 20px; }
