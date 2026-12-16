@@ -283,8 +283,9 @@
       <div class="wrap">
         <span class="eyebrow">Practice schedule · Cambodia time</span>
         <h2 class="two-line"><span class="bubble">Train</span><br><span class="sun-text">this week.</span></h2>
-        <p class="muted" style="max-width:680px">Times are confirmed two days ahead. Later days are <strong style="color:var(--ink)">to be determined</strong>, so check back here. Visiting? Message Zac before your first session.</p>
-        <!-- To update: confirmed day = <ul class="times"> row, one <li> per session with its <span class="type">; unconfirmed day = class "is-tbd" + <span class="tbd">. Past days hide themselves (Cambodia time). -->
+        <p class="lede-sm">Confirmed times for today and tomorrow. Later days are set closer to the date, so check back here. Visiting? Message Zac before your first session.</p>
+        <!-- To update: a confirmed day goes in .practice-days with one <li> per session (time + <span class="type">).
+             A day without times goes in .later-days as a TBD row. Past days hide themselves (Cambodia time). -->
         <ol class="practice-days">
           <li class="practice-day" data-date="2026-12-16">
             <time datetime="2026-12-16"><span class="dow">Wednesday</span><span class="date">16 Dec</span></time>
@@ -294,27 +295,17 @@
             <time datetime="2026-12-17"><span class="dow">Thursday</span><span class="date">17 Dec</span></time>
             <ul class="times"><li><time datetime="2026-12-17T09:00+07:00">9:00 AM</time><span class="type">Grappling / MMA</span></li><li><time datetime="2026-12-17T18:00+07:00">6:00 PM</time><span class="type">Grappling / MMA</span></li></ul>
           </li>
-          <li class="practice-day is-tbd" data-date="2026-12-18">
-            <time datetime="2026-12-18"><span class="dow">Friday</span><span class="date">18 Dec</span></time>
-            <span class="tbd">To be determined</span>
-          </li>
-          <li class="practice-day is-tbd" data-date="2026-12-19">
-            <time datetime="2026-12-19"><span class="dow">Saturday</span><span class="date">19 Dec</span></time>
-            <span class="tbd">To be determined</span>
-          </li>
-          <li class="practice-day is-tbd" data-date="2026-12-20">
-            <time datetime="2026-12-20"><span class="dow">Sunday</span><span class="date">20 Dec</span></time>
-            <span class="tbd">To be determined</span>
-          </li>
-          <li class="practice-day is-tbd" data-date="2026-12-21">
-            <time datetime="2026-12-21"><span class="dow">Monday</span><span class="date">21 Dec</span></time>
-            <span class="tbd">To be determined</span>
-          </li>
-          <li class="practice-day is-tbd" data-date="2026-12-22">
-            <time datetime="2026-12-22"><span class="dow">Tuesday</span><span class="date">22 Dec</span></time>
-            <span class="tbd">To be determined</span>
-          </li>
         </ol>
+        <div class="practice-later">
+          <h3 class="later-title">Later this week <span>Times to be determined</span></h3>
+          <ol class="later-days">
+          <li class="practice-day is-tbd" data-date="2026-12-18"><time datetime="2026-12-18"><span class="dow">Friday</span> <span class="date">18 Dec</span></time><abbr class="tbd" title="To be determined">TBD</abbr></li>
+          <li class="practice-day is-tbd" data-date="2026-12-19"><time datetime="2026-12-19"><span class="dow">Saturday</span> <span class="date">19 Dec</span></time><abbr class="tbd" title="To be determined">TBD</abbr></li>
+          <li class="practice-day is-tbd" data-date="2026-12-20"><time datetime="2026-12-20"><span class="dow">Sunday</span> <span class="date">20 Dec</span></time><abbr class="tbd" title="To be determined">TBD</abbr></li>
+          <li class="practice-day is-tbd" data-date="2026-12-21"><time datetime="2026-12-21"><span class="dow">Monday</span> <span class="date">21 Dec</span></time><abbr class="tbd" title="To be determined">TBD</abbr></li>
+          <li class="practice-day is-tbd" data-date="2026-12-22"><time datetime="2026-12-22"><span class="dow">Tuesday</span> <span class="date">22 Dec</span></time><abbr class="tbd" title="To be determined">TBD</abbr></li>
+          </ol>
+        </div>
         <p class="muted practice-empty" hidden>New dates coming soon. Message Zac for this week's practice times.</p>
       </div>
     </section>
@@ -470,6 +461,7 @@
         if (d.dataset.date === today) d.classList.add('is-today');
         left++;
       });
+      if (!document.querySelector('.later-days .practice-day')) document.querySelector('.practice-later').hidden = true;
       if (!left) document.querySelector('.practice-empty').hidden = false;
     })();
   </script>
