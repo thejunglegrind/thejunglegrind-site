@@ -301,3 +301,6 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .practice-day.is-today { border-color: var(--sun); border-left-color: var(--sun); box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.2); }
 .practice-day.is-today .date::after { content: "Today"; margin-left: 8px; vertical-align: middle; font-family: Nunito, system-ui, sans-serif; font-size: 0.7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--hibiscus); color: #fff; padding: 3px 8px; border-radius: 999px; }
 .practice-empty { margin-top: 20px; }
+.practice-day .tbd { font-weight: 800; font-size: 0.9rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+.practice-day.is-tbd { border-style: dashed; border-left-style: solid; border-left-color: var(--line); background: transparent; }
+.practice-day.is-tbd .dow { color: var(--muted); }
