@@ -312,3 +312,8 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
   .practice-day .times li { flex: 1; padding: 6px 8px; }
   .practice-day .times .type { font-size: 0.66rem; letter-spacing: .03em; }
 }
+@media (max-width: 400px) {
+  .practice-day .times { display: grid; grid-template-columns: 1fr 1fr; }
+  .practice-day .times li { white-space: normal; text-align: center; }
+}
+.practice-day .times { align-items: stretch; }
