@@ -279,7 +279,44 @@
       </div>
     </section>
 
-    <section class="alt">
+
+    <section id="schedule" class="alt">
+      <div class="wrap">
+        <span class="eyebrow">Practice schedule · Cambodia time</span>
+        <h2 class="two-line"><span class="bubble">Train</span><br><span class="sun-text">this week.</span></h2>
+        <p class="muted" style="max-width:680px">Practice is every day, twice a day: <strong style="color:var(--ink)">9:00 AM</strong> and <strong style="color:var(--ink)">5:30 PM</strong>. Visiting? Message Zac before your first session.</p>
+        <!-- To update: add or change <li class="practice-day" data-date="YYYY-MM-DD"> rows below. Past days hide themselves (Cambodia time). -->
+        <ol class="practice-days">
+          <li class="practice-day" data-date="2026-12-16">
+            <time datetime="2026-12-16"><span class="dow">Wednesday</span><span class="date">16 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-16T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-16T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+          <li class="practice-day" data-date="2026-12-17">
+            <time datetime="2026-12-17"><span class="dow">Thursday</span><span class="date">17 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-17T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-17T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+          <li class="practice-day" data-date="2026-12-18">
+            <time datetime="2026-12-18"><span class="dow">Friday</span><span class="date">18 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-18T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-18T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+          <li class="practice-day" data-date="2026-12-19">
+            <time datetime="2026-12-19"><span class="dow">Saturday</span><span class="date">19 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-19T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-19T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+          <li class="practice-day" data-date="2026-12-20">
+            <time datetime="2026-12-20"><span class="dow">Sunday</span><span class="date">20 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-20T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-20T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+          <li class="practice-day" data-date="2026-12-21">
+            <time datetime="2026-12-21"><span class="dow">Monday</span><span class="date">21 Dec</span></time>
+            <ul class="times"><li><time datetime="2026-12-21T09:00+07:00">9:00 AM</time></li><li><time datetime="2026-12-21T17:30+07:00">5:30 PM</time></li></ul>
+          </li>
+        </ol>
+        <p class="muted practice-empty" hidden>New dates coming soon. Message Zac for this week's practice times.</p>
+      </div>
+    </section>
+
+    <section>
       <div class="wrap">
         <span class="eyebrow">What we train</span>
         <h2 class="two-line"><span class="bubble">Grappling</span><br><span class="sun-text">first.</span></h2>
@@ -302,7 +339,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="alt">
       <div class="wrap grid-2">
         <div>
           <span class="eyebrow">Who trains here</span>
@@ -318,7 +355,7 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section>
       <div class="wrap grid-2">
         <div>
           <span class="eyebrow">Head coach</span>
@@ -333,8 +370,7 @@
         </div>
         <div class="schedule">
           <h3>Schedule &amp; sign up</h3>
-          <!-- TODO(Zac): replace with real class days/times once confirmed. Don't guess. -->
-          <p class="muted">Class times change with the season and the fight calendar. Message Zac for this week's schedule and to sign up.</p>
+          <p class="muted">Practice runs every day at 9:00 AM and 5:30 PM. See <a href="#schedule" style="color:var(--sky-2)">this week's dates</a>. Message Zac to sign up.</p>
           <p class="muted"><strong style="color:var(--ink)">Local Cambodian athletes:</strong> free.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%20want%20to%20sign%20up%20to%20train%20at%20Jungle%20Grind%20MMA.%20Dates%3A%20%0AExperience%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Sign up</a>
@@ -345,7 +381,7 @@
       </div>
     </section>
 
-    <section id="location">
+    <section id="location" class="alt">
       <div class="wrap join">
         <span class="eyebrow">Location</span>
         <h2 class="two-line"><span class="bubble">Find</span><br><span class="sun-text">the gym.</span></h2>
@@ -361,7 +397,7 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section>
       <div class="wrap">
         <span class="eyebrow">Gym FAQ</span>
         <h2 class="two-line"><span class="bubble">Before</span><br><span class="sun-text">you train.</span></h2>
@@ -422,6 +458,19 @@
     </div>
   </footer>
 
+  <script>
+    // Hide practice days that are already over in Cambodia (UTC+7).
+    (function () {
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Phnom_Penh' }).format(new Date());
+      var days = document.querySelectorAll('.practice-day'), left = 0;
+      days.forEach(function (d) {
+        if (d.dataset.date < today) { d.remove(); return; }
+        if (d.dataset.date === today) d.classList.add('is-today');
+        left++;
+      });
+      if (!left) document.querySelector('.practice-empty').hidden = false;
+    })();
+  </script>
   <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
