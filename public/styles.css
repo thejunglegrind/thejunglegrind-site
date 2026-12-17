@@ -321,3 +321,5 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .later-days .practice-day.is-today > time::after { display: none; }
 .tbd { flex: none; font-size: 0.75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-decoration: none; cursor: help; }
 .practice-empty { margin-top: 24px; }
+.practice-day .times li.no-class { display: block; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.practice-day .times li.no-class::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; border-radius: 50%; background: var(--hibiscus); }
