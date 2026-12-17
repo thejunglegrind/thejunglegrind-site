@@ -323,3 +323,28 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .practice-empty { margin-top: 24px; }
 .practice-day .times li.no-class { display: block; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
 .practice-day .times li.no-class::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; border-radius: 50%; background: var(--hibiscus); }
+
+/* Adventures waitlist form */
+.waitlist-grid { align-items: start; }
+.waitlist-form { background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 20px; padding: 24px; display: grid; gap: 14px; min-width: 0; scroll-margin-top: 90px; }
+.waitlist-form .field { display: grid; gap: 6px; min-width: 0; }
+.waitlist-form .field-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.waitlist-form label { font-weight: 800; font-size: 0.92rem; }
+.waitlist-form .opt { font-weight: 600; color: var(--muted); }
+.waitlist-form input, .waitlist-form select, .waitlist-form textarea {
+  width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px;
+}
+.waitlist-form textarea { resize: vertical; }
+.waitlist-form input:focus, .waitlist-form select:focus, .waitlist-form textarea:focus { outline: none; border-color: var(--sky); }
+.waitlist-form ::placeholder { color: var(--muted); opacity: .7; }
+.waitlist-form .field-hint { margin: -6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.waitlist-form button { justify-self: start; }
+.waitlist-form button[disabled] { opacity: .6; cursor: wait; }
+.waitlist-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 0; font-weight: 800; min-height: 1.2em; }
+.form-status.ok { color: var(--leaf); }
+.form-status.err { color: var(--hibiscus); }
+.waitlist-form button { font: inherit; font-weight: 800; }
+#waitlist { scroll-margin-top: 72px; }
+@media (max-width: 760px) { #waitlist { scroll-margin-top: 150px; } }
