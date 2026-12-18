@@ -238,54 +238,16 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .gym-photo { justify-self: center; width: min(360px, 80vw); aspect-ratio: 2 / 3; object-fit: cover; border-radius: 24px; border: 3px solid var(--sun); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
 .gym-hero .cta-row { margin-top: 8px; }
 .disciplines { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 30px; }
-@media (min-width: 760px) { .disciplines { grid-template-columns: repeat(3, 1fr); } }
+.disciplines { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.discipline { min-width: 0; }
 .discipline { background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 18px; padding: 24px; }
 .discipline:nth-child(2) { border-top-color: var(--sky); }
 .discipline:nth-child(3) { border-top-color: var(--hibiscus); }
+.discipline:nth-child(4) { border-top-color: var(--leaf); }
 .discipline h3 { color: var(--sun-2); margin-bottom: 10px; }
 .discipline p { margin: 0; }
 .schedule { background: var(--card); border: 2px dashed var(--line); border-radius: 20px; padding: 26px; }
 .schedule h3 { color: var(--sky); }
-
-/* Adventures page */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.adv-h1 { font-size: clamp(2.6rem, 9vw, 5.4rem); }
-.adv-badges { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
-.adv-badges li { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font-weight: 800; font-size: 0.85rem; }
-.packages { display: grid; gap: 24px; grid-template-columns: 1fr; margin-top: 34px; }
-@media (min-width: 900px) { .packages { grid-template-columns: repeat(2, 1fr); } .package.featured { grid-column: 1 / -1; grid-template-columns: 0.8fr 1.2fr; } .package.featured img { aspect-ratio: auto; height: 100%; } }
-.package { display: grid; grid-template-columns: 1fr; background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sky); border-radius: 20px; overflow: hidden; scroll-margin-top: 90px; }
-.package:nth-child(2) { border-top-color: var(--hibiscus); }
-.package.featured { border-top-color: var(--sun); }
-.package img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 35%; }
-.package .body { padding: 24px; display: flex; flex-direction: column; }
-.package .body > .btn, .package .body > .cta-row { margin-top: auto; align-self: flex-start; }
-.package .tag { align-self: flex-start; background: var(--hibiscus); color: #fff; font-weight: 800; font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 14px; }
-.package h3 { font-size: clamp(1.9rem, 5vw, 2.4rem); margin-bottom: 8px; }
-.package h4 { margin: 6px 0 10px; font-size: 0.82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-2); }
-.package .small { margin-bottom: 22px; }
-.price { font-weight: 800; color: var(--muted); }
-.price strong { font-family: var(--display); font-weight: 400; font-size: 2.4rem; color: var(--sun-2); margin-right: 4px; }
-.price span { display: block; font-size: 0.92rem; }
-.ticks { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
-.ticks li { padding-left: 26px; position: relative; color: var(--muted); }
-.ticks li::before { content: "🌴"; position: absolute; left: 0; font-size: 0.9rem; }
-.ticks strong { color: var(--ink); }
-.days { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
-@media (min-width: 760px) { .days { grid-template-columns: repeat(2, 1fr); } }
-.days li { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--sun); border-radius: 14px; padding: 16px 20px; }
-.days li:nth-child(n+3) { border-left-color: var(--sky); }
-.days li:nth-child(n+6) { border-left-color: var(--leaf); }
-.days strong { display: block; margin-bottom: 4px; }
-.table-scroll { overflow-x: auto; margin-top: 26px; border-radius: 16px; border: 2px solid var(--line); }
-.compare { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.95rem; }
-.compare th, .compare td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-.compare thead th { background: var(--card-2); font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--sun-2); }
-.compare tbody th { color: var(--ink); font-weight: 800; }
-.compare td { color: var(--muted); }
-.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
-.contact-list { grid-template-columns: 1fr; }
-@media (min-width: 560px) { .contact-list { grid-template-columns: repeat(2, 1fr); } }
 
 /* MMA practice schedule
    Spacing on a 4/8px rhythm. Grid tracks use min(100%, …) so content can never force a
@@ -324,27 +286,20 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .practice-day .times li.no-class { display: block; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
 .practice-day .times li.no-class::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: 1px; border-radius: 50%; background: var(--hibiscus); }
 
-/* Adventures waitlist form */
-.waitlist-grid { align-items: start; }
-.waitlist-form { background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 20px; padding: 24px; display: grid; gap: 14px; min-width: 0; scroll-margin-top: 90px; }
-.waitlist-form .field { display: grid; gap: 6px; min-width: 0; }
-.waitlist-form .field-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
-.waitlist-form label { font-weight: 800; font-size: 0.92rem; }
-.waitlist-form .opt { font-weight: 600; color: var(--muted); }
-.waitlist-form input, .waitlist-form select, .waitlist-form textarea {
-  width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink);
-  background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 11px 13px;
-}
-.waitlist-form textarea { resize: vertical; }
-.waitlist-form input:focus, .waitlist-form select:focus, .waitlist-form textarea:focus { outline: none; border-color: var(--sky); }
-.waitlist-form ::placeholder { color: var(--muted); opacity: .7; }
-.waitlist-form .field-hint { margin: -6px 0 0; font-size: 0.85rem; color: var(--muted); }
-.waitlist-form button { justify-self: start; }
-.waitlist-form button[disabled] { opacity: .6; cursor: wait; }
-.waitlist-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form-status { margin: 0; font-weight: 800; min-height: 1.2em; }
-.form-status.ok { color: var(--leaf); }
-.form-status.err { color: var(--hibiscus); }
-.waitlist-form button { font: inherit; font-weight: 800; }
-#waitlist { scroll-margin-top: 72px; }
-@media (max-width: 760px) { #waitlist { scroll-margin-top: 150px; } }
+/* MMA prices */
+.price-box { margin-top: 32px; background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 20px; padding: 24px; min-width: 0; }
+.price-title { font-size: clamp(1.6rem, 5vw, 2.1rem); color: var(--sun-2); margin-bottom: 20px; }
+.prices { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.price-card { min-width: 0; display: flex; flex-direction: column; gap: 4px; background: var(--card-2); border: 2px solid var(--line); border-radius: 16px; padding: 20px; }
+.price-card.is-featured { border-color: var(--sun); }
+.price-card .plan { font-size: 0.8125rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+.price-card .amount { font-family: var(--display); font-size: 2.75rem; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.price-card .per { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.price-card p { margin: 12px 0 0; font-size: 0.95rem; color: var(--muted); }
+.price-card p strong { color: var(--sun-2); }
+.price-note { margin: 20px 0 20px; color: var(--muted); }
+.price-note strong { color: var(--ink); }
+#prices { scroll-margin-top: 72px; }
+@media (max-width: 760px) { #prices { scroll-margin-top: 150px; } }
+.nobr { white-space: nowrap; }
