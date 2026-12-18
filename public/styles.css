@@ -303,3 +303,6 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 #prices { scroll-margin-top: 72px; }
 @media (max-width: 760px) { #prices { scroll-margin-top: 150px; } }
 .nobr { white-space: nowrap; }
+.price-card p.perk { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 194, 61, 0.12); border: 2px solid var(--sun); color: var(--ink); }
+.price-card p.perk strong { display: block; margin-bottom: 4px; font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sun-2); }
+.price-note strong { color: var(--sun-2); }
