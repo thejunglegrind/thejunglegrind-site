@@ -306,3 +306,28 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .price-card p.perk { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 194, 61, 0.12); border: 2px solid var(--sun); color: var(--ink); }
 .price-card p.perk strong { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: clamp(1.05rem, 4.6vw, 1.3rem); line-height: 1.15; letter-spacing: .01em; color: var(--sun-2); overflow-wrap: anywhere; }
 .price-note strong { color: var(--sun-2); }
+
+/* Showcase package (flagship) */
+.showcase { min-width: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  margin-bottom: 20px; padding: 24px; border-radius: 18px; border: 3px solid var(--sun);
+  background: linear-gradient(135deg, rgba(255, 140, 0, 0.18), rgba(43, 184, 255, 0.10)), var(--card-2); }
+.showcase-main, .showcase-side { min-width: 0; }
+.showcase-tag { display: inline-block; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; background: var(--hibiscus); color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.showcase-title { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.05; color: var(--sun-2); margin: 0 0 12px; }
+.showcase-lede { margin: 0 0 12px; color: var(--ink); }
+.showcase-for { margin: 0; color: var(--muted); font-weight: 700; }
+.showcase-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.showcase-list li { position: relative; padding-left: 28px; color: var(--muted); }
+.showcase-list li::before { content: "★"; position: absolute; left: 0; top: 0; color: var(--sun-2); }
+.showcase-list strong { color: var(--ink); }
+.showcase-price { margin: 0 0 14px; font-family: var(--display); font-size: 1.4rem; color: var(--ink); }
+.showcase .btn { max-width: 100%; }
+@media (max-width: 480px) {
+  .price-box { padding: 16px; }
+  .showcase { padding: 18px 16px; }
+  .showcase-tag { letter-spacing: .08em; }
+  .price-card { padding: 18px 16px; }
+}
+.showcase-apply { margin: 12px 0 0; color: var(--muted); }
+.showcase-apply strong { color: var(--sun-2); }
+.showcase-side .cta-btns, .showcase-side > .btn { margin: 0 8px 8px 0; }
