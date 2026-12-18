@@ -62,7 +62,7 @@ header.site {
 }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 1.45rem; }
-.brand img { width: 44px; height: 44px; border-radius: 50%; }
+.brand img { width: 46px; height: 44px; object-fit: contain; }
 nav.top { display: flex; gap: 6px; font-weight: 800; font-size: 0.95rem; }
 nav.top a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
 nav.top a:hover { color: var(--ink); background: var(--card); }
@@ -308,7 +308,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .price-note strong { color: var(--sun-2); }
 
 /* Showcase package (flagship) */
-.showcase { min-width: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+.showcase { min-width: 0; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr);
   margin-bottom: 20px; padding: 24px; border-radius: 18px; border: 3px solid var(--sun);
   background: linear-gradient(135deg, rgba(255, 140, 0, 0.18), rgba(43, 184, 255, 0.10)), var(--card-2); }
 .showcase-main, .showcase-side { min-width: 0; }
@@ -331,3 +331,16 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .showcase-apply { margin: 12px 0 0; color: var(--muted); }
 .showcase-apply strong { color: var(--sun-2); }
 .showcase-side .cta-btns, .showcase-side > .btn { margin: 0 8px 8px 0; }
+.showcase-video { min-width: 0; margin: 0; display: grid; justify-items: center; gap: 8px; align-content: start; }
+.tt-frame { width: 100%; max-width: 325px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; border: 2px solid var(--line); background: #000; }
+.tt-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.showcase-video figcaption a { color: var(--sky-2); font-weight: 800; font-size: 0.9rem; }
+@media (min-width: 860px) {
+  .showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 325px); column-gap: 40px; }
+  .showcase-main { grid-column: 1; grid-row: 1; }
+  .showcase-side { grid-column: 1; grid-row: 2; }
+  .showcase-video { grid-column: 2; grid-row: 1 / span 2; }
+}
+.showcase-price { display: grid; gap: 2px; }
+.showcase-amount { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--sun-2); font-variant-numeric: tabular-nums; }
+.showcase-per { font-family: Nunito, system-ui, sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--muted); }
