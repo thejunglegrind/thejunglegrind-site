@@ -10,15 +10,6 @@
     // Static files are served directly; only the API hits the Worker.
     "run_worker_first": ["/api/*"]
   },
-  // Adventures waitlist: every signup is saved here, so none are lost if email fails.
-  "kv_namespaces": [
-    { "binding": "WAITLIST", "id": "38a5db9e0fc94369aaab61be5d3f2800" }
-  ],
-  // Waitlist notifications. Needs Email Routing on thejunglegrind.com and
-  // thejunglegrind1@gmail.com verified as a destination address.
-  "send_email": [
-    { "name": "WAITLIST_EMAIL", "destination_address": "thejunglegrind1@gmail.com" }
-  ],
   // Required by the dashboard's `npx wrangler preview` command for PR previews.
   "previews": {}
 }
