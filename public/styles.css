@@ -417,3 +417,4 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 }
 .lead-form [hidden] { display: none; }
 .one-line { white-space: nowrap; }
+.route-title { color: var(--sky); font-size: clamp(1.4rem, 4.5vw, 1.8rem); margin: 40px 0 12px; }
