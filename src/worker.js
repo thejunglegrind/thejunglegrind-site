@@ -1,5 +1,8 @@
-// Serves the static site from public/, plus one small API:
-//   GET /api/videos -> latest uploads from the YouTube channel's public RSS feed.
+// Serves the static site from public/, plus a small API:
+//   GET  /api/videos -> latest uploads from the YouTube channel's public RSS feed.
+//   POST /api/subscribe -> newsletter signup. Saves to KV (binding LEADS) as a backup,
+//                          forwards to Kit when the KIT_FORM_ID variable is set, and returns
+//                          the free "Train in Cambodia" guide PDF link. /api/guide is an alias.
 // Cached at the edge for 30 minutes, so new uploads appear on /videos automatically.
 
 const CHANNEL_ID = "UCSsgHh7QJRJZFD9Rp3LqFVQ"; // youtube.com/@TheJungleGrindWithZac
@@ -61,10 +64,70 @@ async function videos(request, ctx) {
   return response;
 }
 
+const GUIDE_PDF = "/guides/train-in-cambodia.pdf";
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+const clip = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+
+async function subscribe(request, env, ctx) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let data;
+  try {
+    const type = request.headers.get("content-type") || "";
+    data = type.includes("application/json")
+      ? await request.json()
+      : Object.fromEntries(await request.formData());
+  } catch {
+    return json({ error: "bad_request" }, 400);
+  }
+  // Honeypot: bots fill the hidden "website" field. Pretend it worked.
+  if (clip(data.website, 200)) return json({ ok: true, download: GUIDE_PDF });
+
+  const email = clip(data.email, 160).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
+
+  const lead = {
+    type: "newsletter",
+    source: "train-in-cambodia-guide",
+    email,
+    name: clip(data.name, 80),
+    level: clip(data.level, 40),
+    page: clip(data.page, 80),
+    country: request.cf?.country || "",
+    at: new Date().toISOString(),
+  };
+  if (env.LEADS) {
+    // One key per email, so repeat downloads don't create duplicates.
+    await env.LEADS.put(`subscriber:${email}`, JSON.stringify(lead), {
+      metadata: { name: lead.name, level: lead.level, country: lead.country, at: lead.at },
+    });
+  }
+  if (env.KIT_FORM_ID) {
+    // Kit (kit.com) public form endpoint. Set KIT_FORM_ID in the Worker's variables to switch it on.
+    const form = new URLSearchParams({ email_address: email });
+    if (lead.name) form.set("fields[first_name]", lead.name);
+    ctx.waitUntil(
+      fetch(`https://app.kit.com/forms/${encodeURIComponent(env.KIT_FORM_ID)}/subscriptions`, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+        body: form,
+      }).catch(() => {})
+    );
+  }
+  return json({ ok: true, download: GUIDE_PDF });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/videos") return videos(request, ctx);
+    if (url.pathname === "/api/subscribe" || url.pathname === "/api/guide") return subscribe(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };
