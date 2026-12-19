@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /guides/
+Disallow: /api/
 
 Sitemap: https://thejunglegrind.com/sitemap.xml
