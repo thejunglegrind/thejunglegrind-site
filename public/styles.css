@@ -416,3 +416,4 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
   .header-cta { padding: 7px 10px; font-size: 0.74rem; }
 }
 .lead-form [hidden] { display: none; }
+.one-line { white-space: nowrap; }
