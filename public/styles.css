@@ -373,8 +373,11 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .cmp tfoot th, .cmp tfoot td { border-top: 2px solid var(--sun); font-weight: 800; color: var(--ink); }
 .cmp a { color: var(--sky-2); }
 @media (max-width: 680px) {
-  .cmp, .cmp tbody, .cmp tfoot, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
-  .cmp caption { display: block; padding: 0 16px 14px; order: 9; }
+  .cmp { display: flex; flex-direction: column; }
+  .cmp tbody, .cmp tfoot, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
+  .cmp tbody { order: 1; }
+  .cmp tfoot { order: 2; }
+  .cmp caption { display: block; order: 3; padding: 14px 16px 16px; border-top: 1px solid var(--line); }
   .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cmp tr { padding: 16px; border-top: 2px solid var(--line); }
   .cmp tbody tr:first-child { border-top: 0; }
