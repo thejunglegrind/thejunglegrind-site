@@ -419,3 +419,40 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 }
 .lead-form [hidden] { display: none; }
 .one-line { white-space: nowrap; }
+
+/* From the US guide: hub fare cards, monthly budget table, time-zone cards */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tiers.hubs span, .tiers.time-zones span { font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
+.tiers.hubs small { margin-top: 6px; }
+.budget-wrap { max-width: 720px; margin: 24px 0; background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sun); border-radius: 20px; padding: 8px clamp(14px, 4vw, 26px); }
+.budget { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.budget th, .budget td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.budget th[scope="row"] { font-weight: 800; color: var(--ink); padding-right: 12px; }
+.budget th[scope="row"] small { display: block; font-weight: 600; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+.budget td { text-align: right; font-weight: 800; color: var(--sun-2); white-space: nowrap; width: 5.2em; padding-left: 8px; }
+.budget thead th { font-size: 0.75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); padding: 10px 0; }
+.budget thead th:not(:first-child) { text-align: right; }
+.budget tfoot th, .budget tfoot td { border-bottom: 0; padding-top: 16px; }
+.budget tfoot th[scope="row"] { font-family: var(--display); font-weight: 400; font-size: 1.3rem; }
+.budget tfoot td { font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--ink); }
+/* Phones: each budget row stacks, item on top, Lean and Comfort side by side with labels. */
+@media (max-width: 520px) {
+  .budget thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .budget tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .budget tfoot tr { border-bottom: 0; }
+  .budget th, .budget td { border-bottom: 0; padding: 0; width: auto; }
+  .budget th[scope="row"] { grid-column: 1 / -1; padding: 0 0 8px; }
+  .budget td { text-align: left; padding-left: 0; display: flex; align-items: baseline; gap: 8px; }
+  .budget td::before { content: attr(data-label); font-family: Nunito, system-ui, sans-serif; font-size: 0.75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
+  .budget tfoot th, .budget tfoot td { padding-top: 0; }
+  .budget tfoot tr { padding-top: 16px; }
+  .budget td, .budget tfoot td { font-size: 1.05rem; }
+  .budget tfoot td { font-size: 1.25rem; min-width: 0; }
+  .budget td::before { flex: none; }
+}
+@media (max-width: 400px) {
+  .budget td { flex-direction: column; align-items: flex-start; gap: 0; }
+  .budget table, .budget tbody, .budget tfoot { min-width: 0; }
+}
+/* Four-card groups sit 2 x 2 from tablet up, so no card is left alone on a row. */
+@media (min-width: 600px) { .tiers.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
