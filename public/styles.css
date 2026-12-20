@@ -347,6 +347,64 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .showcase-amount { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--sun-2); font-variant-numeric: tabular-nums; }
 .showcase-per { font-family: Nunito, system-ui, sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--muted); }
 
+/* Comparison pages: /cambodia-vs-thailand-fight-camp, /cheap-mma-training-camp-asia, /wrestling-bjj-training-vacation.
+   Tables turn into labelled stacks under 680px, so nothing scrolls sideways on a phone. */
+.byline { margin: 18px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.verdict { display: grid; gap: 16px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.verdict-card { min-width: 0; background: var(--card); border: 2px solid var(--line); border-top: 5px solid var(--sky); border-radius: 18px; padding: 24px; }
+.verdict-card.is-us { border-top-color: var(--sun); }
+.verdict-card h3 { font-size: clamp(1.4rem, 4.4vw, 1.7rem); line-height: 1.1; color: var(--sky); margin-bottom: 16px; }
+.verdict-card.is-us h3 { color: var(--sun-2); }
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 28px; color: var(--muted); }
+.ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--leaf); }
+.ticks strong { color: var(--ink); }
+.cmp { width: 100%; max-width: 980px; border-collapse: separate; border-spacing: 0; margin: 28px 0 12px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; font-size: 0.97rem; line-height: 1.45; }
+.cmp caption { caption-side: bottom; text-align: left; padding: 12px 2px 0; font-size: 0.86rem; color: var(--muted); }
+.cmp th, .cmp td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); overflow-wrap: break-word; }
+.cmp thead th { border-top: 0; background: var(--card-2); font-size: 0.78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+.cmp thead th.us { color: var(--sun-2); }
+.cmp tbody th { font-weight: 800; color: var(--ink); }
+.cmp td { color: var(--muted); }
+.cmp .us { background: rgba(255, 194, 61, 0.08); }
+.cmp td.us { color: var(--ink); }
+.cmp .amt { display: block; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cmp small { display: block; font-size: 0.84rem; color: var(--muted); }
+.cmp tfoot th, .cmp tfoot td { border-top: 2px solid var(--sun); font-weight: 800; color: var(--ink); }
+.cmp a { color: var(--sky-2); }
+@media (max-width: 680px) {
+  .cmp { display: flex; flex-direction: column; }
+  .cmp tbody, .cmp tfoot, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
+  .cmp tbody { order: 1; }
+  .cmp tfoot { order: 2; }
+  .cmp caption { display: block; order: 3; padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cmp tr { padding: 16px; border-top: 2px solid var(--line); }
+  .cmp tbody tr:first-child { border-top: 0; }
+  .cmp tbody th, .cmp tfoot th { padding: 0 0 6px; border: 0; font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.15; color: var(--ink); background: none; }
+  .cmp td { padding: 8px 0; border: 0; background: none; }
+  .cmp tfoot th, .cmp tfoot td { border: 0; }
+  .cmp tfoot tr { border-top: 2px solid var(--sun); }
+  .cmp td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+  .cmp td.us::before { color: var(--sun-2); }
+  .cmp .us { background: none; }
+}
+.callout { max-width: 860px; margin: 24px 0 0; padding: 20px 22px; border-radius: 16px; background: rgba(43, 184, 255, 0.08); border: 2px solid var(--sky); color: var(--muted); }
+.callout strong { color: var(--ink); }
+.callout p:last-child { margin-bottom: 0; }
+.callout a { color: var(--sky-2); }
+.callout-title { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: 1.35rem; line-height: 1.15; color: var(--sky-2); }
+.related { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); max-width: 980px; }
+.related a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 20px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); text-decoration: none; }
+.related a:hover { border-color: var(--sky); }
+.related strong { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.15; color: var(--ink); }
+.related span { color: var(--muted); font-size: 0.93rem; }
+.prose .btn-primary { color: #2a1300; }
+.prose .btn-sky { color: #03243f; }
+.prose .btn-ghost { color: var(--ink); }
+.sources ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.sources li { overflow-wrap: anywhere; }
+
 /* Guides: Plan your trip + Train in Cambodia */
 .prose > * { max-width: 860px; }
 .prose a, .guide a:not(.btn), .sources a { color: var(--sky-2); }
