@@ -117,7 +117,9 @@ async function subscribe(request, env, ctx) {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
         body: form,
-      }).catch(() => {})
+      })
+        .then((r) => { if (!r.ok) console.log(`Kit forward failed: HTTP ${r.status}`); })
+        .catch((e) => console.log(`Kit forward error: ${e}`))
     );
   }
   return json({ ok: true, download: GUIDE_PDF });
