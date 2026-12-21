@@ -441,7 +441,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .guide-cover { padding: 56px 0 30px; text-align: center; }
 .guide-cover img { width: 160px; margin: 0 auto 18px; }
 .guide-cover h1 { font-size: clamp(3rem, 10vw, 5rem); }
-.guide-cover .cover-photo { width: min(100%, 420px); aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; margin: 26px auto 0; border-radius: 20px; border: 3px solid var(--sun); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.guide-cover .cover-photo { width: min(100%, 420px); aspect-ratio: 3 / 4; object-fit: cover; object-position: center 45%; margin: 26px auto 0; border-radius: 20px; border: 3px solid var(--sun); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 .guide p, .guide li { color: var(--muted); }
 .guide strong { color: var(--ink); }
 .guide h3 { color: var(--sky); font-size: 1.4rem; margin-top: 8px; }
