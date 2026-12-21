@@ -7,7 +7,7 @@
 - Gym name: Jungle Grind MMA (on Google Maps as "The Jungle Grind With Zac"). Brand and channel: The Jungle Grind.
 - Location: Banlung, capital of Ratanakiri Province, northeast Cambodia. Map: https://maps.app.goo.gl/r5eHmy2g8nYfKHrb9 (13.7428, 106.9898).
 - Disciplines: MMA, no-gi submission grappling, wrestling, Brazilian jiu-jitsu. Grappling-led. Beginners welcome; English-speaking head coach.
-- Head coach: Zac Crush, former NCAA Division I wrestler and professional grappler, 17+ grappling gold medals across Southeast Asia since 2023, former U.S. Army Intelligence Officer, co-founder of the Kun Khmer promotion KF Arena (Phnom Penh), former matchmaker and English commentator for Gods of Martial Arts (GMA). Canonical profile: https://zaccrush.com/
+- Head coach: Zac Crush, former NCAA Division I wrestler and professional grappler, 17+ grappling gold medals across Southeast Asia since 2023, former U.S. Army Intelligence Officer, co-founder of the Kun Khmer promotion KF Arena (Phnom Penh), former matchmaker and English commentator for Gods of Martial Arts (GMA). Canonical profile: https://zaccrush.com/about/ (bios, media kit), full FAQ: https://zaccrush.com/faq/, bookings: https://zaccrush.com/book/
 - Prices for foreign visitors (US dollars): Daily $15. Weekly $90 (includes 1 complimentary private session). Monthly $280 (includes 2 complimentary private sessions). Private session with Zac $35 (includes a free day of training). On weekly and monthly packages, every private session purchased adds an extra day of training.
 - Showcase package "Document Your Journey": $1,000, by application and a short chat with Zac. The athlete is featured on The Jungle Grind's channels, gets an island fight and/or an amateur or pro promotion bout, and a full episode of The Jungle Grind Podcast. Length of stay set per athlete.
 - Local Cambodian athletes train free.
@@ -35,7 +35,7 @@
 ## About
 
 - [BAM BAM](https://thejunglegrind.com/bam-bam): fighter profile, fight record, story and videos of the first Jungle Grind MMA fighter.
-- [About Zac Crush](https://thejunglegrind.com/about-zac): short bio of the founder and head coach. Full profile at https://zaccrush.com/
+- [About Zac Crush](https://thejunglegrind.com/about-zac): short bio of the founder and head coach. Full profile at https://zaccrush.com/about/
 - [Ratanakiri adventures](https://thejunglegrind.com/ratanakiri-adventures): things to do in Ratanakiri for non-fighters. Yeak Laom crater lake, waterfalls, Sesan River motorbike rides, kayaking, outdoor workouts.
 - [Videos](https://thejunglegrind.com/videos): latest episodes from The Jungle Grind YouTube channel.
 
