@@ -27,6 +27,7 @@ PAGES = [
     ("cambodia-vs-thailand-fight-camp.html", "/cambodia-vs-thailand-fight-camp"),
     ("cheap-mma-training-camp-asia.html", "/cheap-mma-training-camp-asia"),
     ("wrestling-bjj-training-vacation.html", "/wrestling-bjj-training-vacation"),
+    ("martial-arts-in-cambodia.html", "/martial-arts-in-cambodia"),
     ("ratanakiri-adventures.html", "/ratanakiri-adventures"),
     ("train-in-cambodia.html", "/train-in-cambodia"),
     ("about-zac.html", "/about-zac"),
