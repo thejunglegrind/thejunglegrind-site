@@ -305,8 +305,6 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 #prices { scroll-margin-top: 72px; }
 @media (max-width: 900px) { #prices { scroll-margin-top: 150px; } }
 .nobr { white-space: nowrap; }
-.price-card p.perk { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 194, 61, 0.12); border: 2px solid var(--sun); color: var(--ink); }
-.price-card p.perk strong { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: clamp(1.05rem, 4.6vw, 1.3rem); line-height: 1.15; letter-spacing: .01em; color: var(--sun-2); overflow-wrap: anywhere; }
 .price-note strong { color: var(--sun-2); }
 
 /* Showcase package (flagship) */
@@ -540,3 +538,10 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .adv-lede { max-width: 720px; }
 .gym-hero .quick-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 @media (min-width: 900px) { .gym-hero .quick-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Price card bonus (weekly / monthly) */
+.price-card p.perk { display: grid; gap: 4px; margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(255, 194, 61, 0.08); border: 1px solid rgba(255, 194, 61, 0.35); border-left: 4px solid var(--sun); }
+.perk-title { font-size: 0.9375rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.perk-num { color: var(--sun-2); }
+.perk-body { font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
