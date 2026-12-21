@@ -441,6 +441,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .guide-cover { padding: 56px 0 30px; text-align: center; }
 .guide-cover img { width: 160px; margin: 0 auto 18px; }
 .guide-cover h1 { font-size: clamp(3rem, 10vw, 5rem); }
+.guide-cover .cover-photo { width: min(100%, 420px); aspect-ratio: 3 / 4; object-fit: cover; object-position: center 45%; margin: 26px auto 0; border-radius: 20px; border: 3px solid var(--sun); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 .guide p, .guide li { color: var(--muted); }
 .guide strong { color: var(--ink); }
 .guide h3 { color: var(--sky); font-size: 1.4rem; margin-top: 8px; }
@@ -456,7 +457,10 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   header.site, footer.site { display: none; }
   .guide section { break-inside: avoid; padding: 14mm 0 6mm; }
-  .guide-cover { break-after: page; padding-top: 120px; }
+  .guide-cover { break-after: page; height: 297mm; padding: 16mm 0 14mm; display: flex; flex-direction: column; align-items: center; }
+  .guide-cover > img:first-child { display: none; }
+  .guide-cover .muted { margin-bottom: 0; }
+  .guide-cover .cover-photo { flex: 1 1 auto; min-height: 0; width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; margin-top: 8mm; box-shadow: none; }
   .guide-actions { display: none; }
 }
 .book-steps { max-width: 860px; }
