@@ -31,6 +31,12 @@ PAGES = [
     ("ratanakiri-adventures.html", "/ratanakiri-adventures"),
     ("train-in-cambodia.html", "/train-in-cambodia"),
     ("about-zac.html", "/about-zac"),
+    ("zac-crush-cambodia.html", "/zac-crush-cambodia"),
+    ("watch/why-zac-crush-built-a-gym-in-cambodia.html", "/watch/why-zac-crush-built-a-gym-in-cambodia"),
+    ("watch/zac-crush-moves-to-ratanakiri.html", "/watch/zac-crush-moves-to-ratanakiri"),
+    ("watch/zac-crush-wrestling-prey-veng.html", "/watch/zac-crush-wrestling-prey-veng"),
+    ("watch/island-fight-koh-rai-cambodia.html", "/watch/island-fight-koh-rai-cambodia"),
+    ("watch/zac-crush-fight-recap-kiri-super-fights.html", "/watch/zac-crush-fight-recap-kiri-super-fights"),
     ("videos.html", "/videos"),
     ("index.html", "/"),
 ]

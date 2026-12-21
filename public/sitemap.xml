@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thejunglegrind.com/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://thejunglegrind.com/videos</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://thejunglegrind.com/bam-bam</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://thejunglegrind.com/about-zac</loc><lastmod>2026-12-21</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://thejunglegrind.com/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://thejunglegrind.com/videos</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://thejunglegrind.com/bam-bam</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://thejunglegrind.com/about-zac</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thejunglegrind.com/faq</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://thejunglegrind.com/mma</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://thejunglegrind.com/plan-your-trip</loc><lastmod>2026-12-21</lastmod></url>
@@ -14,4 +15,61 @@
   <url><loc>https://thejunglegrind.com/cheap-mma-training-camp-asia</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://thejunglegrind.com/wrestling-bjj-training-vacation</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://thejunglegrind.com/martial-arts-in-cambodia</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://thejunglegrind.com/zac-crush-cambodia</loc><lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://thejunglegrind.com/watch/why-zac-crush-built-a-gym-in-cambodia</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://thejunglegrind.com/img/watch/bzrE5JnxpDE.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush: Why We Built an MMA Gym, Cafe &amp; Travel Hub in Remote Cambodia!</video:title>
+      <video:description>Video: Zac Crush shows what The Jungle Grind is building in Banlung, Ratanakiri: an MMA gym, a cafe and a home base for travelers in northeast Cambodia.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bzrE5JnxpDE</video:player_loc>
+      <video:publication_date>2026-12-19T04:02:12+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thejunglegrind.com/watch/zac-crush-moves-to-ratanakiri</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://thejunglegrind.com/img/watch/mHR0lx6k05Y.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush: Thinking About Making a Big Change in Your Life? Do It and Don’t Look Back!</video:title>
+      <video:description>Video: a month after arriving in Banlung with zero friends, Zac Crush explains why he stayed in Ratanakiri, Cambodia to build The Jungle Grind from scratch.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/mHR0lx6k05Y</video:player_loc>
+      <video:publication_date>2026-12-08T13:09:55+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thejunglegrind.com/watch/zac-crush-wrestling-prey-veng</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://thejunglegrind.com/img/watch/LwFBwgP0cFU.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush: Tiger Parents, Grade A Exams &amp; 10 Mins of Grass Wrestling: The Jungle Grind’s Top Fan in Prey Veng</video:title>
+      <video:description>Video: Zac Crush crosses the Mekong to Prey Veng, Cambodia for 10 straight minutes of grass wrestling with The Jungle Grind's top fan, who had never trained a day.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LwFBwgP0cFU</video:player_loc>
+      <video:duration>339</video:duration>
+      <video:publication_date>2026-12-14T01:40:37+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thejunglegrind.com/watch/island-fight-koh-rai-cambodia</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://thejunglegrind.com/img/watch/BRkm3U8KRhk.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush: Kayaking to a Remote Island to Fight a Krav Maga Black Belt! (Filmed by Drone!)</video:title>
+      <video:description>Video: Zac Crush sets up a fight on Koh Rai Island in Cambodia's Se San River: BAM BAM vs a Krav Maga black belt, reached by kayak and filmed by drone.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
+      <video:publication_date>2026-12-17T07:43:05+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://thejunglegrind.com/watch/zac-crush-fight-recap-kiri-super-fights</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://thejunglegrind.com/img/watch/bLT-2HqB4fI.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush: Brutally Honest Post-Fight Recap: Bam Bam’s First Match Didn’t Go to Plan!</video:title>
+      <video:description>Video: coach Zac Crush gives an honest recap of BAM BAM's first grappling match at Kiri Super Fights 6th Edition in Phnom Penh, Cambodia, and what comes next.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bLT-2HqB4fI</video:player_loc>
+      <video:publication_date>2026-12-12T07:26:46+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
