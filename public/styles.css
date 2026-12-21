@@ -519,3 +519,24 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 }
 /* Four-card groups sit 2 x 2 from tablet up, so no card is left alone on a row. */
 @media (min-width: 600px) { .tiers.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Ratanakiri adventures (/ratanakiri-adventures): photo cards for non-fighters.
+   Tracks use min(100%, …) so a card can never be wider than the viewport. */
+.page-hero h1.adv-h1 { font-size: clamp(1.8rem, 10vw, 5rem); }
+.gym-hero .quick-facts { margin-top: 40px; }
+.adv-grid { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.adv-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 2px solid var(--line); border-radius: 20px; }
+.adv-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; }
+.adv-body { min-width: 0; padding: 20px 20px 24px; }
+.adv-tag { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--hibiscus); color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.adv-card h3 { font-size: clamp(1.6rem, 6vw, 1.9rem); line-height: 1.1; color: var(--sun-2); margin-bottom: 10px; }
+.adv-card p { margin: 0; color: var(--muted); }
+.adv-card:nth-child(3n+2) { border-top: 5px solid var(--sky); }
+.adv-card:nth-child(3n+1) { border-top: 5px solid var(--sun); }
+.adv-card:nth-child(3n) { border-top: 5px solid var(--leaf); }
+#adventures .callout { max-width: none; margin-top: 28px; }
+#adventures, #fitness, #plan, #book-adventure { scroll-margin-top: 80px; }
+@media (max-width: 900px) { #adventures, #fitness, #plan, #book-adventure { scroll-margin-top: 150px; } }
+.adv-lede { max-width: 720px; }
+.gym-hero .quick-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+@media (min-width: 900px) { .gym-hero .quick-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
