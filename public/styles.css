@@ -171,6 +171,7 @@ section.alt { background: var(--bg-2); }
 .facts { display: grid; gap: 12px; margin: 26px 0; padding: 0; list-style: none; }
 .facts li { display: flex; gap: 12px; align-items: baseline; }
 .facts li::before { content: "🌴"; }
+.facts a { color: var(--sky-2); }
 .link-list { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 18px; }
 @media (min-width: 560px) { .link-list { grid-template-columns: repeat(3, 1fr); } }
 .link-list a { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); text-decoration: none; font-weight: 800; }
@@ -238,6 +239,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .gym-photo { justify-self: center; width: min(360px, 80vw); aspect-ratio: 2 / 3; object-fit: cover; border-radius: 24px; border: 3px solid var(--sun); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
 /* Team photo under the sign: tall 9:16 portrait, shown whole so the sign and all four people stay in frame. */
 .gym-photo--team { width: min(320px, 76vw); aspect-ratio: 9 / 16; object-position: center top; }
+.gym-photo--poster { width: min(360px, 80vw); aspect-ratio: 4 / 5; }
 .gym-hero .cta-row { margin-top: 8px; }
 .disciplines { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 30px; }
 .disciplines { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
