@@ -131,6 +131,8 @@
   </script>
 </head><body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13 1.8 11.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4Z"/></symbol>
     <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></symbol>
     <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7Z"/></symbol>
@@ -219,7 +221,27 @@
       </div>
     </section>
 
-    <section class="alt" id="about-bam">
+    <section class="alt" id="sponsored-fighters">
+      <div class="wrap grid-2">
+        <div>
+          <span class="eyebrow">Open call</span>
+          <h2 class="two-line"><span class="bubble">Five fighters.</span><br><span class="sun-text">Four spots left.</span></h2>
+          <p>BAM is sponsoring five pro fighters under The Jungle Grind. For a full year, it covers each fighter's food, lodging and travel.</p>
+          <p class="muted">BAM BAM is the first. Zac Crush is looking for four more, and selection is tough. If you think you belong on this team, message Zac with your experience, your record and your weight.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20BAM%20fighter%20sponsorship.%0AName%3A%20%0AFrom%3A%20%0AExperience%20and%20record%3A%20%0AWeight%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp Zac</a>
+            <a class="btn btn-ghost" href="https://t.me/+15406180904" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg> Telegram</a>
+          </div>
+          <p class="small" style="margin-top:18px">Just want to visit and train? See <a href="/mma#prices" style="color:var(--sky-2)">training packages</a>.</p>
+        </div>
+        <ol class="fight-record" aria-label="BAM sponsored fighter spots">
+          <li class="bout"><span class="bout-date">Fighter 1</span><strong><a href="/bam-bam">BAM BAM</a></strong><span class="muted">Banlung, Ratanakiri</span><span class="result is-win">Selected</span></li>
+          <li class="bout is-upcoming"><span class="bout-date">Fighters 2 to 5</span><strong>Could be you</strong><span class="muted">Four spots, tough selection</span><span class="result">Open</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about-bam">
       <div class="wrap narrow">
         <span class="eyebrow">Who they are</span>
         <h2 class="two-line"><span class="bubble">Media,</span><br><span class="sun-text">the Khmer way.</span></h2>
@@ -228,7 +250,7 @@
       </div>
     </section>
 
-    <section id="more">
+    <section class="alt" id="more">
       <div class="wrap">
         <span class="eyebrow">More from BAM</span>
         <h2 class="two-line"><span class="bubble">Watch all</span><br><span class="sun-text">their videos.</span></h2>
@@ -250,7 +272,7 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section>
       <div class="wrap">
         <span class="eyebrow">Be part of it</span>
         <h2 class="two-line"><span class="bubble">See it</span><br><span class="sun-text">for yourself.</span></h2>
