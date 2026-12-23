@@ -8,6 +8,11 @@
     past.querySelector('ol').prepend(e);
     past.hidden = false;
   });
+  var feature = document.querySelector('[data-feature-date]');
+  if (feature && feature.dataset.featureDate < today) {
+    feature.querySelector('.feature-tag').textContent = 'Last fight night';
+    document.getElementById('upcoming').after(feature);
+  }
   var list = document.getElementById('comp-list');
   if (list && !list.children.length) document.querySelector('.comps-empty').hidden = false;
   document.querySelectorAll('.next-comps').forEach(function (box) {
