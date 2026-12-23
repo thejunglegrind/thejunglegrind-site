@@ -39,6 +39,7 @@ PAGES = [
     ("watch/island-fight-koh-horai-cambodia.html", "/watch/island-fight-koh-horai-cambodia"),
     ("watch/zac-crush-fight-recap-kiri-super-fights.html", "/watch/zac-crush-fight-recap-kiri-super-fights"),
     ("bam-media.html", "/bam-media"),
+    ("fightbook-mma.html", "/fightbook-mma"),
     ("videos.html", "/videos"),
     ("index.html", "/"),
 ]
