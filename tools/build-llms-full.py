@@ -21,6 +21,7 @@ SITE = "https://thejunglegrind.com"
 # (404, newsletter archive, the gated guide).
 PAGES = [
     ("mma.html", "/mma"),
+    ("competitions.html", "/competitions"),
     ("faq.html", "/faq"),
     ("plan-your-trip.html", "/plan-your-trip"),
     ("from-the-us.html", "/from-the-us"),

@@ -709,3 +709,28 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: cent
 .foot-partner-links a:hover { color: var(--sky); }
 .foot-partner-links svg { width: 16px; height: 16px; }
 .foot-partner-name:hover { color: var(--sky); }
+
+/* Competition schedule (/competitions) + short lists on / and /mma */
+.comp-title { font-size: clamp(2.7rem, 9vw, 5.4rem) !important; }
+.comps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; max-width: 860px; }
+.comp { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; scroll-margin-top: 90px; }
+@media (min-width: 600px) { .comp { grid-template-columns: 150px minmax(0, 1fr); } }
+@media (max-width: 900px) { .comp, #upcoming, #vietnam-cambodia { scroll-margin-top: 130px; } }
+.comp-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 20px; background: var(--card-2); font-weight: 800; }
+.comp-date strong { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--sun-2); }
+.comp-dow { color: var(--muted); font-size: 0.9rem; }
+@media (min-width: 600px) { .comp-date { flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 12px; } .comp-date strong { font-size: 3.4rem; } }
+.comp-body { min-width: 0; padding: 18px 20px 20px; }
+.comp-body h3 { margin: 4px 0 10px; line-height: 1.1; }
+.comp-body p { margin-bottom: 10px; }
+.comp-body p:last-child { margin-bottom: 0; }
+.comp-place { font-size: 0.92rem; font-weight: 800; color: var(--sky-2); }
+#past-events { margin-top: 44px; }
+#past-events .comp { opacity: .8; }
+.next-comps { margin-top: 34px; }
+.comp.is-tbc .comp-dow { text-align: center; line-height: 1.3; }
+@media (min-width: 600px) { .comp.is-tbc .comp-date strong { font-size: 2.4rem; } }
+.next-comps ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .next-comps ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .next-comps ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.next-comps .bout { align-content: start; }

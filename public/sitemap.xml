@@ -3,6 +3,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://thejunglegrind.com/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thejunglegrind.com/videos</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://thejunglegrind.com/competitions</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://thejunglegrind.com/bam-bam</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thejunglegrind.com/about-zac</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://thejunglegrind.com/faq</loc><lastmod>2026-12-22</lastmod></url>
