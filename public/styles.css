@@ -195,7 +195,7 @@ footer.site .wrap { display: grid; gap: 28px; }
   .btn, .channel, .video-card { transition: none; }
 }
 
-/* Footer links. Markup lives in tools/footer.html; run tools/sync-footer.py after editing it. */
+/* Footer links. Markup lives in tools/footer.html; run node tools/sync-footer.mjs after editing it. */
 .foot-h { margin: 0 0 6px; color: var(--sun-2); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .foot-cols, .foot-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; border-top: 1px solid var(--line); padding-top: 24px; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; }
