@@ -183,7 +183,7 @@
     var msg = document.getElementById('grid-msg');
     var player = document.getElementById('player');
     function fail(text) { msg.textContent = text; msg.hidden = false; }
-    fetch('/api/videos')
+    fetch('/api/videos', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         var vids = (data && data.videos) || [];
