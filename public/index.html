@@ -512,7 +512,7 @@
   // Latest three YouTube uploads.
   (function () {
     var box = document.getElementById('latest');
-    fetch('/api/videos').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
+    fetch('/api/videos', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
       var vids = ((data && data.videos) || []).slice(0, 3);
       if (!vids.length) return;
       vids.forEach(function (v) {

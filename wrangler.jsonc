@@ -10,8 +10,11 @@
     // Static files are served directly; only the API hits the Worker.
     "run_worker_first": ["/api/*"]
   },
+  // Checks YouTube for new uploads every 5 minutes (scheduled() in src/worker.js).
+  "triggers": { "crons": ["*/5 * * * *"] },
   // Newsletter signups (/api/subscribe), backup copy of every signup.
   // Reuses the KV namespace created for the old Adventures waitlist; signups use the "subscriber:" key prefix.
+  // Also holds the latest video list under "videos:latest".
   "kv_namespaces": [
     { "binding": "LEADS", "id": "38a5db9e0fc94369aaab61be5d3f2800" }
   ],
