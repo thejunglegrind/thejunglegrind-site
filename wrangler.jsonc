@@ -2,6 +2,8 @@
   "name": "thejunglegrind-site",
   "compatibility_date": "2026-11-29",
   "main": "src/worker.js",
+  // Runs before every deploy and preview: puts tools/footer.html on every page.
+  "build": { "command": "node tools/sync-footer.mjs" },
   "assets": {
     // Only the public/ folder is served, so config files stay private.
     "directory": "./public",
