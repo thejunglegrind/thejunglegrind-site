@@ -721,14 +721,19 @@ footer.site .wrap { display: grid; gap: 28px; }
 /* Competition schedule (/competitions) + short lists on / and /mma */
 .comp-title { font-size: clamp(2.7rem, 9vw, 5.4rem) !important; }
 .comps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; max-width: 860px; }
-.comp { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; scroll-margin-top: 90px; }
-@media (min-width: 600px) { .comp { grid-template-columns: 150px minmax(0, 1fr); } }
+.comp { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; scroll-margin-top: 90px; }
+@media (min-width: 600px) { .comp { grid-template-columns: 150px minmax(0, 1fr) auto; } }
 @media (max-width: 900px) { .comp, #upcoming, #vietnam-cambodia { scroll-margin-top: 130px; } }
 .comp-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 20px; background: var(--card-2); font-weight: 800; }
 .comp-date strong { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--sun-2); }
 .comp-dow { color: var(--muted); font-size: 0.9rem; }
 @media (min-width: 600px) { .comp-date { flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px 12px; } .comp-date strong { font-size: 3.4rem; } }
 .comp-body { min-width: 0; padding: 18px 20px 20px; }
+/* Each promotion's own logo: beside the date on phones, right of the text on wider screens. */
+.comp-logo { width: 108px; height: 72px; object-fit: cover; margin: 10px; border-radius: 10px; align-self: center; }
+@media (max-width: 599px) { .comp-date, .comp-body { grid-column: 1 / -1; } .comp-date { grid-row: 1; align-content: center; padding-right: 138px; } .comp-logo { grid-column: 2; grid-row: 1; } .comps .comp.is-tbc .comp-dow { text-align: left; } }
+@media (min-width: 600px) { .comp-logo { grid-column: 3; grid-row: 1; width: 168px; height: 112px; margin: 20px 20px 20px 0; align-self: start; } .comp-body { grid-column: 2; grid-row: 1; } }
+@media (min-width: 600px) and (max-width: 759px) { .comp-logo { width: 120px; height: 80px; } }
 .comp-body h3 { margin: 4px 0 10px; line-height: 1.1; }
 .comp-body p { margin-bottom: 10px; }
 .comp-body p:last-child { margin-bottom: 0; }
