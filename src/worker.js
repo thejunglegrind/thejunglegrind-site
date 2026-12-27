@@ -6,6 +6,22 @@
 //   POST /api/subscribe -> newsletter signup. Saves to KV (binding LEADS) as a backup,
 //                          forwards to Kit when the KIT_FORM_ID variable is set, and returns
 //                          the free "Train in Cambodia" guide PDF link. /api/guide is an alias.
+//   GET/POST /api/predict -> "Who wins?" for Bam Bam's fight. Votes are counted in the Predictions Durable Object.
+//                          A name, Facebook or Instagram page is optional, never shown on the site, and copied to KV
+//                          under "prediction:" so Zac can read them next to the "subscriber:" keys.
+//                          After the fight set PREDICT.result (only when Zac says).
+
+import { DurableObject } from "cloudflare:workers";
+
+const PREDICT = {
+  fight: "road-to-vortex-2026-12-28",
+  picks: ["bambam", "varantak"],
+  how: ["ko", "sub", "dec"],
+  closes: Date.parse("2026-12-28T19:30:00+07:00"), // first fight of the night, Phnom Penh time
+  result: null, // e.g. { winner: "bambam", how: "sub" }
+};
+// zaccrush.com shows the same game and shares the same count.
+const PREDICT_ORIGINS = /^https:\/\/(www\.)?(zaccrush\.com|thejunglegrind\.com)$/;
 
 const CHANNEL_ID = "UCSsgHh7QJRJZFD9Rp3LqFVQ"; // youtube.com/@TheJungleGrindWithZac
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
@@ -151,11 +167,105 @@ async function subscribe(request, env, ctx) {
   return json({ ok: true, download: GUIDE_PDF });
 }
 
+// One object holds every vote for a fight, so the count is exact.
+export class Predictions extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.recent = new Map(); // hashed address -> [count, window start], in memory only
+    ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS picks (id TEXT PRIMARY KEY, pick TEXT NOT NULL, how TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', facebook TEXT NOT NULL DEFAULT '', instagram TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)"
+    );
+  }
+  counts() {
+    const out = Object.fromEntries(PREDICT.picks.map((p) => [p, { total: 0, ko: 0, sub: 0, dec: 0 }]));
+    for (const r of this.ctx.storage.sql.exec("SELECT pick, how, COUNT(*) AS n FROM picks GROUP BY pick, how")) {
+      if (!out[r.pick]) continue;
+      out[r.pick].total += r.n;
+      if (r.how) out[r.pick][r.how] += r.n;
+    }
+    return out;
+  }
+  // Generous on purpose: a whole arena can share one address.
+  tooMany(who) {
+    const now = Date.now();
+    const [n, since] = this.recent.get(who) || [0, now];
+    if (this.recent.size > 5000) this.recent.clear();
+    this.recent.set(who, now - since > 3600e3 ? [1, now] : [n + 1, since]);
+    return now - since <= 3600e3 && n >= 600;
+  }
+  vote(v, who) {
+    const sql = this.ctx.storage.sql;
+    const old = sql.exec("SELECT * FROM picks WHERE id = ?", v.id).toArray()[0];
+    if (!old && this.tooMany(who)) return null;
+    const row = { ...old, ...Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined)) };
+    if (old && v.pick && v.pick !== old.pick && v.how === undefined) row.how = "";
+    sql.exec(
+      "INSERT OR REPLACE INTO picks (id, pick, how, name, facebook, instagram, country, lang, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      row.id, row.pick, row.how || "", row.name || "", row.facebook || "", row.instagram || "", row.country || "", row.lang || "", old?.at || new Date().toISOString()
+    );
+    return { counts: this.counts(), row };
+  }
+}
+
+async function predict(request, env, ctx) {
+  const origin = request.headers.get("origin") || "";
+  const reply = (body, status = 200) => {
+    const res = json(body, status);
+    if (PREDICT_ORIGINS.test(origin)) res.headers.set("access-control-allow-origin", origin);
+    res.headers.set("vary", "origin");
+    return res;
+  };
+  if (request.method === "OPTIONS") {
+    const res = new Response(null, { status: 204 });
+    if (PREDICT_ORIGINS.test(origin)) {
+      res.headers.set("access-control-allow-origin", origin);
+      res.headers.set("access-control-allow-methods", "GET, POST");
+      res.headers.set("access-control-allow-headers", "content-type");
+      res.headers.set("access-control-max-age", "86400");
+    }
+    return res;
+  }
+  const box = env.PREDICTIONS.get(env.PREDICTIONS.idFromName(PREDICT.fight));
+  const open = !PREDICT.result && Date.now() < PREDICT.closes;
+  const state = (counts) => ({ counts, open, closes: PREDICT.closes, result: PREDICT.result });
+  if (request.method === "GET") return reply(state(await box.counts()));
+  if (request.method !== "POST") return reply({ error: "method_not_allowed" }, 405);
+  if (!open) return reply({ ...state(await box.counts()), error: "closed" }, 409);
+
+  let d;
+  try {
+    d = await request.json();
+  } catch {
+    return reply({ error: "bad_request" }, 400);
+  }
+  if (clip(d?.website, 200)) return reply(state(await box.counts())); // bots fill the hidden field
+  const id = clip(d?.id, 40);
+  if (!/^[a-z0-9-]{16,40}$/i.test(id) || !PREDICT.picks.includes(d.pick)) return reply({ error: "bad_request" }, 400);
+  if (d.how !== undefined && d.how !== "" && !PREDICT.how.includes(d.how)) return reply({ error: "bad_request" }, 400);
+  const text = (v, n) => (typeof v === "string" ? clip(v.replace(/[\u0000-\u001f<>]/g, " "), n) : undefined);
+  const vote = {
+    id, pick: d.pick, how: d.how, name: text(d.name, 60), facebook: text(d.facebook, 120), instagram: text(d.instagram, 120),
+    country: request.cf?.country || "", lang: d.lang === "km" ? "km" : "en",
+  };
+  const done = await box.vote(vote, request.headers.get("cf-connecting-ip") || "");
+  if (!done) return reply({ error: "slow_down" }, 429);
+  const r = done.row;
+  if (env.LEADS && (vote.name || vote.facebook || vote.instagram)) {
+    const lead = { fight: PREDICT.fight, pick: r.pick, how: r.how || "", name: r.name || "", facebook: r.facebook || "", instagram: r.instagram || "", country: r.country, at: new Date().toISOString() };
+    ctx.waitUntil(
+      env.LEADS.put(`prediction:${PREDICT.fight}:${id}`, JSON.stringify(lead), { metadata: { name: lead.name, pick: lead.pick, how: lead.how } })
+        .catch((e) => console.log(`Saving prediction failed: ${e}`))
+    );
+  }
+  return reply(state(done.counts));
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/videos") return videos(env, ctx);
     if (url.pathname === "/api/subscribe" || url.pathname === "/api/guide") return subscribe(request, env, ctx);
+    if (url.pathname === "/api/predict") return predict(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
   async scheduled(event, env, ctx) {

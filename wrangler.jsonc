@@ -20,6 +20,9 @@
   "kv_namespaces": [
     { "binding": "LEADS", "id": "38a5db9e0fc94369aaab61be5d3f2800" }
   ],
+  // "Who wins?" votes (/api/predict). Named votes are also copied to LEADS under "prediction:".
+  "durable_objects": { "bindings": [{ "name": "PREDICTIONS", "class_name": "Predictions" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Predictions"] }],
   // Kit (kit.com) form that /api/subscribe forwards signups to. Public ID, not a secret.
   // 10355909 = Zac's "Train in Cambodia guide" landing page (Kit landing pages share the form ID space).
   "vars": { "KIT_FORM_ID": "10355909" },
