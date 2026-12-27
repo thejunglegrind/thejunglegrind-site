@@ -657,6 +657,7 @@ footer.site .wrap { display: grid; gap: 28px; }
 .poster figcaption { margin-top: 10px; text-align: center; }
 .shorts { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
 @media (min-width: 900px) { .shorts { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .shorts.shorts-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; } }
 .short-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .15s ease, transform .15s ease; }
 .short-card:hover { border-color: var(--sun); transform: translateY(-3px); }
 .short-card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }

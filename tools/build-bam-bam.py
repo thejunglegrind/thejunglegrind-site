@@ -194,8 +194,9 @@ def build(km):
         <span class="eyebrow">{L("Watch", "មើល")}</span>
         {two(L("The road", "ផ្លូវដែលគាត់"), L("so far.", "បានដើរ។"))}
         <p class="muted" style="max-width:680px">{L("Newest first. Tap one and it plays right here.", "ថ្មីបំផុតមុនគេ។ ចុចមួយ វានឹងចាក់នៅទីនេះ។")}</p>
-        <div class="shorts">
+        <div class="shorts shorts-7">
 {nl.join(yt(i, f"{e(s)} ·&nbsp;{d(n, 0)}", t) for i, s, n, t in [
+    ("nACpicLzPs4", "Ratanakiri", 27, L("There Are More of Us Coming", "នៅមានពួកយើងមកទៀត")),
     ("YYQDNzWUKZU", L("His road", "ផ្លូវរបស់គាត់"), 25, L("Coconut Farmer to Pro MMA Fighter in Under 2 Months", "ពីកសិករដូង ទៅអ្នកប្រយុទ្ធ MMA ក្នុងរយៈពេលមិនដល់ ២ ខែ")),
     ("XPTmuAVczN4", L("The Tampuon", "ជនជាតិទំពួន"), 25, L("From Kachon Krom to MPL Arena: What This Debut Means", "ពីកាចូនក្រោម ទៅ MPL Arena៖ អត្ថន័យនៃការប្រកួតនេះ")),
     ("2xo4qQam8m4", L("Thank you", "អរគុណ"), 23, L("Thanks ChanReach! We’re on the Road to Vortex", "អរគុណ ChanReach! យើងនៅលើផ្លូវទៅ Vortex")),
@@ -246,7 +247,8 @@ def build(km):
     # ------------------------------------------------------------------ data for search engines
     vids = [("acvMGlEuY7U", "He Brought a Crossbow to the Weigh-In | BAM BAM, Road to Vortex", "BAM BAM walks into the Road to Vortex weigh-in in Phnom Penh in traditional dress with a crossbow and faces off with Varantak Chanreach.", "2026-12-27", "PT23S"),
             ("MDIFkahJ2N4", "Road to Vortex Weigh-In: Phnom Penh Gets Ready for Nine MMA Fights", "The weigh-in for the nine MMA fights of Road to Vortex in Phnom Penh, Cambodia.", "2026-12-27", "PT42S"),
-            ("RXg2d72mgSg", "Seven Weeks Ago He Couldn’t Swim", "Zac Crush on how far BAM BAM has come in the water in seven weeks, at Yeak Laom lake in Ratanakiri.", "2026-12-27", "PT31S")]
+            ("RXg2d72mgSg", "Seven Weeks Ago He Couldn’t Swim", "Zac Crush on how far BAM BAM has come in the water in seven weeks, at Yeak Laom lake in Ratanakiri.", "2026-12-27", "PT31S"),
+            ("nACpicLzPs4", "There Are More of Us Coming | Bam Bam and the Fighters of Ratanakiri", "In Khmer: BAM BAM came from Ratanakiri to Phnom Penh to fight, and more fighters from the province are on their way.", "2026-12-27", "PT38S")]
     old = (PUB / "bam-bam.html").read_text()
     data = json.loads(re.search(r'application/ld\+json">(.*?)</script>', old, re.S).group(1)) if not km else json.loads(EN["ld"])
     graph = [g for g in data["@graph"] if g["@type"] != "VideoObject"]
