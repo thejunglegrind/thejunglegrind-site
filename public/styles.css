@@ -883,3 +883,28 @@ html:lang(km) body { font-family: "Kantumruy Pro", Nunito, "Khmer OS", "Noto San
 html:lang(km) main :is(h1, h2, h3, .bb-res b, .bb-corner strong, .bb-made b, .pk h3, .pk-man .n) { line-height: 1.45; letter-spacing: 0; }
 html:lang(km) .bubble { -webkit-text-stroke: 0; text-shadow: none; } html:lang(km) .eyebrow, html:lang(km) .short-card small { letter-spacing: 0; text-transform: none; }
 html:lang(km) .two-line > span { white-space: normal; } html:lang(km) .btn { line-height: 1.5; }
+
+/* ---------- Clean look (Zac, Dec 28, 2026: "text is not easily readable, make it more simple and not as cluttered. cleaner ok", no emoji graphics) ----------
+   Bigger plain text, one heading colour, no labels above headings, flat cards. */
+html { font-size: 106.25%; }
+body { line-height: 1.65; }
+.muted, .path-body, .channel span, .hero p.lead, nav.top a, .foot-col a, .foot-partner-links a { color: #e2ede2; }
+.bubble { color: var(--ink); -webkit-text-stroke: 0; text-shadow: none; }
+section:not(.hero) .sun-text { color: var(--ink); }
+main section:not(.hero, .page-hero) .eyebrow { display: none; }
+.eyebrow { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.eyebrow::before { content: none; }
+.path-tag, .mini-prices .plan, .mini-title span, .fighter .tag, .showcase-tag, .adv-tag, .foot-col h2, .foot-col h3 { letter-spacing: 0; text-transform: none; font-size: 1rem; }
+.path-body, .path em, .mini-prices .perk-line, .channel span, .channel em, .video-card strong { font-size: 1rem; }
+.facts li::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--sun-2); align-self: center; }
+.path a, .mini-prices, .next-practice, .stat-list li, .channel, .fighter, .video-card { border: 0; border-radius: 14px; }
+.fighter.next { border: 1px solid var(--line); }
+.hero { background: var(--bg); padding: clamp(28px, 5vw, 64px) 0 clamp(48px, 7vw, 80px); }
+.page-hero { background: var(--bg-2); }
+.leaf-edge { display: none; }
+.hero-pic { position: relative; margin: 0; }
+.hero-team { width: 100%; border-radius: 18px; }
+.hero-badge { position: absolute; left: -26px; bottom: -26px; width: clamp(110px, 13vw, 170px); height: auto; }
+@media (max-width: 899px) { .hero-pic { order: -1; } .hero-team { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 8%; } .hero-badge { left: auto; right: 10px; bottom: 10px; width: 92px; } }
+.hero-pic + *, .fighters + h3 { min-width: 0; }
+.showcase-list li::before { content: ""; width: 9px; height: 9px; top: .62em; border-radius: 50%; background: var(--sun-2); }
