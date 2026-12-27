@@ -7,8 +7,11 @@
 //                          forwards to Kit when the KIT_FORM_ID variable is set, and returns
 //                          the free "Train in Cambodia" guide PDF link. /api/guide is an alias.
 //   GET/POST /api/predict -> "Who wins?" for Bam Bam's fight. Votes are counted in the Predictions Durable Object.
-//                          A name, Facebook or Instagram page is optional, never shown on the site, and copied to KV
-//                          under "prediction:" so Zac can read them next to the "subscriber:" keys.
+//                          A name, Facebook or Instagram page is optional and copied to KV under "prediction:" so Zac can
+//                          read them next to the "subscriber:" keys. None of that is ever shown.
+//                          The wall (?wall=1, zaccrush.com/road-to-vortex/#picks) shows only people who asked to be on it:
+//                          the name and place they typed there, their pick, and one of the ready-made lines. Never a page,
+//                          a country or the id. They can take themselves off, and Zac can take anybody off (WALL_KEY).
 //                          After the fight set PREDICT.result (only when Zac says).
 
 import { DurableObject } from "cloudflare:workers";
@@ -21,6 +24,13 @@ const PREDICT = {
   result: null, // e.g. { winner: "bambam", how: "sub" }
 };
 // zaccrush.com shows the same game and shares the same count.
+// Ready-made lines for the wall. The words, in English and Khmer, are in predict.js.
+const WALL_LINES = ["stand", "heart", "first", "loud", "coco", "bow", "team", "sorry"];
+// SHA-256 of the key in Zac's private link. The key itself is only in his link, never in this repo.
+const WALL_KEY = "ba8de1ae2193755af6d60d34478a128e5cffe1be225c5bd570c77ebb48706770";
+const LINKY = /https?:|www\.|\.(?:com|net|org|vn|kh|io|ru|xyz|top|shop|me)\b|[{}\\@]/i;
+// Whole words only, and never "Porn": it is a common Khmer name.
+const RUDE = /(?<![\p{L}])(fuck\p{L}*|motherfuck\p{L}*|(?:bull)?shits?|shitty|cunts?|bitch(?:es|y)?|assholes?|dicks?|pussy|nigg(?:er|a)s?|fag(?:got)?s?|retard(?:s|ed)?|whores?|sluts?|rap(?:e[ds]?|ists?|ing)|casinos?|viagra|địt|đụ|lồn|cặc|đéo|đĩ|đcm|đkm|vcl|clgt)(?![\p{L}])|ចុយ|ក្ដរ|ក្តរ|សំផឹង/iu;
 const PREDICT_ORIGINS = /^https:\/\/(www\.)?(zaccrush\.com|thejunglegrind\.com)$/;
 
 const CHANNEL_ID = "UCSsgHh7QJRJZFD9Rp3LqFVQ"; // youtube.com/@TheJungleGrindWithZac
@@ -175,7 +185,26 @@ export class Predictions extends DurableObject {
     ctx.storage.sql.exec(
       "CREATE TABLE IF NOT EXISTS picks (id TEXT PRIMARY KEY, pick TEXT NOT NULL, how TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '', facebook TEXT NOT NULL DEFAULT '', instagram TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', at TEXT NOT NULL)"
     );
+    // Only people who pressed "Put me on the wall". pub is what the page sees; id is the phone's own secret and never leaves here.
+    ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS wall (id TEXT PRIMARY KEY, pub TEXT NOT NULL UNIQUE, name TEXT NOT NULL, place TEXT NOT NULL DEFAULT '', line TEXT NOT NULL DEFAULT '', off INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)"
+    );
   }
+  wall() {
+    return this.ctx.storage.sql
+      .exec("SELECT w.pub, w.name, w.place, w.line, w.at, p.pick, p.how FROM wall w JOIN picks p ON p.id = w.id WHERE w.off = 0 ORDER BY w.at DESC LIMIT 500")
+      .toArray();
+  }
+  putOnWall(id, w) {
+    const sql = this.ctx.storage.sql;
+    const old = sql.exec("SELECT * FROM wall WHERE id = ?", id).toArray()[0];
+    const pub = old?.pub || crypto.randomUUID().slice(0, 8);
+    sql.exec("INSERT OR REPLACE INTO wall (id, pub, name, place, line, off, at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      id, pub, w.name, w.place, w.line, old?.off || 0, old?.at || new Date().toISOString());
+    return pub;
+  }
+  leaveWall(id) { this.ctx.storage.sql.exec("DELETE FROM wall WHERE id = ? AND off = 0", id); return this.wall(); }
+  takeDown(pub) { this.ctx.storage.sql.exec("UPDATE wall SET off = 1 WHERE pub = ?", pub); return this.wall(); }
   counts() {
     const out = Object.fromEntries(PREDICT.picks.map((p) => [p, { total: 0, ko: 0, sub: 0, dec: 0 }]));
     for (const r of this.ctx.storage.sql.exec("SELECT pick, how, COUNT(*) AS n FROM picks GROUP BY pick, how")) {
@@ -228,9 +257,11 @@ async function predict(request, env, ctx) {
   const box = env.PREDICTIONS.get(env.PREDICTIONS.idFromName(PREDICT.fight));
   const open = !PREDICT.result && Date.now() < PREDICT.closes;
   const state = (counts) => ({ counts, open, closes: PREDICT.closes, result: PREDICT.result });
-  if (request.method === "GET") return reply(state(await box.counts()));
+  if (request.method === "GET") {
+    const counts = state(await box.counts());
+    return reply(new URL(request.url).searchParams.has("wall") ? { ...counts, wall: await box.wall() } : counts);
+  }
   if (request.method !== "POST") return reply({ error: "method_not_allowed" }, 405);
-  if (!open) return reply({ ...state(await box.counts()), error: "closed" }, 409);
 
   let d;
   try {
@@ -238,11 +269,29 @@ async function predict(request, env, ctx) {
   } catch {
     return reply({ error: "bad_request" }, 400);
   }
+  // Coming off the wall works after the fight too.
+  if (d?.down !== undefined) {
+    const given = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(d.key || "")));
+    if ([...new Uint8Array(given)].map((x) => x.toString(16).padStart(2, "0")).join("") !== WALL_KEY) return reply({ error: "not_you" }, 403);
+    return reply({ ...state(await box.counts()), wall: d.down ? await box.takeDown(clip(String(d.down), 8)) : await box.wall() });
+  }
+  if (d?.wall === false && /^[a-z0-9-]{16,40}$/i.test(clip(d.id, 40))) return reply({ ...state(await box.counts()), wall: await box.leaveWall(clip(d.id, 40)) });
+  if (!open) return reply({ ...state(await box.counts()), error: "closed" }, 409);
   if (clip(d?.website, 200)) return reply(state(await box.counts())); // bots fill the hidden field
   const id = clip(d?.id, 40);
   if (!/^[a-z0-9-]{16,40}$/i.test(id) || !PREDICT.picks.includes(d.pick)) return reply({ error: "bad_request" }, 400);
   if (d.how !== undefined && d.how !== "" && !PREDICT.how.includes(d.how)) return reply({ error: "bad_request" }, 400);
   const text = (v, n) => (typeof v === "string" ? clip(v.replace(/[\u0000-\u001f<>]/g, " "), n) : undefined);
+  let onWall;
+  if (d.wall && typeof d.wall === "object") {
+    const tidy = (v) => String(v ?? "").normalize("NFC").replace(/[\p{Cc}\p{Zl}\p{Zp}\u200e\u200f\u202a-\u202e\u2066-\u2069<>]/gu, "").replace(/\s+/g, " ").trim();
+    const name = tidy(d.wall.name), place = tidy(d.wall.place);
+    const bad = (v, max) => v.length > max || LINKY.test(v) || RUDE.test(v) || /\p{Nd}{5}/u.test(v);
+    if (!/\p{L}/u.test(name) || bad(name, 30)) return reply({ error: "name" }, 422);
+    if (place && (!/\p{L}/u.test(place) || bad(place, 30))) return reply({ error: "place" }, 422);
+    onWall = { name, place, line: WALL_LINES.includes(d.wall.line) ? d.wall.line : "" };
+    if (d.name === undefined) d.name = name;
+  }
   const vote = {
     id, pick: d.pick, how: d.how, name: text(d.name, 60), facebook: text(d.facebook, 120), instagram: text(d.instagram, 120),
     country: request.cf?.country || "", lang: d.lang === "km" ? "km" : "en",
@@ -257,7 +306,9 @@ async function predict(request, env, ctx) {
         .catch((e) => console.log(`Saving prediction failed: ${e}`))
     );
   }
-  return reply(state(done.counts));
+  if (!onWall) return reply(state(done.counts));
+  const pub = await box.putOnWall(id, onWall);
+  return reply({ ...state(done.counts), pub, wall: await box.wall() });
 }
 
 export default {
