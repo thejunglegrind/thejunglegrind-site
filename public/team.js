@@ -6,7 +6,9 @@
   var ONE = { comp: 'Competition', camp: 'Camp or trip', task: 'Deadline', merch: 'Merch', away: 'Travel or holiday' };
   var STATUS = { fixed: 'Fixed', plan: 'Our plan, can still move', tbc: 'Exact date to come' };
   var WHO = { zac: 'Zac', brett: 'Brett', staff: 'Staff' };
+  var LISTS = { train: 'Training', camp: 'Camp packages, January 15 to 30', room: 'Rooms', extra: 'Extras' };
   var WRONG = {
+    name: 'Say what it is.', price: 'Give it a price.', grp: 'Pick a list.',
     title: 'Give it a name.', first: 'Pick the first day.', last: 'The last day has to be on or after the first day, and within a year.',
     time: 'That time doesn’t look right.', link: 'A link has to start with https://', kind: 'Pick a kind.', status: 'Say how sure it is.'
   };
@@ -15,8 +17,8 @@
     get: function (k) { try { return localStorage.getItem('tc-' + k) || ''; } catch (e) { return ''; } },
     set: function (k, v) { try { v ? localStorage.setItem('tc-' + k, v) : localStorage.removeItem('tc-' + k); } catch (e) { /* private mode */ } }
   };
-  var state = { dates: [], gone: [], off: {}, who: '', view: keep.get('view') === 'list' ? 'list' : 'month', month: '', day: '' };
-  var key = keep.get('key'), editing = null, toastTimer, seen = '';
+  var state = { dates: [], gone: [], off: {}, who: '', prices: [], view: ['list', 'prices'].indexOf(keep.get('view')) > -1 ? keep.get('view') : 'month', month: '', day: '' };
+  var key = keep.get('key'), editing = null, pricing = null, toastTimer, seen = '';
 
   // Days are plain "2027-01-15" text; sums are done in UTC so no time zone can move them.
   var ms = function (d) { return Date.parse(d + 'T00:00:00Z'); };
@@ -68,8 +70,8 @@
       return r.json().then(function (d) {
         if (r.status === 403) { lock('That link doesn’t open the calendar. Ask Zac for the newest one.'); throw new Error('locked'); }
         if (d.dates) {
-          state.dates = d.dates; state.gone = d.gone;
-          var now = JSON.stringify(d.dates) + today();
+          state.dates = d.dates; state.gone = d.gone; state.prices = d.prices;
+          var now = JSON.stringify([d.dates, d.prices]) + today();
           if (now !== seen) { seen = now; draw(); }
         }
         return d;
@@ -78,17 +80,17 @@
   }
   function change(body, done, undo) {
     return ask(body).then(function (d) {
-      if (d.error) toast(d.error === 'gone' ? 'Somebody removed that date.' : 'That didn’t save. Try again.');
+      if (d.error) toast(d.error === 'gone' ? 'Somebody already removed that.' : 'That didn’t save. Try again.');
       else toast(done, undo);
     }).catch(offline);
   }
   function offline(e) { if (e.message !== 'locked') toast('No connection, so nothing was saved. Try again.'); }
 
   function lock(why) {
-    key = ''; keep.set('key', ''); state.dates = []; state.gone = []; seen = '';
+    key = ''; keep.set('key', ''); state.dates = []; state.gone = []; state.prices = []; seen = '';
     document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     $('cal').hidden = $('add').hidden = true;
-    ['next', 'weeks', 'day', 'list'].forEach(function (id) { $(id).replaceChildren(); });
+    ['next', 'weeks', 'day', 'list', 'prices'].forEach(function (id) { $(id).replaceChildren(); });
     $('lock').hidden = false;
     if (why) $('lock-why').textContent = why;
   }
@@ -117,9 +119,11 @@
   var isPast = function (e) { return e.last < today(); };
   function draw() {
     if (!state.month) { state.month = today().slice(0, 7); state.day = today(); }
-    drawNext(); drawKinds(); drawMonth(); drawDay(); drawList(); drawBin();
+    drawNext(); drawKinds(); drawMonth(); drawDay(); drawList(); drawBin(); drawPrices();
     $('month-view').hidden = state.view !== 'month';
     $('list-view').hidden = state.view !== 'list';
+    $('prices-view').hidden = state.view !== 'prices';
+    $('kinds').hidden = document.querySelector('.tc-who').hidden = document.querySelector('.tc-key').hidden = state.view === 'prices';
     document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === state.view)); });
   }
   function drawNext() {
@@ -219,6 +223,48 @@
     ul.replaceChildren.apply(ul, state.gone.map(function (e) {
       return el('li', {}, [el('span', { textContent: e.title + ', ' + span(e) }), el('button', { type: 'button', class: 'tc-btn', textContent: 'Put back', on: function () { putBack(e); } })]);
     }));
+  }
+
+  function drawPrices() {
+    var out = [];
+    Object.keys(LISTS).forEach(function (g) {
+      var list = state.prices.filter(function (p) { return p.grp === g; });
+      if (!list.length) return;
+      out.push(el('h3', { textContent: LISTS[g] }), el('div', {}, list.map(function (p) {
+        return el('button', { type: 'button', class: 'tc-price', on: function () { editPrice(p); } }, [
+          el('strong', { textContent: p.name }), el('b', { textContent: p.price }),
+          p.note ? el('small', { textContent: p.note }) : el('small'), !p.sure && el('i', { textContent: 'Not agreed yet' })
+        ]);
+      })));
+    });
+    $('prices').replaceChildren.apply($('prices'), out.length ? out : [el('p', { textContent: 'No prices yet.' })]);
+  }
+  function editPrice(p) {
+    var f = $('price').querySelector('form');
+    pricing = p; f.reset();
+    $('price-title').textContent = p ? 'Change this price' : 'Add a price';
+    ['name', 'price', 'note'].forEach(function (k) { f.elements[k].value = p ? p[k] : ''; });
+    f.elements.grp.value = p ? p.grp : 'room'; f.elements.sure.checked = !!(p && p.sure);
+    f.querySelector('.tc-wrong').hidden = true; f.querySelector('[data-remove]').hidden = !p;
+    $('price').showModal();
+  }
+  function savePrice(ev) {
+    ev.preventDefault();
+    var f = ev.target, wrong = f.querySelector('.tc-wrong'), go = f.querySelector('[type=submit]'), x = f.elements;
+    var say = function (text) { wrong.textContent = text; wrong.hidden = false; };
+    if (go.disabled) return;
+    go.disabled = true;
+    ask({ act: 'price', id: pricing ? pricing.id : '', rev: pricing ? pricing.rev : 0, price: { grp: x.grp.value, name: x.name.value, price: x.price.value, sure: x.sure.checked, note: x.note.value } }).then(function (d) {
+      if (d.box) { say(WRONG[d.box]); x[d.box].focus(); return; }
+      if (d.error === 'changed') {
+        pricing = state.prices.filter(function (p) { return p.id === pricing.id; })[0] || pricing;
+        say((pricing.by || 'Somebody') + ' changed this price while you had it open. Save again to use yours, or cancel to keep theirs.');
+        return;
+      }
+      if (d.error) { say(d.error === 'gone' ? 'Somebody removed this price.' : 'That didn’t save. Try again.'); return; }
+      $('price').close(); toast('Saved.');
+    }).catch(function (e) { if (e.message !== 'locked') say('No connection, so it isn’t saved yet. Try again.'); })
+      .then(function () { go.disabled = false; });
   }
 
   // ---- one date
@@ -341,6 +387,14 @@
   $('name').querySelector('form').onsubmit = function () { keep.set('me', this.elements.me.value.trim()); whoami(); };
   $('edit').querySelector('form').onsubmit = save;
   $('edit').querySelector('[data-close]').onclick = function () { $('edit').close(); };
+  $('add-price').onclick = function () { editPrice(null); };
+  $('price').querySelector('form').onsubmit = savePrice;
+  $('price').querySelector('[data-close]').onclick = function () { $('price').close(); };
+  $('price').querySelector('[data-remove]').onclick = function () {
+    var p = pricing; $('price').close();
+    change({ act: 'price-gone', id: p.id, on: true }, 'Removed: ' + p.name, function () { change({ act: 'price-gone', id: p.id, on: false }, 'It’s back.'); });
+  };
+  Object.keys(LISTS).forEach(function (k) { $('price').querySelector('[name=grp]').append(new Option(LISTS[k], k)); });
   $('lock').onsubmit = function (e) { e.preventDefault(); key = keyFrom($('lock-key').value); $('lock-key').value = ''; open(); };
   Object.keys(ONE).forEach(function (k) { $('edit').querySelector('[name=kind]').append(new Option(ONE[k], k)); });
   Object.keys(STATUS).forEach(function (k) { $('edit').querySelector('[name=status]').append(new Option(STATUS[k], k)); });

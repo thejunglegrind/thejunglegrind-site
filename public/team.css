@@ -72,6 +72,15 @@
 .tc-row small { font-size: .95rem; color: var(--muted); display: block; }
 .tc-row.is-done strong { text-decoration: line-through; opacity: .7; }
 
+#prices h3 { font-size: 1.4rem; margin: 26px 0 8px; }
+.tc-price { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13em); gap: 2px 20px; align-items: baseline; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 0; cursor: pointer; }
+.tc-price strong { font-weight: 800; overflow-wrap: anywhere; }
+.tc-price:hover strong { text-decoration: underline; }
+.tc-price b { font-weight: 800; color: var(--sun-2); }
+.tc-price small { font-size: .95rem; color: var(--muted); white-space: pre-line; }
+.tc-price i { font-style: normal; font-size: .95rem; color: #ff8fb3; }
+#add-price { margin-top: 20px; }
+
 .tc-foot { margin-top: 34px; display: grid; gap: 16px; }
 .tc-foot p { margin: 0; }
 .tc-key { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -102,6 +111,8 @@
 .tc-toast button { font: inherit; font-weight: 800; color: #0b4fb8; background: none; border: 0; min-height: 36px; cursor: pointer; text-decoration: underline; }
 
 @media (max-width: 720px) {
+  .tc-price { grid-template-columns: minmax(0, 1fr); }
+  .tc-seg { flex: 1 1 100%; } .tc-seg button { flex: 1; }
   .tc main { padding-left: 14px; padding-right: 14px; }
   .tc-next { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -14px; padding: 0 14px 6px; }
   .tc-next li { flex: 0 0 74%; scroll-snap-align: center; }

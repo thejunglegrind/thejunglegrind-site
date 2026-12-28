@@ -321,6 +321,7 @@ const sha256 = async (text) =>
 const TEAM_KINDS = ["comp", "camp", "task", "merch", "away"];
 const TEAM_STATUS = ["fixed", "plan", "tbc"];
 const TEAM_WHO = ["zac", "brett", "staff"];
+const TEAM_GROUPS = ["train", "camp", "room", "extra"]; // the price sheet's four lists
 const TEAM_MAX = 1500; // dates, removed ones included
 
 // The team calendar. Removing a date only hides it, so it can be put back.
@@ -331,13 +332,38 @@ export class TeamCalendar extends DurableObject {
     ctx.storage.sql.exec(
       "CREATE TABLE IF NOT EXISTS dates (id TEXT PRIMARY KEY, first TEXT NOT NULL, last TEXT NOT NULL, time TEXT NOT NULL, title TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, place TEXT NOT NULL, who TEXT NOT NULL, note TEXT NOT NULL, link TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, gone INTEGER NOT NULL DEFAULT 0, rev INTEGER NOT NULL DEFAULT 1, by TEXT NOT NULL, at TEXT NOT NULL)"
     );
+    ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS prices (id TEXT PRIMARY KEY, grp TEXT NOT NULL, name TEXT NOT NULL, price TEXT NOT NULL, sure INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL, pos INTEGER NOT NULL, gone INTEGER NOT NULL DEFAULT 0, rev INTEGER NOT NULL DEFAULT 1, by TEXT NOT NULL, at TEXT NOT NULL)"
+    );
   }
   list() {
     const sql = this.ctx.storage.sql;
     return {
       dates: sql.exec("SELECT * FROM dates WHERE gone = 0 ORDER BY first, time, title").toArray(),
       gone: sql.exec("SELECT * FROM dates WHERE gone = 1 ORDER BY at DESC LIMIT 20").toArray(),
+      prices: sql.exec("SELECT * FROM prices WHERE gone = 0 ORDER BY pos, at").toArray(),
     };
+  }
+  // The price sheet. Same rules as the dates.
+  savePrice(id, rev, d, by) {
+    const sql = this.ctx.storage.sql;
+    const at = new Date().toISOString();
+    if (!id) {
+      const { n, top } = sql.exec("SELECT COUNT(*) AS n, COALESCE(MAX(pos), 0) AS top FROM prices").one();
+      if (n >= 300) return { error: "full" };
+      id = crypto.randomUUID();
+      sql.exec("INSERT INTO prices (id, grp, name, price, sure, note, pos, by, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", id, d.grp, d.name, d.price, d.sure, d.note, top + 1, by, at);
+      return { id };
+    }
+    const old = sql.exec("SELECT rev, gone FROM prices WHERE id = ?", id).toArray()[0];
+    if (!old || old.gone) return { error: "gone" };
+    if (old.rev !== rev) return { error: "changed" };
+    sql.exec("UPDATE prices SET grp = ?, name = ?, price = ?, sure = ?, note = ?, rev = rev + 1, by = ?, at = ? WHERE id = ?", d.grp, d.name, d.price, d.sure, d.note, by, at, id);
+    return { id };
+  }
+  hidePrice(id, on, by) {
+    const done = this.ctx.storage.sql.exec("UPDATE prices SET gone = ?, rev = rev + 1, by = ?, at = ? WHERE id = ?", on ? 1 : 0, by, new Date().toISOString(), id);
+    return done.rowsWritten ? { id } : { error: "gone" };
   }
   save(id, rev, d, by) {
     const sql = this.ctx.storage.sql;
@@ -384,6 +410,12 @@ function teamDate(v) {
   return d;
 }
 
+function teamPrice(v) {
+  const line = (x, n) => clip(String(x ?? "").replace(/[\u0000-\u001f]/g, " "), n);
+  const d = { grp: v?.grp, name: line(v?.name, 100), price: line(v?.price, 60), sure: v?.sure ? 1 : 0, note: clip(String(v?.note ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, ""), 800) };
+  return !TEAM_GROUPS.includes(d.grp) ? "grp" : !d.name ? "name" : !d.price ? "price" : d;
+}
+
 async function team(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const key = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
@@ -404,6 +436,12 @@ async function team(request, env) {
     did = await box.save(id, Number(d.rev), date, by);
   } else if (d?.act === "done" || d?.act === "gone") {
     did = await box.flag(id, d.act, !!d.on, by);
+  } else if (d?.act === "price") {
+    const price = teamPrice(d.price);
+    if (typeof price === "string") return json({ error: "check", box: price }, 422);
+    did = await box.savePrice(id, Number(d.rev), price, by);
+  } else if (d?.act === "price-gone") {
+    did = await box.hidePrice(id, !!d.on, by);
   } else if (d?.act !== "list") {
     return json({ error: "bad_request" }, 400);
   }
