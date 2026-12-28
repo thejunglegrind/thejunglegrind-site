@@ -82,7 +82,12 @@
     .fc-chips span { display: block; padding: 11px 18px; border: 2px solid rgba(255, 250, 240, .34); border-radius: 8px; font-weight: 800; }
     .fc-chips label:hover span { border-color: var(--ink); }
     .fc-chips input:checked + span { background: var(--sun-2); border-color: var(--sun-2); color: #2a1300; }
-    @media (max-width: 600px) { .fc-chips legend { width: 100%; } }
+    .fc-chips small { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); }
+    .fc-chips input:checked + span small { color: inherit; }
+    .fc-film-pick { align-items: stretch; }
+    .fc-film-pick p { flex: 1 1 calc(100% - 8rem); margin: 0; color: var(--muted); max-width: 40em; }
+    @media (min-width: 860px) { .fc-film-pick { display: grid; grid-template-columns: repeat(4, 1fr); } .fc-film-pick legend { float: none; } .fc-film-pick p { grid-column: 1 / -1; } .fc-film-pick span { height: 100%; } }
+    @media (max-width: 600px) { .fc-chips legend { width: 100%; } .fc-film-pick label { width: 100%; } }
     .fc-pause { margin-top: 34px; padding: 6px 0; background: none; border: 0; color: var(--muted); font: 700 1rem/1.4 Nunito, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
     .fc-end .btn { font-size: 1.2rem; }
     .fc-end p { max-width: 40em; }
@@ -241,7 +246,13 @@
             <label data-drift="-0.05"><input type="checkbox" name="out" value="Morning runs"><span class="fc-tile"><video class="fc-film" muted loop playsinline preload="none" poster="/img/camp/run.webp" data-src="/video/camp/run.mp4" width="720" height="960" aria-label="Zac Crush and Bam Bam run down red dirt roads"></video><span class="fc-name">Morning runs<i aria-hidden="true"></i></span></span></label>
             <label data-drift="0.09"><input type="checkbox" name="out" value="Compete"><span class="fc-tile"><video class="fc-film" muted loop playsinline preload="none" poster="/img/camp/compete.webp" data-src="/video/camp/compete.mp4" width="720" height="960" aria-label="Zac Crush stops a takedown in a grappling match"></video><span class="fc-name">Compete<i aria-hidden="true"></i></span></span></label>
           </div>
-          <fieldset class="fc-chips fc-pick"><legend>Film</legend><label><input type="radio" name="film" value="My matches"><span>My matches</span></label><label><input type="radio" name="film" value="My whole story, $1,000"><span>My whole story, $1,000</span></label><label><input type="radio" name="film" value="No cameras"><span>No cameras</span></label></fieldset>
+          <fieldset class="fc-chips fc-film-pick fc-pick"><legend>Film</legend>
+            <p>You may pop up in our gym and adventure videos. A film about you is tailored, and so is its price.</p>
+            <label><input type="radio" name="film" value="My matches"><span>My matches<small>Filmed to study with Zac</small></span></label>
+            <label><input type="radio" name="film" value="My adventure"><span>My adventure<small>Your experience out here, captured on film</small></span></label>
+            <label><input type="radio" name="film" value="My whole story"><span>My whole story<small>Your camp and a podcast episode, from $1,000</small></span></label>
+            <label><input type="radio" name="film" value="No cameras"><span>No cameras<small>Keep me out of your videos</small></span></label>
+          </fieldset>
           <fieldset class="fc-chips fc-pick"><legend>Sleep</legend><label><input type="radio" name="stay" value="With us"><span>With us</span></label><label><input type="radio" name="stay" value="Guesthouse"><span>Guesthouse</span></label><label><input type="radio" name="stay" value="Hotel"><span>Hotel</span></label></fieldset>
           <button type="button" class="fc-pause" id="fc-pause">Pause the films</button>
         </div>
