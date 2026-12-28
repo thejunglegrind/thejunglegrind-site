@@ -51,6 +51,7 @@
         <div class="tc-seg" role="group" aria-label="View">
           <button type="button" data-view="month" aria-pressed="true">Month</button>
           <button type="button" data-view="list" aria-pressed="false">List</button>
+          <button type="button" data-view="prices" aria-pressed="false">Prices</button>
         </div>
         <div class="tc-chips" id="kinds" role="group" aria-label="Show"></div>
         <label class="tc-who">For
@@ -78,6 +79,12 @@
       <section id="list-view" aria-label="List" hidden>
         <label class="tc-check"><input type="checkbox" id="past"> Show past and finished</label>
         <div id="list"></div>
+      </section>
+
+      <section id="prices-view" aria-label="Prices" hidden>
+        <p class="tc-small">For the team only, in US dollars. Guests see the camp prices and “from about $10 a night” on the website.</p>
+        <div id="prices"></div>
+        <button class="tc-btn" id="add-price" type="button">Add a price</button>
       </section>
 
       <div class="tc-foot">
@@ -113,6 +120,7 @@
           <p class="foot-h" id="foot-train">Train</p>
           <a href="/mma">Jungle Grind MMA</a>
           <a href="/mma#book">Book training</a>
+          <a href="/competition-camp">Competition camp</a>
           <a href="/competitions">Competition schedule</a>
           <a href="/train-in-cambodia">Free training guide</a>
           <a href="/martial-arts-in-cambodia">Martial arts in Cambodia</a>
@@ -187,6 +195,25 @@
       <div class="tc-tools">
         <button class="tc-btn tc-main" type="submit">Save</button>
         <button class="tc-btn" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="tc-dialog" id="price" aria-labelledby="price-title">
+    <form method="dialog" novalidate>
+      <h2 id="price-title">Add a price</h2>
+      <label>What is it?<input name="name" maxlength="100" required></label>
+      <div class="tc-two">
+        <label>Price<input name="price" maxlength="60" placeholder="$10 a night" required></label>
+        <label>List<select name="grp"></select></label>
+      </div>
+      <label class="tc-check"><input type="checkbox" name="sure"> This price is agreed</label>
+      <label>Notes<textarea name="note" rows="3" maxlength="800"></textarea></label>
+      <p class="tc-wrong" role="alert" hidden></p>
+      <div class="tc-tools">
+        <button class="tc-btn tc-main" type="submit">Save</button>
+        <button class="tc-btn" type="button" data-close>Cancel</button>
+        <button class="tc-btn" type="button" data-remove>Remove</button>
       </div>
     </form>
   </dialog>
