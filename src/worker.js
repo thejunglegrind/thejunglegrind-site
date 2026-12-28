@@ -13,6 +13,9 @@
 //                          the name and place they typed there, their pick, and one of the ready-made lines. Never a page,
 //                          a country or the id. They can take themselves off, and Zac can take anybody off (WALL_KEY).
 //                          After the fight set PREDICT.result (only when Zac says).
+//   POST /api/team -> the team calendar behind /team. Needs the team link's key in the Authorization header.
+//                          Dates live in the TeamCalendar Durable Object only. This repo is public: never put them,
+//                          or the key, in here. To change the link: new random key, put its SHA-256 in TEAM_KEY, deploy.
 
 import { DurableObject } from "cloudflare:workers";
 
@@ -28,6 +31,7 @@ const PREDICT = {
 const WALL_LINES = ["stand", "heart", "first", "loud", "coco", "bow", "team", "sorry"];
 // SHA-256 of the key in Zac's private link. The key itself is only in his link, never in this repo.
 const WALL_KEY = "ba8de1ae2193755af6d60d34478a128e5cffe1be225c5bd570c77ebb48706770";
+const TEAM_KEY = "0cfb3e77e266910460da3474bd1f8f57105a558cc6b4788640303e3399933191"; // same idea, for the team calendar
 const LINKY = /https?:|www\.|\.(?:com|net|org|vn|kh|io|ru|xyz|top|shop|me)\b|[{}\\@]/i;
 // Whole words only, and never "Porn": it is a common Khmer name.
 const RUDE = /(?<![\p{L}])(fuck\p{L}*|motherfuck\p{L}*|(?:bull)?shits?|shitty|cunts?|bitch(?:es|y)?|assholes?|dicks?|pussy|nigg(?:er|a)s?|fag(?:got)?s?|retard(?:s|ed)?|whores?|sluts?|rap(?:e[ds]?|ists?|ing)|casinos?|viagra|địt|đụ|lồn|cặc|đéo|đĩ|đcm|đkm|vcl|clgt)(?![\p{L}])|ចុយ|ក្ដរ|ក្តរ|សំផឹង/iu;
@@ -311,12 +315,108 @@ async function predict(request, env, ctx) {
   return reply({ ...state(done.counts), pub, wall: await box.wall() });
 }
 
+const sha256 = async (text) =>
+  [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+
+const TEAM_KINDS = ["comp", "camp", "task", "merch", "away"];
+const TEAM_STATUS = ["fixed", "plan", "tbc"];
+const TEAM_WHO = ["zac", "brett", "staff"];
+const TEAM_MAX = 1500; // dates, removed ones included
+
+// The team calendar. Removing a date only hides it, so it can be put back.
+// rev goes up with every change: saving over somebody else's newer change is refused.
+export class TeamCalendar extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS dates (id TEXT PRIMARY KEY, first TEXT NOT NULL, last TEXT NOT NULL, time TEXT NOT NULL, title TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL, place TEXT NOT NULL, who TEXT NOT NULL, note TEXT NOT NULL, link TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, gone INTEGER NOT NULL DEFAULT 0, rev INTEGER NOT NULL DEFAULT 1, by TEXT NOT NULL, at TEXT NOT NULL)"
+    );
+  }
+  list() {
+    const sql = this.ctx.storage.sql;
+    return {
+      dates: sql.exec("SELECT * FROM dates WHERE gone = 0 ORDER BY first, time, title").toArray(),
+      gone: sql.exec("SELECT * FROM dates WHERE gone = 1 ORDER BY at DESC LIMIT 20").toArray(),
+    };
+  }
+  save(id, rev, d, by) {
+    const sql = this.ctx.storage.sql;
+    const at = new Date().toISOString();
+    if (!id) {
+      if (sql.exec("SELECT COUNT(*) AS n FROM dates").one().n >= TEAM_MAX) return { error: "full" };
+      id = crypto.randomUUID();
+      sql.exec("INSERT INTO dates (id, first, last, time, title, kind, status, place, who, note, link, by, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        id, d.first, d.last, d.time, d.title, d.kind, d.status, d.place, d.who, d.note, d.link, by, at);
+      return { id };
+    }
+    const old = sql.exec("SELECT rev, gone FROM dates WHERE id = ?", id).toArray()[0];
+    if (!old || old.gone) return { error: "gone" };
+    if (old.rev !== rev) return { error: "changed" };
+    sql.exec("UPDATE dates SET first = ?, last = ?, time = ?, title = ?, kind = ?, status = ?, place = ?, who = ?, note = ?, link = ?, rev = rev + 1, by = ?, at = ? WHERE id = ?",
+      d.first, d.last, d.time, d.title, d.kind, d.status, d.place, d.who, d.note, d.link, by, at, id);
+    return { id };
+  }
+  flag(id, column, on, by) {
+    const set = { done: "done = ?", gone: "gone = ?" }[column];
+    const done = this.ctx.storage.sql.exec(`UPDATE dates SET ${set}, rev = rev + 1, by = ?, at = ? WHERE id = ?`, on ? 1 : 0, by, new Date().toISOString(), id);
+    return done.rowsWritten ? { id } : { error: "gone" };
+  }
+}
+
+const isDay = (v) => /^20\d\d-\d\d-\d\d$/.test(v) && new Date(`${v}T00:00:00Z`).toJSON()?.slice(0, 10) === v;
+
+// Returns the tidy date, or the name of the box that is wrong.
+function teamDate(v) {
+  const line = (x, n) => clip(String(x ?? "").replace(/[\u0000-\u001f]/g, " "), n);
+  const d = {
+    first: line(v?.first, 10), last: line(v?.last, 10) || line(v?.first, 10), time: line(v?.time, 5), title: line(v?.title, 120),
+    kind: v?.kind, status: v?.status, place: line(v?.place, 120), link: line(v?.link, 400),
+    who: TEAM_WHO.filter((w) => Array.isArray(v?.who) && v.who.includes(w)).join(","),
+    note: clip(String(v?.note ?? "").replace(/[\u0000-\u0009\u000b-\u001f]/g, ""), 1500),
+  };
+  if (!d.title) return "title";
+  if (!isDay(d.first)) return "first";
+  if (!isDay(d.last) || d.last < d.first || Date.parse(d.last) - Date.parse(d.first) > 366 * 864e5) return "last";
+  if (d.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)) return "time";
+  if (!TEAM_KINDS.includes(d.kind)) return "kind";
+  if (!TEAM_STATUS.includes(d.status)) return "status";
+  if (d.link && !(URL.canParse(d.link) && /^https?:$/.test(new URL(d.link).protocol))) return "link";
+  return d;
+}
+
+async function team(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const key = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
+  if ((await sha256(key.slice(0, 200))) !== TEAM_KEY) return json({ error: "not_you" }, 403);
+  let d;
+  try {
+    d = await request.json();
+  } catch {
+    return json({ error: "bad_request" }, 400);
+  }
+  const box = env.TEAM.get(env.TEAM.idFromName("jungle-grind"));
+  const by = clip(d?.by, 30);
+  const id = clip(d?.id, 40);
+  let did = {};
+  if (d?.act === "save") {
+    const date = teamDate(d.date);
+    if (typeof date === "string") return json({ error: "check", box: date }, 422);
+    did = await box.save(id, Number(d.rev), date, by);
+  } else if (d?.act === "done" || d?.act === "gone") {
+    did = await box.flag(id, d.act, !!d.on, by);
+  } else if (d?.act !== "list") {
+    return json({ error: "bad_request" }, 400);
+  }
+  return json({ ...(await box.list()), ...did }, did.error ? 409 : 200);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/videos") return videos(env, ctx);
     if (url.pathname === "/api/subscribe" || url.pathname === "/api/guide") return subscribe(request, env, ctx);
     if (url.pathname === "/api/predict") return predict(request, env, ctx);
+    if (url.pathname === "/api/team") return team(request, env);
     return env.ASSETS.fetch(request);
   },
   async scheduled(event, env, ctx) {
