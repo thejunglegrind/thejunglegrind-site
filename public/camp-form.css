@@ -31,3 +31,4 @@
 @media (min-width: 900px) { .cf { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .cf-plan { position: sticky; top: 90px; } }
 @media (max-width: 899px) { .cf-plan:not(.is-done) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cf-bar i { transition: none; } }
+#stay .camps { margin-bottom: 8px; }
