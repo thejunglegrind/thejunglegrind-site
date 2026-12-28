@@ -113,8 +113,13 @@
     .sp { position: absolute; }
     .sp img { display: block; width: 100%; max-width: none; height: auto; }
     .sp .part { position: absolute; }
-    .cable { position: absolute; left: -1%; top: 21.7%; width: 104%; height: max(3px, calc(var(--u) * .28)); background: #f3e3c4; transform: rotate(7.6deg); transform-origin: 0 50%; box-shadow: 0 3px 4px rgba(10, 2, 6, .4); }
-    .diver, .splash { opacity: 0; }
+    .cable { position: absolute; left: -1%; top: 30.2%; width: 104%; height: max(3px, calc(var(--u) * .28)); background: #f3e3c4; transform: rotate(7.6deg); transform-origin: 0 50%; box-shadow: 0 3px 4px rgba(10, 2, 6, .4); }
+    .sc-lay { position: absolute; inset: 0; transform-origin: 50% 100%; }
+    .splash { opacity: 0; }
+    .puff { aspect-ratio: 1; border-radius: 50%; background: #e88a5c; opacity: 0; }
+    .pul { left: 68.5%; top: -.6%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #2a1a20; border: calc(var(--u) * .25) solid #ffc23d; box-shadow: 0 3px 5px rgba(10, 2, 6, .5); }
+    .flip { aspect-ratio: 380 / 561; overflow: hidden; }
+    .flip img { width: 1400%; height: 100%; transform: translateX(-64.2857%); }
     .sc-say { display: grid; gap: 14px; padding: 12px 20px 56px; max-width: 860px; margin: 0 auto; }
     @media (min-width: 761px) { .sc-say { grid-template-columns: auto 1fr; align-items: stretch; padding-bottom: 76px; } }
     .sc-add span { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 58px; padding: 10px 20px; border: 2px solid rgba(255, 250, 240, .45); border-radius: 6px; font-family: var(--display); font-size: 1.35rem; line-height: 1.1; }
@@ -159,31 +164,28 @@
       @keyframes act { 0%, 26% { opacity: 0; } 36%, 100% { opacity: 1; } }
 
       /* Puppets, moving only while their scene is on screen */
-      .sc-stage :is(.go, .bob, .spin, .row, .swing, .stand, .dx, .dy, .splash, .puff) { animation-play-state: paused; }
-      .sc-stage.on :is(.go, .bob, .spin, .row, .swing, .stand, .dx, .dy, .splash, .puff) { animation-play-state: running; }
+      .sc-stage :is(.go, .bob, .swing, .splash, .puff, .flip img) { animation-play-state: paused; }
+      .sc-stage.on :is(.go, .bob, .swing, .splash, .puff, .flip img) { animation-play-state: running; }
       .go { animation: pass 11s infinite; }
+      .bike .go { animation: ride 11s infinite; }
       .kayak .go { animation-duration: 17s; }
       .zip .go { animation: slide 9s infinite; }
       .bob { animation: bob .42s ease-in-out infinite alternate; }
       .kayak .bob { animation: rock 2.2s ease-in-out infinite alternate; }
-      .spin { animation: spin .7s linear infinite; }
-      .row { animation: row 1.5s ease-in-out infinite alternate; }
-      .swing { transform-origin: 51.6% 5%; animation: swing 1.7s ease-in-out infinite alternate; }
+      .swing { transform-origin: 73% 2.2%; animation: swing 1.7s ease-in-out infinite alternate; }
       .puff { animation: puff 1.1s ease-out infinite; }
       @keyframes pass { 0% { transform: translateX(-90cqw); animation-timing-function: cubic-bezier(.12, .75, .45, 1); } 24% { transform: translateX(-5cqw); animation-timing-function: linear; } 72% { transform: translateX(5cqw); animation-timing-function: cubic-bezier(.55, 0, .9, .35); } 100% { transform: translateX(95cqw); } }
       @keyframes slide { 0% { transform: translate(-85cqw, -11.33cqw); animation-timing-function: cubic-bezier(.12, .75, .45, 1); } 30% { transform: translate(-7cqw, -.93cqw); animation-timing-function: linear; } 70% { transform: translate(7cqw, .93cqw); animation-timing-function: cubic-bezier(.55, 0, .9, .35); } 100% { transform: translate(85cqw, 11.33cqw); } }
       @keyframes bob { to { transform: translateY(-1.6%) rotate(-.6deg); } }
       @keyframes rock { from { transform: rotate(-1.4deg); } to { transform: translateY(3%) rotate(1.4deg); } }
-      @keyframes spin { to { transform: rotate(1turn); } }
-      @keyframes row { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-      @keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
-      @keyframes puff { 0% { transform: scale(.3); opacity: .95; } 100% { transform: translate(-260%, -70%) scale(1.5); opacity: 0; } }
-      .stand { transform-origin: 50% 100%; animation: stand2 7s infinite; }
-      .dx { animation: dx 7s linear infinite; } .dy { animation: dy 7s infinite; } .splash { transform-origin: 50% 100%; animation: splash 7s infinite; }
-      @keyframes stand2 { 0%, 34% { transform: none; opacity: 1; } 41% { transform: scaleY(.84); } 45% { transform: translateY(-9%) scaleY(1.06); opacity: 1; } 45.1%, 92% { transform: none; opacity: 0; } 97%, 100% { opacity: 1; } }
-      @keyframes dx { 0%, 45% { transform: none; } 62%, 100% { transform: translateX(calc(var(--u) * -17)); } }
-      @keyframes dy { 0%, 44.9% { transform: rotate(38deg); opacity: 0; } 45% { transform: rotate(38deg); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 51% { transform: translateY(calc(var(--u) * -4.5)) rotate(2deg); animation-timing-function: cubic-bezier(.5, 0, .85, .5); } 61.9% { transform: translateY(calc(var(--u) * 14)) rotate(-72deg); opacity: 1; } 62%, 100% { transform: translateY(calc(var(--u) * 14)) rotate(-72deg); opacity: 0; } }
-      @keyframes splash { 0%, 60.9% { transform: scale(.5, 0); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .3, 1); } 66% { transform: scale(1, 1); opacity: 1; animation-timing-function: ease-in; } 74%, 100% { transform: scale(1.25, 0); opacity: 1; } }
+      @keyframes ride { 0% { transform: translateX(95cqw); animation-timing-function: cubic-bezier(.12, .75, .45, 1); } 24% { transform: translateX(5cqw); animation-timing-function: linear; } 72% { transform: translateX(-5cqw); animation-timing-function: cubic-bezier(.55, 0, .9, .35); } 100% { transform: translateX(-95cqw); } }
+      @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+      @keyframes puff { 0% { transform: scale(.3); opacity: .95; } 100% { transform: translate(260%, -70%) scale(1.5); opacity: 0; } }
+      /* The real backflip, fourteen frames, slowed down */
+      .flip img { animation: flip 6.5s infinite; }
+      .splash { transform-origin: 50% 100%; animation: splash 6.5s infinite; }
+      @keyframes flip { 0%, 40% { transform: none; opacity: 1; animation-timing-function: steps(13, end); } 68% { transform: translateX(-92.8571%); opacity: 1; animation-timing-function: step-end; } 71% { transform: translateX(-92.8571%); opacity: 0; } 90% { transform: none; opacity: 0; animation-timing-function: ease; } 95%, 100% { transform: none; opacity: 1; } }
+      @keyframes splash { 0%, 66% { transform: scale(.5, 0); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .3, 1); } 73% { transform: scale(1, 1.1); opacity: 1; animation-timing-function: ease-in; } 84%, 100% { transform: scale(1.25, 0); opacity: 1; } }
     }
   </style>
   <script type="application/ld+json">
@@ -365,7 +367,7 @@
             <img class="sc-far" src="/img/camp/paper/road-far.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
             <h3 class="sc-q" id="q-road">Where does this road go?</h3>
             <img class="sc-mid" src="/img/camp/paper/road-mid.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
-            <div class="sp bike sc-act" style="left:36.5%;top:46.5%;width:26.6%"><div class="go"><i class="part puff" style="left:-2%;top:78%;width:7%;aspect-ratio:1;border-radius:50%;background:#e88a5c"></i><i class="part puff" style="left:3%;top:82%;width:5%;aspect-ratio:1;border-radius:50%;background:#d9683f;animation-delay:-.55s"></i><div class="part" style="left:11.3%;top:61.5%;width:27.5%"><div class="spin"><img src="/img/camp/paper/s-wheel.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div></div><div class="part" style="left:68%;top:61.5%;width:27.5%"><div class="spin"><img src="/img/camp/paper/s-wheel.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div></div><div class="bob"><img src="/img/camp/paper/s-bike.webp" width="480" height="400" alt="" loading="lazy" decoding="async"></div></div></div>
+            <div class="sp bike sc-act" style="left:35%;top:41%;width:24.5%"><div class="go"><i class="part puff" style="left:88%;top:84%;width:9%"></i><i class="part puff" style="left:84%;top:88%;width:6%;animation-delay:-.55s"></i><div class="bob"><img src="/img/camp/paper/s-bike.webp" width="908" height="976" alt="" loading="lazy" decoding="async"></div></div></div>
             <img class="sc-front" src="/img/camp/paper/road-front.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
           </div>
         </div>
@@ -381,7 +383,7 @@
             <img class="sc-far" src="/img/camp/paper/river-far.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
             <h3 class="sc-q" id="q-river">What’s on the island?</h3>
             <img class="sc-mid" src="/img/camp/paper/river-mid.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
-            <div class="sp kayak sc-act" style="left:35%;top:66.5%;width:30%"><div class="go"><div class="bob"><img src="/img/camp/paper/s-kayak.webp" width="700" height="270" alt="" loading="lazy" decoding="async"><div class="part" style="left:23%;top:28%;width:71%"><div class="row"><img src="/img/camp/paper/s-paddle.webp" width="500" height="120" alt="" loading="lazy" decoding="async"></div></div></div></div></div>
+            <div class="sp kayak sc-act" style="left:29%;top:55%;width:23%"><div class="go"><div class="bob"><img src="/img/camp/paper/s-kayak.webp" width="868" height="811" alt="" loading="lazy" decoding="async"></div></div></div>
             <img class="sc-front" src="/img/camp/paper/river-front.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
           </div>
         </div>
@@ -397,7 +399,7 @@
             <img class="sc-far" src="/img/camp/paper/zip-far.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
             <h3 class="sc-q" id="q-zip">What scares you?</h3>
             <img class="sc-mid" src="/img/camp/paper/zip-mid.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
-            <div class="cable sc-act"></div><div class="sp zip sc-act" style="left:39.1%;top:32.6%;width:21.1%"><div class="go"><div class="swing"><img src="/img/camp/paper/s-zip.webp" width="380" height="290" alt="" loading="lazy" decoding="async"></div></div></div>
+            <div class="cable sc-act"></div><div class="sp zip sc-act" style="left:40%;top:42.7%;width:20.5%"><div class="go"><div class="swing"><img src="/img/camp/paper/s-zip.webp" width="808" height="1168" alt="" loading="lazy" decoding="async"><i class="part pul"></i></div></div></div>
             <img class="sc-front" src="/img/camp/paper/zip-front.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
           </div>
         </div>
@@ -406,14 +408,14 @@
           <input class="slip" type="text" name="a-zip" data-q="What scares you?" aria-labelledby="q-zip" placeholder="Honestly…" maxlength="240" autocomplete="off">
         </div>
       </section>
-      <section class="sc" style="--fx:.6;--ground:#1a0b22">
+      <section class="sc" style="--fx:.5;--ground:#1a0b22">
         <div class="sc-stage">
           <div class="sc-world">
             <img class="sc-sky" src="/img/camp/paper/lake-sky.webp" width="1200" height="667" alt="" loading="lazy" decoding="async">
             <img class="sc-far" src="/img/camp/paper/lake-far.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
             <h3 class="sc-q" id="q-lake">How does the day end?</h3>
             <img class="sc-mid" src="/img/camp/paper/lake-mid.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
-            <div class="sp sc-act" style="left:71.5%;top:65%;width:7.4%"><img src="/img/camp/paper/s-sit.webp" width="140" height="200" alt="" loading="lazy" decoding="async"></div><div class="sp sc-act" style="left:65%;top:48.6%;width:8%"><div class="stand"><img src="/img/camp/paper/s-stand.webp" width="150" height="335" alt="" loading="lazy" decoding="async"></div></div><div class="sp sc-act" style="left:59%;top:55%;width:15%"><div class="dx"><div class="dy diver"><div style="transform:scaleX(-1)"><img src="/img/camp/paper/s-dive.webp" width="320" height="140" alt="" loading="lazy" decoding="async"></div></div></div></div><div class="sp sc-act" style="left:42%;top:73.5%;width:14%"><div class="splash"><img src="/img/camp/paper/s-splash.webp" width="300" height="170" alt="" loading="lazy" decoding="async"></div></div>
+            <div class="sc-front sc-lay"><div class="sp sc-act" style="left:40.5%;top:72.6%;width:23%"><div class="splash"><img src="/img/camp/paper/s-splash.webp" width="760" height="227" alt="" loading="lazy" decoding="async"></div></div><div class="sp sc-act flip" style="left:41.9%;top:39.9%;width:16.67%"><img src="/img/camp/paper/s-flip.webp" width="5320" height="561" alt="" loading="lazy" decoding="async"></div></div>
             <img class="sc-front" src="/img/camp/paper/lake-front.webp" width="1800" height="1000" alt="" loading="lazy" decoding="async">
           </div>
         </div>
