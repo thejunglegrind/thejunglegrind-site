@@ -35,12 +35,12 @@ out={}
 out['road-far']=svg(IM('mts',-60,520,1920)+IM('trees',-40,640,1200,flip=True),defs=TX)
 road='M-60 800 C400 740 800 815 1200 780 S1700 760 1860 790 L1860 1040 L-60 1040 Z'
 out['road-mid']=svg(IM('plm',-30,395,430)+IM('hs2',1020,470,620)+can(6,lambda x:752-26*math.cos((x-900)/900*3),24,48,'green','#3a5a2a',.18)+ph(road,'road',None,0),defs=TX)
-out['road-front']=svg(grass(2,935,'#2c5a2c',90,85)+crn(1,'#1c5a33',.5)+crn(2,'#1c5a33',.5,True)+can(9,lambda x:962+8*math.sin(x/90),22,44,'green','#0b2b1e',.92,rim='#4d7a55'),defs=TX)
+out['road-front']=svg(crn(1,'#1c5a33',.5)+crn(2,'#1c5a33',.5,True)+can(9,lambda x:962+8*math.sin(x/90),22,44,'green','#0b2b1e',.92,rim='#4d7a55'),defs=TX)
 # noon river
 out['river-far']=svg(IM('mts2',-60,490,1920),defs=TX)
 isl=IM('sand',560,548,720)
 out['river-mid']=svg(IM('bnk',-120,520,820)+IM('bnk',1130,540,820,flip=True)+isl+IM('duo',800,425,215,f='shs')+ph(wave(738,12,230),'water')+ph(wave(815,14,280,90),'water','#0d5f7a',.28),defs=TX)
-out['river-front']=svg(ph(wave(868,16,330,40),'water','#0a4a63',.45)+ph(wave(928,14,300,120),'water','#073a50',.68)+grass(12,985,'#0e4a40',60,150)+crn(3,'#125c45',.5)+crn(4,'#125c45',.5,True)+can(29,lambda x:980,18,34,'green','#07303a',.93,rim='#3f7d86'),defs=TX)
+out['river-front']=svg(ph(wave(868,16,330,40),'water','#0a4a63',.45)+ph(wave(928,14,300,120),'water','#073a50',.68)+crn(3,'#125c45',.5)+crn(4,'#125c45',.5,True)+can(29,lambda x:980,18,34,'green','#07303a',.93,rim='#3f7d86'),defs=TX)
 # afternoon zipline
 out['zip-far']=svg(IM('hill',-160,470,2120)+IM('fall',440,250,520),defs=TX)
 out['zip-mid']=svg(IM('trees',-60,650,1920)+can(43,lambda x:845+30*math.sin(x/240+2),44,82,'canopy','#1d5a35',.25),defs=TX)
@@ -50,6 +50,6 @@ dock='M420 1040 L540 838 L1270 838 L1395 1040 Z'
 out['lake-far']=svg(IM('dusk',-20,440,1840),defs=TX)
 out['lake-mid']=svg(ph(wave(728,7,260),'duskwater')+ph(wave(792,10,300,70),'duskwater','#7a2350',.3),defs=TX)
 dk64=png64('pc/t-dock.png')
-out['lake-front']=svg(ph(wave(862,13,340,30),'duskwater','#4a1740',.55)+f'<g filter="url(#sh)"><image href="{dk64}" x="470" y="838" width="860" height="202"/></g>'+grass(31,1000,'#2a1030',50,130)+crn(9,'#3a1a3c',.72)+crn(12,'#3a1a3c',.72,True,n=5)+can(69,lambda x:984,18,34,'green','#1a0b22',.95,rim='#6a3a5e'),defs=TX)
+out['lake-front']=svg(ph(wave(862,13,340,30),'duskwater','#4a1740',.55)+f'<g filter="url(#sh)"><image href="{dk64}" x="470" y="838" width="860" height="202"/></g>'+crn(9,'#3a1a3c',.72)+crn(12,'#3a1a3c',.72,True,n=5)+can(69,lambda x:984,18,34,'green','#1a0b22',.95,rim='#6a3a5e'),defs=TX)
 for k,v in out.items(): open(f'svg/{k}.svg','w').write(v)
 print({k:len(v)//1024 for k,v in out.items()})

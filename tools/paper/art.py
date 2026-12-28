@@ -2,7 +2,7 @@ from lib import *
 out={}
 # ---------- 1 dawn, red dirt road
 d,b=sky([(0,'#d9455a'),(.45,'#f0744f'),(.8,'#ffb765')])
-out['road-sky']=svg(b+sun(980,560,330,['#f7935a','#fba962','#ffc06e','#ffd98c','#fff0bf'])+cloud(170,250,1.25,'#f58d66')+cloud(1370,190,1.0,'#f28163')+cloud(1150,330,.7,'#f9a06f'),defs=d)
+out['road-sky']=svg(b+sun(980,560,330,['#f7935a','#fba962','#ffc06e','#ffd98c','#fff0bf']),defs=d)
 out['road-far']=svg(folded(3,560,95,'#b5445c')+folded(8,660,70,'#8a3355',180))
 yf=lambda x:640-60*math.cos((x-900)/900*3)+24*math.sin(x/130)
 road='M-60 800 C400 740 800 815 1200 780 S1700 760 1860 790 L1860 1040 L-60 1040 Z'
@@ -17,14 +17,14 @@ g=['#14452c','#1b5a37','#0f3a26','#2a6d3c']
 out['road-front']=svg(grass(2,935,'#1d5434',90,85)+corner(1,g)+corner(2,g,True)+canopy(9,lambda x:962+8*math.sin(x/90),22,44,'#0b2b1e'))
 # ---------- 2 noon, the river
 d,b=sky([(0,'#0f6f93'),(.55,'#2aa0b4'),(1,'#9fdcc4')])
-out['river-sky']=svg(b+sun(1330,520,200,['#5fbfc0','#9ad9c4','#ffe9a8','#fff6d6'])+cloud(980,240,1.5,'#4fb0b8')+cloud(1400,330,1.1,'#5fbbbd')+cloud(620,370,.9,'#58b5ba'),defs=d)
+out['river-sky']=svg(b+sun(1330,520,200,['#5fbfc0','#9ad9c4','#ffe9a8','#fff6d6']),defs=d)
 out['river-far']=svg(folded(12,560,110,'#1c7f8a',230)+folded(15,655,60,'#14686b',170))
 isl='M560 730 C660 660 800 640 930 652 S1240 690 1330 732 Z'
 out['river-mid']=svg(canopy(21,lambda x:640+30*math.sin(x/210)+(70 if 560<x<1330 else 0),34,66,'#0f5a4c')+canopy(22,lambda x:690+18*math.sin(x/160),24,48,'#177052')+sheet(isl,'#f0c779','sh',.4,5)+palm(800,672,235,'#1f8a55',lean=-45,s=1.05,seed=2)+palm(1010,668,190,'#2b9a5b',lean=40,s=.85,seed=9)+f'<g filter="url(#shs)"><path d="M905 655 l0 -78" stroke="#5a2b22" stroke-width="6"/><path d="M907 578 l62 20 l-62 22Z" fill="#ff5a2b"/></g>'+sheet(wave(738,12,230),'#1f93a8')+glints(4,900,765,800,'#d6f3e4',9,90,360)+sheet(wave(806,14,280,90),'#17809b'))
 out['river-front']=svg(sheet(wave(0+862,16,330,40),'#106a88')+glints(6,850,892,930,'#8fd8d4',8,200,520)+sheet(wave(925,14,300,120),'#0b5270')+grass(12,985,'#0e4a40',70,150)+corner(3,['#0f5a43','#17704d','#0c4536','#2a8a57'])+corner(4,['#0f5a43','#17704d','#0c4536','#2a8a57'],True)+canopy(29,lambda x:980,18,34,'#07303a'))
 # ---------- 3 afternoon, the zipline
 d,b=sky([(0,'#1c6b52'),(.5,'#63a55a'),(1,'#f3d774')])
-out['zip-sky']=svg(b+sun(1240,470,260,['#8fbf62','#b9d068','#e4df7c','#fff0a8'])+cloud(280,260,1.2,'#a9cf80')+cloud(1500,230,.9,'#8fc174'),defs=d)
+out['zip-sky']=svg(b+sun(1240,470,260,['#8fbf62','#b9d068','#e4df7c','#fff0a8']),defs=d)
 fall='<g filter="url(#sh)"><path d="M640 520 L770 520 L800 1000 L600 1000Z" fill="#dff4ea"/></g><g filter="url(#shs)"><path d="M660 520 L690 520 L680 1000 L640 1000Z" fill="#a9dcd4"/><path d="M722 520 L742 520 L760 1000 L725 1000Z" fill="#bfe6dc"/></g>'
 out['zip-far']=svg(folded(31,470,120,'#3d8a58',250)+canopy(33,lambda x:560+50*math.sin(x/260+1),40,76,'#2c7850')+fall)
 out['zip-mid']=svg(canopy(41,lambda x:700+150*math.exp(-((x-700)/200)**2)-40*math.sin(x/300),48,90,'#1d6645')+canopy(43,lambda x:800+60*math.exp(-((x-820)/260)**2)-30*math.sin(x/240+2),44,82,'#174f3a')+palm(300,900,270,'#2b8a4e',lean=60,s=1.2,seed=11)+palm(1530,900,330,'#2b8a4e',lean=-60,s=1.25,seed=12))
@@ -34,7 +34,7 @@ g3=['#0f3f2c','#185539','#0c3425','#236a41']
 out['zip-front']=svg(hang(1,g3)+f'<g transform="translate(1800,0) scale(-1,1)">{hang(5,g3)}</g>'+canopy(47,lambda x:905+20*math.sin(x/200),46,84,'#103c2b')+corner(7,g3,n=5)+corner(8,g3,True,n=5)+canopy(48,lambda x:972,24,44,'#08251a'))
 # ---------- 4 sunset, the lake
 d,b=sky([(0,'#3b1746'),(.35,'#a12a55'),(.65,'#f0562f'),(.85,'#ffa53a')])
-out['lake-sky']=svg(b+sun(900,600,360,['#e8503a','#f26f33','#fb8f35','#ffb443','#ffdc7a'])+cloud(180,300,1.4,'#8c2a58')+cloud(1330,250,1.2,'#7c2553')+cloud(1100,400,.7,'#c93d4c'),defs=d)
+out['lake-sky']=svg(b+sun(900,600,360,['#e8503a','#f26f33','#fb8f35','#ffb443','#ffdc7a']),defs=d)
 out['lake-far']=svg(folded(52,640,60,'#7a2350',200)+folded(55,690,36,'#55194a',150))
 dock='<g filter="url(#sh)"><path d="M1190 806 L1860 790 L1860 826 L1186 830Z" fill="#7b3b2c"/><path d="M1190 806 L1860 790 L1860 799 L1190 814Z" fill="#c26a43"/><path d="M1235 828 V930 M1420 826 V950 M1640 824 V960" stroke="#3c1828" stroke-width="22"/></g>'
 out['lake-mid']=svg(canopy(61,lambda x:690+16*math.sin(x/140)+40*math.exp(-((x-900)/330)**2),26,54,'#3a1440')+sheet(wave(742,8,260),'#c23c3f','sh',.4,4)+glints(9,900,755,800,'#ffd27a',10,120,420)+sheet(wave(806,11,300,70),'#8e2b50')+glints(10,900,822,870,'#ffb055',8,180,520)+dock)
