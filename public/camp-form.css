@@ -1,0 +1,33 @@
+/* "Design your camp" on /competition-camp: a form that changes with the answers. Script: camp-form.js */
+.cf[hidden], .cf [hidden] { display: none !important; }
+.cf { display: grid; gap: 22px; margin-top: 28px; align-items: start; }
+.cf-form, .cf-plan { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0; }
+.cf-form { border-top: 5px solid var(--sun); }
+.cf-plan { border-top: 5px solid var(--leaf); }
+.cf-bar { height: 8px; border-radius: 8px; background: var(--bg); overflow: hidden; margin-bottom: 18px; }
+.cf-bar i { display: block; height: 100%; background: var(--leaf); transition: width .3s; }
+.cf fieldset { border: 0; padding: 0; min-width: 0; }
+.cf .btn { font-family: inherit; }
+.cf h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4.5vw, 2.1rem); line-height: 1.12; color: var(--sun-2); margin: 0 0 18px; outline: none; overflow-wrap: anywhere; }
+.cf .cf-q { margin: 0 0 24px; }
+.cf-q > legend, .cf-q > label { display: block; padding: 0; margin: 0 0 10px; font-weight: 800; }
+.cf-q small { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.cf input[type=text], .cf input[type=date], .cf input[type=number], .cf select, .cf textarea { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 48px; color-scheme: dark; }
+.cf textarea { min-height: 84px; resize: vertical; }
+.cf-pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.cf-pick label { position: relative; cursor: pointer; }
+.cf-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cf-pick span { display: flex; align-items: center; min-height: 48px; padding: 8px 16px; box-sizing: border-box; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 700; line-height: 1.25; }
+.cf-pick input:checked + span { background: var(--sun-2); border-color: var(--sun-2); color: #08251a; }
+.cf-pick input:focus-visible + span, .cf input:focus-visible, .cf select:focus-visible, .cf textarea:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.cf-err { color: #ffb3c9; font-weight: 800; margin: 0 0 14px; }
+.cf-go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cf-plan h3 { color: var(--ink); }
+.cf-plan dl { margin: 0; }
+.cf-plan dt { color: var(--sun-2); font-weight: 800; }
+.cf-plan dd { margin: 2px 0 16px; overflow-wrap: anywhere; }
+.cf-plan .cf-price { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; color: var(--sun-2); display: block; }
+.cf-sent { margin: 14px 0 0; }
+@media (min-width: 900px) { .cf { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .cf-plan { position: sticky; top: 90px; } }
+@media (max-width: 899px) { .cf-plan:not(.is-done) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cf-bar i { transition: none; } }

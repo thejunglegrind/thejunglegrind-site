@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/camp-form.css">
   <style>
     .camp { display: flex; flex-direction: column; gap: 14px; }
     .camp h3, .camp p { margin: 0; }
@@ -267,7 +268,7 @@
               <li>One round filmed and reviewed</li>
               <li>All levels</li>
             </ul>
-            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Three-Day%20Start%20%283%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Ask for this camp</a>
+            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Three-Day%20Start%20%283%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" data-camp="3">Make it mine</a>
           </article>
           <article class="discipline camp">
             <h3>Competition Week</h3>
@@ -280,7 +281,7 @@
               <li>A jungle day and a sunrise swim</li>
               <li>All levels</li>
             </ul>
-            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Competition%20Week%20%287%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Ask for this camp</a>
+            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Competition%20Week%20%287%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" data-camp="7">Make it mine</a>
           </article>
           <article class="discipline camp">
             <h3>Competition Camp</h3>
@@ -293,7 +294,7 @@
               <li>Two jungle days</li>
               <li>All levels</li>
             </ul>
-            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Competition%20Camp%20%2814%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Ask for this camp</a>
+            <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27m%20interested%20in%20the%20Competition%20Camp%20%2814%20days%29.%0AStart%20date%3A%20%0AName%3A%20%0AExperience%3A%20%0AInjuries%20I%20should%20know%20about%3A%20%0AHow%20many%20of%20us%3A%20%0AWhere%20I%27d%20like%20to%20stay%20%28with%20you%2C%20a%20hotel%2C%20not%20sure%29%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20" data-camp="14">Make it mine</a>
           </article>
         </div>
         <p style="max-width:680px;margin-top:28px">Just want to train? It's $15 a day, $90 a week with one free private session, or $280 a month with two. <a href="/mma#prices">See the gym prices</a></p>
@@ -301,8 +302,10 @@
     </section>
 
     <section id="stay">
-      <div class="wrap prose">
+      <div class="wrap">
         <h2 class="two-line"><span class="bubble">Customize</span><br><span class="sun-text">your camp.</span></h2>
+        <p style="max-width:680px">Talk to Zac to design your camp. Answer five short questions and it's built around you. Camps are for ages 18 and over.</p>
+        <div class="prose" id="cf-plain">
         <p>Talk to Zac to design your camp. There's a variety of places to stay, starting from about $10 a night: our own accommodation, and guesthouses and hotels in town. Tell him:</p>
         <ul class="ticks">
           <li>Your dates</li>
@@ -313,6 +316,37 @@
         <p class="muted" style="margin-top:18px">You get the price before you pay anything. Want to stay longer, or come in February? Ask, and he'll put a plan together for you.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%20want%20to%20train%20in%20Banlung%20and%20I%20need%20a%20place%20to%20stay.%0ADates%3A%20%0AHow%20many%20of%20us%3A%20%0AKind%20of%20place%2C%20and%20budget%20a%20night%3A%20%0AFood%20%28vegan%2C%20allergies%29%3A%20%0AName%3A%20%0AExperience%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Talk to Zac</a>
+        </div>
+        </div>
+        <div class="cf" id="cf" hidden>
+          <form class="cf-form" id="cf-form" novalidate>
+            <div class="cf-bar" aria-hidden="true"><i style="width:0"></i></div>
+            <div data-step><h3 tabindex="-1">First, who are you?</h3><div class="cf-q"><label for="cf-n">What should Zac call you?</label><input type="text" id="cf-n" name="name" maxlength="60" autocomplete="name"></div><div class="cf-q"><label for="cf-c">Where are you from?<small>It changes your visa, your way here and the event we suggest. It never changes the price.</small></label><select id="cf-c" name="country" autocomplete="country"><option value="">Pick your country</option></select></div></div>
+            <div data-step hidden><h3 tabindex="-1" data-hi="Good to meet you, {n}. What brings you here?" data-no="What brings you here?">What brings you here?</h3><fieldset class="cf-q"><legend>Pick the closest one</legend><div class="cf-pick"><label><input type="radio" name="goal" value="first"><span>My first tournament</span></label><label><input type="radio" name="goal" value="next"><span>My next tournament</span></label><label><input type="radio" name="goal" value="fight"><span>An MMA fight</span></label><label><input type="radio" name="goal" value="learn"><span>I want to learn</span></label><label><input type="radio" name="goal" value="name"><span>I want people to know my name</span></label><label><input type="radio" name="goal" value="trip"><span>Training and the jungle</span></label></div></fieldset><div class="cf-q"><label for="cf-w">What would make this trip worth it?<small>One line is enough. Zac reads it.</small></label><textarea id="cf-w" name="win" maxlength="240"></textarea></div></div>
+            <div data-step hidden><h3 tabindex="-1" data-hi="Where are you now, {n}?" data-no="Where are you now?">Where are you now?</h3><fieldset class="cf-q"><legend>How long have you trained?</legend><div class="cf-pick"><label><input type="radio" name="level" value="new"><span>I'm new</span></label><label><input type="radio" name="level" value="2"><span>Under 2 years</span></label><label><input type="radio" name="level" value="5"><span>2 to 5 years</span></label><label><input type="radio" name="level" value="more"><span>Over 5 years</span></label><label><input type="radio" name="level" value="pro"><span>I compete or fight</span></label></div></fieldset><fieldset class="cf-q"><legend>What do you know best?</legend><div class="cf-pick"><label><input type="radio" name="style" value="none"><span>Nothing yet</span></label><label><input type="radio" name="style" value="wrestling"><span>Wrestling</span></label><label><input type="radio" name="style" value="bjj"><span>BJJ or no-gi</span></label><label><input type="radio" name="style" value="striking"><span>Striking</span></label><label><input type="radio" name="style" value="mma"><span>MMA</span></label></div></fieldset><div class="cf-q"><label for="cf-i">Any injuries Zac should know about?<small>You can skip this one.</small></label><input type="text" id="cf-i" name="injury" maxlength="200" autocomplete="off"></div></div>
+            <div data-step hidden><h3 tabindex="-1">When are you coming?</h3><fieldset class="cf-q"><legend>When?</legend><div class="cf-pick"><label><input type="radio" name="when" value="jan"><span>January 15 to 30</span></label><label><input type="radio" name="when" value="later"><span>Another time</span></label></div></fieldset><div class="cf-q" id="cf-start" hidden><label for="cf-d">Which day do you want to start?<small>Leave it empty if you don't know yet.</small></label><input type="date" id="cf-d" name="start" min="2027-01-15" max="2027-01-28"></div><div class="cf-q" id="cf-later" hidden><label for="cf-l">Which month?</label><input type="text" id="cf-l" name="later" maxlength="60" autocomplete="off"></div><fieldset class="cf-q"><legend>For how long?</legend><div class="cf-pick"><label><input type="radio" name="days" value="3"><span>3 days, $99</span></label><label><input type="radio" name="days" value="7"><span>7 days, $199</span></label><label><input type="radio" name="days" value="14"><span>14 days, $269</span></label><label><input type="radio" name="days" value="long"><span>Longer</span></label><label><input type="radio" name="days" value="unsure"><span>Not sure</span></label></div></fieldset><fieldset class="cf-q"><legend>Who's coming?</legend><div class="cf-pick"><label><input type="radio" name="who" value="one"><span>Just me</span></label><label><input type="radio" name="who" value="two"><span>Two of us</span></label><label><input type="radio" name="who" value="group"><span>A group</span></label></div></fieldset><div class="cf-q" id="cf-count" hidden><label for="cf-k">How many of you?</label><input type="number" id="cf-k" name="count" min="3" max="40" inputmode="numeric"></div><div class="cf-q"><div class="cf-pick"><label><input type="checkbox" name="plus" value="1"><span>Somebody's coming who doesn't train</span></label></div></div></div>
+            <div data-step hidden><h3 tabindex="-1" data-hi="Last one, {n}. What do you need?" data-no="Last one. What do you need?">Last one. What do you need?</h3><fieldset class="cf-q"><legend>Where do you want to stay?</legend><div class="cf-pick"><label><input type="radio" name="stay" value="us"><span>With you</span></label><label><input type="radio" name="stay" value="town"><span>A hotel or guesthouse</span></label><label><input type="radio" name="stay" value="booked"><span>I've got a place</span></label><label><input type="radio" name="stay" value="unsure"><span>Not sure</span></label></div></fieldset><div class="cf-q"><label for="cf-b">Your budget a night<small>Places start from about $10.</small></label><input type="text" id="cf-b" name="budget" maxlength="40" autocomplete="off"></div><fieldset class="cf-q"><legend>What do you eat?<small>Tap all that fit.</small></legend><div class="cf-pick"><label><input type="checkbox" name="food" value="everything"><span>Everything</span></label><label><input type="checkbox" name="food" value="vegetarian"><span>Vegetarian</span></label><label><input type="checkbox" name="food" value="vegan"><span>Vegan</span></label><label><input type="checkbox" name="food" value="halal"><span>Halal</span></label><label><input type="checkbox" name="food" value="no beef"><span>No beef</span></label><label><input type="checkbox" name="food" value="no pork"><span>No pork</span></label></div></fieldset><div class="cf-q"><label for="cf-a">Any allergies?</label><input type="text" id="cf-a" name="allergy" maxlength="120" autocomplete="off"></div><fieldset class="cf-q"><legend>Do people follow you online?</legend><div class="cf-pick"><label><input type="radio" name="reach" value="none"><span>Not really</span></label><label><input type="radio" name="reach" value="small"><span>Under 10,000</span></label><label><input type="radio" name="reach" value="mid"><span>10,000 to 100,000</span></label><label><input type="radio" name="reach" value="big"><span>Over 100,000</span></label></div></fieldset><div class="cf-q" id="cf-handle" hidden><label for="cf-h">Where can Zac see your page?</label><input type="text" id="cf-h" name="handle" maxlength="120" autocomplete="off" autocapitalize="off" placeholder="@yourname"></div></div>
+            <div id="cf-send" hidden>
+              <h3 tabindex="-1" id="cf-ready" data-hi="It's ready, {n}. Send it to Zac." data-no="It's ready. Send it to Zac.">It's ready. Send it to Zac.</h3>
+              <p>Your answers go straight into your own message. We don't keep a copy. Zac writes back with your plan and your price, before you pay anything.</p>
+              <div class="cta-row">
+                <a class="btn btn-primary" id="cf-wa" href="https://wa.me/15406180904" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Send on WhatsApp</a>
+                <a class="btn btn-sky" id="cf-tg" href="https://t.me/+15406180904" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg> Telegram</a>
+                <button class="btn btn-ghost" id="cf-copy" type="button">Copy it</button>
+              </div>
+              <p class="cf-sent" id="cf-told" role="status" hidden></p>
+              <textarea id="cf-text" rows="8" aria-label="Your message to Zac" readonly hidden></textarea>
+            </div>
+            <p class="cf-err" role="alert" hidden></p>
+            <div class="cf-go" style="margin-top:18px">
+              <button class="btn btn-primary" id="cf-next" type="submit">Next</button>
+              <button class="btn btn-ghost" id="cf-back" type="button" hidden>Back</button>
+            </div>
+          </form>
+          <aside class="cf-plan" id="cf-plan" aria-labelledby="cf-title">
+            <h3 id="cf-title">Your camp</h3>
+            <dl></dl>
+          </aside>
         </div>
       </div>
     </section>
@@ -489,5 +523,6 @@
     </div>
   </footer>
   <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script src="/camp-form.js" defer></script>
 </body>
 </html>
