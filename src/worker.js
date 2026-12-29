@@ -24,7 +24,7 @@ const PREDICT = {
   picks: ["bambam", "varantak"],
   how: ["ko", "sub", "dec"],
   closes: Date.parse("2026-12-28T19:30:00+07:00"), // first fight of the night, Phnom Penh time
-  result: null, // e.g. { winner: "bambam", how: "sub" }
+  result: { winner: "varantak", how: "dec" }, // three rounds, from Zac, 29 Dec 2026
 };
 // zaccrush.com shows the same game and shares the same count.
 // Ready-made lines for the wall. The words, in English and Khmer, are in predict.js.

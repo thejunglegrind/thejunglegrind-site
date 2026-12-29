@@ -5,7 +5,7 @@ Both come from this one file, so they always match. Edit here, then run from the
     python3 tools/build-bam-bam.py && node tools/sync-footer.mjs
 
 L("English", "Khmer") holds every line. The Khmer was written by Claude (Dec 27, 2026): have a native speaker read it.
-After a fight: move it from NEXT to BOUTS, change the record in RECORD, and set PREDICT.result in src/worker.js. Results only when Zac says.
+After a fight: change the stats in the hero, its line in `bouts`, the "Last fight" block, and PREDICT.result in src/worker.js. Results only when Zac says.
 Pictures of the man beside BAM BAM are fine; he isn't named, because Zac hasn't said who he is.
 """
 import html, json, re
@@ -16,9 +16,8 @@ PUB = ROOT / "public"
 SITE = "https://thejunglegrind.com"
 YT = "https://www.youtube.com/@TheJungleGrindWithZac"
 ZYT = "https://www.youtube.com/@zac_crush"
-MAP = "https://www.google.com/maps/search/?api=1&amp;query=MPL%20Cambodia%20Arena%2C%20Phnom%20Penh"
 IMG = "/img/bam-bam/"
-UPDATED = "2026-12-27"
+UPDATED = "2026-12-29"
 home = (PUB / "index.html").read_text()
 SPRITE = re.search(r"<svg width=\"0\".*?</svg>", home, re.S).group(0)
 FOOTER = (ROOT / "tools/footer.html").read_text().strip()
@@ -45,9 +44,9 @@ def build(km):
     def two(a, b, tag="h2"):
         return f'<{tag} class="two-line"><span class="bubble">{e(a)}</span><br><span class="sun-text">{e(b)}</span></{tag}>'
 
-    title = L("BAM BAM: Fight Record, Weigh-In & Pro MMA Debut | Jungle Grind MMA", "BAM BAM៖ ប្រវត្តិប្រកួត ថ្លឹងទម្ងន់ និងការប្រកួត MMA អាជីពលើកដំបូង")
-    desc = L("BAM BAM, the coconut farmer from Ratanakiri who fights pro on 28 Dec 2026 at Road to Vortex. His record, weigh-in videos, and a one-tap prediction: who wins?",
-             "BAM BAM កសិករដូងពីខេត្តរតនគិរី ប្រកួត MMA អាជីពលើកដំបូង ថ្ងៃទី ២៨ ធ្នូ ២០២៦ នៅ Road to Vortex។ មើលប្រវត្តិប្រកួត វីដេអូថ្លឹងទម្ងន់ ហើយទាយថាអ្នកណាឈ្នះ។")
+    title = L("BAM BAM: Fight Record, Pro MMA Debut Result & Videos | Jungle Grind MMA", "BAM BAM៖ ប្រវត្តិប្រកួត លទ្ធផលប្រកួត MMA អាជីពលើកដំបូង និងវីដេអូ")
+    desc = L("BAM BAM, the coconut farmer from Ratanakiri, went three rounds in his first pro MMA fight on 28 Dec 2026 and lost the decision. His record, story and videos.",
+             "BAM BAM កសិករដូងពីខេត្តរតនគិរី ប្រកួត MMA អាជីពលើកដំបូងគ្រប់ ៣ ទឹក ថ្ងៃទី ២៨ ធ្នូ ២០២៦ ហើយចាញ់ពិន្ទុ។ មើលប្រវត្តិប្រកួត រឿង និងវីដេអូរបស់គាត់។")
 
     # ------------------------------------------------------------------ hero
     hero = f'''    <section class="page-hero fighter-hero bb-hero">
@@ -56,15 +55,15 @@ def build(km):
           <a class="lang-btn" href="{'/bam-bam' if km else '/km/bam-bam'}" lang="{'en' if km else 'km'}" hreflang="{'en' if km else 'km'}">{'Read in English' if km else 'អានជាភាសាខ្មែរ'}</a>
           <span class="eyebrow">{L("Fighter #1 · Jungle Grind MMA", "អ្នកប្រយុទ្ធលេខ ១ · Jungle Grind MMA")}</span>
           <h1 class="two-line"><span class="bubble">{L("Meet", "ស្គាល់")}</span><br><span class="sun-text">BAM BAM.</span></h1>
-          <p class="muted">{L("Two months ago he was picking coconuts. Now he walks into a cage in Phnom Penh for his first pro MMA fight.", "ពីរខែមុន គាត់នៅបេះដូង។ ឥឡូវនេះ គាត់ឡើងប្រកួត MMA អាជីពលើកដំបូងនៅភ្នំពេញ។")}</p>
+          <p class="muted">{L("Two months ago he was picking coconuts. On 28 December he went three rounds in his first pro MMA fight.", "ពីរខែមុន គាត់នៅបេះដូង។ ថ្ងៃទី ២៨ ធ្នូ គាត់ប្រកួត MMA អាជីពលើកដំបូងគ្រប់ ៣ ទឹក។")}</p>
           <ul class="bb-stats">
-            <li><b>0-0</b><span>{L("Pro MMA", "MMA អាជីព")}</span></li>
+            <li><b>0-1</b><span>{L("Pro MMA", "MMA អាជីព")}</span></li>
             <li><b>1-1</b><span>{L("Other fights", "ការប្រកួតផ្សេងទៀត")}</span></li>
-            <li><b>2/2</b><span>{L("Ended by submission", "ចប់ដោយការចាប់ចង")}</span></li>
-            <li><b>53<small>{L("kg", "គីឡូ")}</small></b><span>{L("Next fight", "ការប្រកួតបន្ទាប់")}</span></li>
+            <li><b>3</b><span>{L("Fights in 18 days", "ការប្រកួតក្នុង ១៨ ថ្ងៃ")}</span></li>
+            <li><b>53<small>{L("kg", "គីឡូ")}</small></b><span>{L("Last fight", "ការប្រកួតចុងក្រោយ")}</span></li>
           </ul>
           <div class="cta-row">
-            {btn("#predict", L("Who wins? Tap to predict", "អ្នកណាឈ្នះ? ចុចទាយ"), "btn-primary")}
+            {btn("#record", L("How it went", "លទ្ធផលប្រកួត"), "btn-primary")}
             {btn("#weigh-in", L("Watch the weigh-in", "មើលថ្លឹងទម្ងន់"), "btn-sky")}
           </div>
         </div>
@@ -79,17 +78,16 @@ def build(km):
         <div class="bb-vs">
           <div class="bb-corner a"><img src="{IMG}cut-bam-bam.webp" width="289" height="420" alt=""><strong>BAM BAM</strong><span>{L("Jungle Grind MMA, Banlung", "Jungle Grind MMA, បានលុង")}</span></div>
           <div class="bb-mid">
-            <span class="eyebrow">{L("Next fight", "ការប្រកួតបន្ទាប់")}</span>
+            <span class="eyebrow">{L("Last fight", "ការប្រកួតចុងក្រោយ")}</span>
             <h2>Road to Vortex</h2>
-            <p>{L("Monday, 28 December 2026", "ថ្ងៃចន្ទ ទី ២៨ ខែធ្នូ ឆ្នាំ ២០២៦")}<br>{L("Gates 6:30 PM · Fights 7:30 PM", "បើកទ្វារ ម៉ោង ៦:៣០ ល្ងាច · ប្រកួត ម៉ោង ៧:៣០ យប់")}<br>MPL Arena, {L("Phnom Penh", "ភ្នំពេញ")}</p>
-            <ul class="bb-count" data-at="2026-12-28T19:30:00+07:00" data-w="{L("days,hours,min,sec", "ថ្ងៃ,ម៉ោង,នាទី,វិនាទី")}" hidden></ul>
-            <p class="bb-free">{L("Free entry", "ចូលមើលឥតគិតថ្លៃ")}</p>
+            <p>{L("Monday, 28 December 2026", "ថ្ងៃចន្ទ ទី ២៨ ខែធ្នូ ឆ្នាំ ២០២៦")}<br>MPL Arena, {L("Phnom Penh", "ភ្នំពេញ")}</p>
+            <p class="bb-free">{L("Three rounds. Lost by decision.", "បីទឹក។ ចាញ់ពិន្ទុ។")}</p>
           </div>
           <div class="bb-corner b"><img src="{IMG}cut-varantak.webp" width="246" height="420" alt=""><strong>Varantak Chanreach</strong><span>Cambodian Top Team</span></div>
         </div>
         <div class="cta-row center">
-          {btn(MAP, L("How to get there", "ផ្លូវទៅកន្លែងប្រកួត"), "btn-primary")}
-          {btn("https://zaccrush.com/km/road-to-vortex/" if km else "https://zaccrush.com/road-to-vortex/", L("All nine fights", "ការប្រកួតទាំង ៩ គូ"), "btn-sky")}
+          {btn("https://zaccrush.com/km/road-to-vortex/" if km else "https://zaccrush.com/road-to-vortex/", L("All nine fights", "ការប្រកួតទាំង ៩ គូ"), "btn-primary")}
+          {btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", L("Watch the full livestream", "មើលការផ្សាយផ្ទាល់ទាំងមូល"), "btn-sky")}
           {btn("https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/", L("Official post", "ប្រកាសផ្លូវការ"), icon="fb")}
         </div>
       </div>
@@ -97,11 +95,11 @@ def build(km):
 
     <section id="predict" class="alt bb-predict">
       <div class="wrap">
-        <span class="eyebrow">{L("One tap", "ចុចតែម្តង")}</span>
-        {two(L("Who", "អ្នកណា"), L("wins?", "ឈ្នះ?"))}
-        <p class="muted">{L("Tap a fighter. That’s it, you’re in. Just for fun, no money.", "ចុចលើអ្នកប្រយុទ្ធម្នាក់ គឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។")}</p>
+        <span class="eyebrow">{L("Your picks", "ការទាយរបស់អ្នក")}</span>
+        {two(L("Who did", "អ្នកបានទាយ"), L("you pick?", "អ្នកណា?"))}
+        <p class="muted">{L("Picks closed when the fights started. Varantak won by decision.", "ការទាយបានបិទពេលការប្រកួតចាប់ផ្តើម។ Varantak ឈ្នះពិន្ទុ។")}</p>
         <div data-predict data-lang="{'km' if km else 'en'}" data-share="{U}#predict"></div>
-        <noscript><p>{L("Turn on JavaScript to predict.", "សូមបើក JavaScript ដើម្បីទាយ។")}</p></noscript>
+        <noscript><p>{L("Turn on JavaScript to see the picks.", "សូមបើក JavaScript ដើម្បីមើលការទាយ។")}</p></noscript>
       </div>
     </section>'''
 
@@ -140,9 +138,9 @@ def build(km):
             </div>
           </li>'''
     bouts = [
-        bout("road-to-vortex-600.webp", 600, 800, L("Road to Vortex fight card poster", "ផ្ទាំងរូបភាព Road to Vortex"), L("28 Dec 2026", "២៨ ធ្នូ ២០២៦"), L("Next", "បន្ទាប់"), "is-next", L("vs Varantak Chanreach", "ទល់នឹង Varantak Chanreach"), "",
-             L("His first pro MMA fight. He isn’t walking in alone: every kid on the blue mats in Banlung is in his corner.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់មិនដើរចូលតែម្នាក់ឯងទេ៖ ក្មេងៗទាំងអស់នៅលើកម្រាលពណ៌ខៀវនៅបានលុង គាំទ្រគាត់។"),
-             [btn("#predict", L("Pick a winner", "ទាយអ្នកឈ្នះ"), "btn-primary"), btn("/competitions#vortex", L("The full fight card", "តារាងប្រកួតពេញ"))], ["Road to Vortex", "MMA", L("53 kg", "៥៣ គីឡូ"), "MPL Arena"]),
+        bout("road-to-vortex-600.webp", 600, 800, L("Road to Vortex fight card poster", "ផ្ទាំងរូបភាព Road to Vortex"), L("28 Dec 2026", "២៨ ធ្នូ ២០២៦"), L("Loss", "ចាញ់"), "is-lost", L("vs Varantak Chanreach", "ទល់នឹង Varantak Chanreach"), "",
+             L("His first pro MMA fight. He fought all three rounds and lost the decision. Zac, his coach, says the referees kept standing them up when BAM BAM was on top. Hun ChanReach, the promoter, told Zac he thought BAM BAM won. Thank you to him for letting him in and treating him well.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ Zac គ្រូរបស់គាត់ និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល BAM BAM នៅខាងលើ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បានប្រាប់ Zac ថា គាត់គិតថា BAM BAM ឈ្នះ។ អរគុណគាត់ ដែលឱ្យគាត់ចូលរួម ហើយរាក់ទាក់ចំពោះគាត់។"),
+             [btn("https://zaccrush.com/km/road-to-vortex/#result" if km else "https://zaccrush.com/road-to-vortex/#result", L("How it went", "លទ្ធផលប្រកួត"), "btn-primary"), btn("/competitions#vortex", L("The full fight card", "តារាងប្រកួតពេញ"))], [L("Decision", "ពិន្ទុ"), "Road to Vortex", "MMA", L("53 kg", "៥៣ គីឡូ"), "MPL Arena"]),
         bout("../adventures/kayak-crew-540.webp", 540, 720, L("Kayaks on the Se San River on the way to the island fight", "ទូកកាយ៉ាក់លើទន្លេសេសាន"), L("18 Dec 2026", "១៨ ធ្នូ ២០២៦"), L("Win", "ឈ្នះ"), "is-won", L("vs Bong Ah Run", "ទល់នឹង បង Ah Run"), "",
              L("Down the river by kayak to an island, then a fight on the sand against a combat veteran with a Krav Maga black belt. A drone filmed it. BAM BAM made him tap.", "ចុះទូកកាយ៉ាក់តាមទន្លេទៅកោះ រួចប្រកួតលើដីខ្សាច់ ទល់នឹងអតីតទាហានខ្សែក្រវាត់ខ្មៅ Krav Maga។ ដ្រូនថតពីលើអាកាស។ BAM BAM ចាប់ចងគាត់រហូតដល់សុំចុះចាញ់។"),
              [btn("/watch/island-fight-koh-horai-cambodia", L("Watch the build-up", "មើលមុនការប្រកួត"), "btn-sky")], [L("Submission", "ចាប់ចងឱ្យចុះចាញ់"), L("Koh Horai Island", "កោះហូរ៉ៃ"), L("Se San River", "ទន្លេសេសាន")]),
@@ -154,7 +152,7 @@ def build(km):
     record = f'''    <section id="record" class="alt">
       <div class="wrap">
         <span class="eyebrow">{L("Fight record", "ប្រវត្តិប្រកួត")}</span>
-        {two(L("Every fight,", "គ្រប់ការប្រកួត"), L("on camera.", "មានវីដេអូ។"))}
+        {two(L("Every fight", "គ្រប់ការប្រកួត"), L("so far.", "រហូតមកដល់ពេលនេះ។"))}
         <ol class="bb-bouts">
 {nl.join(bouts)}
         </ol>
@@ -218,7 +216,7 @@ def build(km):
     K = "https://zaccrush.com/km" if km else "https://zaccrush.com"
     follow = f'''    <section id="follow">
       <div class="wrap">
-        <span class="eyebrow">{L("Fight night", "យប់ប្រកួត")}</span>
+        <span class="eyebrow">{L("What’s next", "បន្ទាប់")}</span>
         {two(L("Follow", "តាមដាន"), L("the road.", "ផ្លូវនេះ។"))}
         <ul class="bb-links">
 {nl.join(f'          <li><a href="{u}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-{i}"/></svg><span><small>{n}</small><strong>{e(w)}</strong></span></a></li>' for i, n, w, u in links)}
@@ -257,6 +255,8 @@ def build(km):
             g.update({"@id": U + "#page", "url": U, "name": title, "description": desc, "inLanguage": "km" if km else "en", "dateModified": UPDATED, "primaryImageOfPage": f"{SITE}{IMG}weigh-in-hero-760.webp"})
         if g["@type"] == "Person":
             g["image"] = [f"{SITE}{IMG}weigh-in-hero-760.webp", f"{SITE}/img/bam-bam.webp"]
+        if g["@type"] == "SportsEvent":
+            g["description"] = "Road to Vortex MMA fight card. BAM BAM (Jungle Grind MMA) vs Varantak Chanreach, catchweight 53 kg: BAM BAM's pro MMA debut. Varantak Chanreach won by decision after three rounds."
         if g["@type"] == "BreadcrumbList":
             g["itemListElement"][-1]["item"] = U
     graph += [{"@type": "VideoObject", "name": n, "description": x, "thumbnailUrl": f"https://i.ytimg.com/vi/{i}/oar2.jpg", "uploadDate": u + "T20:31:00+07:00", "duration": t, "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/shorts/{i}", "about": {"@id": SITE + "/bam-bam#athlete"}} for i, n, x, u, t in vids]
@@ -287,17 +287,17 @@ def build(km):
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="The Jungle Grind">
   <meta property="og:locale" content="{'km_KH' if km else 'en_US'}">
-  <meta property="og:title" content="{L("Who wins? BAM BAM vs Varantak Chanreach", "អ្នកណាឈ្នះ? BAM BAM ទល់នឹង Varantak Chanreach")}">
+  <meta property="og:title" content="{L("BAM BAM went three rounds in his first pro fight", "BAM BAM ប្រកួតអាជីពលើកដំបូងគ្រប់ ៣ ទឹក")}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{U}">
-  <meta property="og:image" content="{SITE}{IMG}og-predict{'-km' if km else ''}.jpg">
+  <meta property="og:image" content="{SITE}{IMG}og-result.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BAM BAM vs Varantak Chanreach, Road to Vortex, 28 December 2026">
+  <meta property="og:image:alt" content="BAM BAM and Varantak Chanreach face to face at the Road to Vortex weigh-in">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{L("Who wins? BAM BAM vs Varantak Chanreach", "អ្នកណាឈ្នះ? BAM BAM ទល់នឹង Varantak Chanreach")}">
+  <meta name="twitter:title" content="{L("BAM BAM went three rounds in his first pro fight", "BAM BAM ប្រកួតអាជីពលើកដំបូងគ្រប់ ៣ ទឹក")}">
   <meta name="twitter:description" content="{e(desc)}">
-  <meta name="twitter:image" content="{SITE}{IMG}og-predict{'-km' if km else ''}.jpg">
+  <meta name="twitter:image" content="{SITE}{IMG}og-result.jpg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
