@@ -861,6 +861,7 @@ a:hover > .cover .play, a.cover:hover .play { transform: scale(1.14); background
 .bb-story p { font-size: 1.1rem; max-width: 62ch; }
 .bb-story > img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 24px; }
 @media (max-width: 759px) { .bb-story { grid-template-columns: 1fr; } }
+.bb-article { margin-top: 40px; } .bb-article h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.12; margin: 32px 0 10px; } .bb-article p, .bb-article li { color: var(--muted); font-size: 1.1rem; max-width: 62ch; } .bb-article ul { padding-left: 20px; display: grid; gap: 10px; } .bb-article strong { color: var(--ink); }
 .bb-made { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bb-made li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; border-radius: 22px; background: var(--card); }
 .bb-made .cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; } .bb-made .play { scale: .72; }

@@ -45,8 +45,8 @@ def build(km):
         return f'<{tag} class="two-line"><span class="bubble">{e(a)}</span><br><span class="sun-text">{e(b)}</span></{tag}>'
 
     title = L("BAM BAM: Fight Record, Pro MMA Debut Result & Videos | Jungle Grind MMA", "BAM BAM៖ ប្រវត្តិប្រកួត លទ្ធផលប្រកួត MMA អាជីពលើកដំបូង និងវីដេអូ")
-    desc = L("BAM BAM, the coconut farmer from Ratanakiri, went three rounds in his first pro MMA fight on 28 Dec 2026 and lost the decision. His record, story and videos.",
-             "BAM BAM កសិករដូងពីខេត្តរតនគិរី ប្រកួត MMA អាជីពលើកដំបូងគ្រប់ ៣ ទឹក ថ្ងៃទី ២៨ ធ្នូ ២០២៦ ហើយចាញ់ពិន្ទុ។ មើលប្រវត្តិប្រកួត រឿង និងវីដេអូរបស់គាត់។")
+    desc = L("BAM BAM, the coconut farmer from Ratanakiri, went three rounds in his first pro MMA fight on 28 Dec 2026, lost the decision and won Takedown of the Night. His record, story and videos.",
+             "BAM BAM កសិករដូងពីខេត្តរតនគិរី ប្រកួត MMA អាជីពលើកដំបូងគ្រប់ ៣ ទឹក ថ្ងៃទី ២៨ ធ្នូ ២០២៦ ចាញ់ពិន្ទុ ហើយឈ្នះរង្វាន់ Takedown of the Night។ មើលប្រវត្តិប្រកួត រឿង និងវីដេអូរបស់គាត់។")
 
     # ------------------------------------------------------------------ hero
     hero = f'''    <section class="page-hero fighter-hero bb-hero">
@@ -81,7 +81,7 @@ def build(km):
             <span class="eyebrow">{L("Last fight", "ការប្រកួតចុងក្រោយ")}</span>
             <h2>Road to Vortex</h2>
             <p>{L("Monday, 28 December 2026", "ថ្ងៃចន្ទ ទី ២៨ ខែធ្នូ ឆ្នាំ ២០២៦")}<br>MPL Arena, {L("Phnom Penh", "ភ្នំពេញ")}</p>
-            <p class="bb-free">{L("Three rounds. Lost by decision.", "បីទឹក។ ចាញ់ពិន្ទុ។")}</p>
+            <p class="bb-free">{L("Three rounds. Lost by decision. Won Takedown of the Night.", "បីទឹក។ ចាញ់ពិន្ទុ។ ឈ្នះរង្វាន់ Takedown of the Night។")}</p>
           </div>
           <div class="bb-corner b"><img src="{IMG}cut-varantak.webp" width="246" height="420" alt=""><strong>Varantak Chanreach</strong><span>Cambodian Top Team</span></div>
         </div>
@@ -139,8 +139,8 @@ def build(km):
           </li>'''
     bouts = [
         bout("road-to-vortex-600.webp", 600, 800, L("Road to Vortex fight card poster", "ផ្ទាំងរូបភាព Road to Vortex"), L("28 Dec 2026", "២៨ ធ្នូ ២០២៦"), L("Loss", "ចាញ់"), "is-lost", L("vs Varantak Chanreach", "ទល់នឹង Varantak Chanreach"), "",
-             L("His first pro MMA fight. He fought all three rounds and lost the decision. Zac, his coach, says the referees kept standing them up when BAM BAM was on top. Hun ChanReach, the promoter, told Zac about BAM BAM on camera: “Technically no experience, and then he took on almost an elite striker. So he did good.” Thank you to him for letting him in and treating him well.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ Zac គ្រូរបស់គាត់ និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល BAM BAM នៅខាងលើ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បាននិយាយក្នុងវីដេអូថា៖ «ជាក់ស្តែង គាត់គ្មានបទពិសោធន៍ទេ ហើយគាត់ប្រកួតជាមួយអ្នកវាយប្រហារស្ទើរតែកម្រិតកំពូល។ ដូច្នេះ គាត់ធ្វើបានល្អ»។ អរគុណគាត់ ដែលឱ្យគាត់ចូលរួម ហើយរាក់ទាក់ចំពោះគាត់។"),
-             [btn("https://zaccrush.com/km/road-to-vortex/#result" if km else "https://zaccrush.com/road-to-vortex/#result", L("How it went", "លទ្ធផលប្រកួត"), "btn-primary"), btn("/competitions#vortex", L("The full fight card", "តារាងប្រកួតពេញ"))], [L("Decision", "ពិន្ទុ"), "Road to Vortex", "MMA", L("53 kg", "៥៣ គីឡូ"), "MPL Arena"]),
+             L("His first pro MMA fight. He fought all three rounds, lost the decision and won Takedown of the Night. Zac, his coach, says the referees kept standing them up when BAM BAM was on top. Hun ChanReach, the promoter, told Zac about BAM BAM on camera: “Technically no experience, and then he took on almost an elite striker. So he did good.” Thank you to him for letting him in and treating him well.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ចាញ់ពិន្ទុ ហើយឈ្នះរង្វាន់ Takedown of the Night។ Zac គ្រូរបស់គាត់ និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល BAM BAM នៅខាងលើ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បាននិយាយក្នុងវីដេអូថា៖ «ជាក់ស្តែង គាត់គ្មានបទពិសោធន៍ទេ ហើយគាត់ប្រកួតជាមួយអ្នកវាយប្រហារស្ទើរតែកម្រិតកំពូល។ ដូច្នេះ គាត់ធ្វើបានល្អ»។ អរគុណគាត់ ដែលឱ្យគាត់ចូលរួម ហើយរាក់ទាក់ចំពោះគាត់។"),
+             [btn("https://zaccrush.com/km/road-to-vortex/#result" if km else "https://zaccrush.com/road-to-vortex/#result", L("How it went", "លទ្ធផលប្រកួត"), "btn-primary"), btn("/competitions#vortex", L("The full fight card", "តារាងប្រកួតពេញ"))], [L("Decision", "ពិន្ទុ"), "Takedown of the Night", "Road to Vortex", "MMA", L("53 kg", "៥៣ គីឡូ"), "MPL Arena"]),
         bout("../adventures/kayak-crew-540.webp", 540, 720, L("Kayaks on the Se San River on the way to the island fight", "ទូកកាយ៉ាក់លើទន្លេសេសាន"), L("18 Dec 2026", "១៨ ធ្នូ ២០២៦"), L("Win", "ឈ្នះ"), "is-won", L("vs Bong Ah Run", "ទល់នឹង បង Ah Run"), "",
              L("Down the river by kayak to an island, then a fight on the sand against a combat veteran with a Krav Maga black belt. A drone filmed it. BAM BAM made him tap.", "ចុះទូកកាយ៉ាក់តាមទន្លេទៅកោះ រួចប្រកួតលើដីខ្សាច់ ទល់នឹងអតីតទាហានខ្សែក្រវាត់ខ្មៅ Krav Maga។ ដ្រូនថតពីលើអាកាស។ BAM BAM ចាប់ចងគាត់រហូតដល់សុំចុះចាញ់។"),
              [btn("/zac-crush-cambodia#island-fight", L("Watch the build-up", "មើលមុនការប្រកួត"), "btn-sky")], [L("Submission", "ចាប់ចងឱ្យចុះចាញ់"), L("Koh Horai Island", "កោះហូរ៉ៃ"), L("Se San River", "ទន្លេសេសាន")]),
@@ -163,13 +163,33 @@ def build(km):
     made = [("RXg2d72mgSg", L("800 m, twice", "៨០០ ម៉ែត្រ ២ ដង"), L("Seven weeks ago he struggled to swim 300. Now it’s across the lake and back.", "ប្រាំពីរសប្តាហ៍មុន ហែល ៣០០ ម៉ែត្រក៏ពិបាក។ ឥឡូវ ហែលឆ្លងបឹងទៅមក។")),
             ("CcElYtIz4PA", L("The work", "ការហ្វឹកហាត់"), L("Takedowns, the heavy bag, then the lake. Every day.", "បោកទម្លាក់ វាយការ៉ុង រួចហែលទឹក។")),
             ("fBYSxPm_C48", L("Zero sport", "មិនធ្លាប់លេងកីឡា"), L("He never played sports and had never been in a real fight. Then a gym opened, and it was free.", "គាត់មិនធ្លាប់លេងកីឡា ហើយមិនធ្លាប់ប្រកួតទេ។ រួចក្លឹបមួយបើក ហើយហ្វឹកហាត់ឥតគិតថ្លៃ។"))]
+    # The article (Zac, Dec 29, 2026: "write an article on thejunglegrind.com"). It lives on this page and not on one of its own, because he wants fewer pages.
+    # English only until a Khmer speaker can write it. Facts: the record above, Zac's own videos, and /bam-media for the sponsorship.
+    article = "" if km else f'''
+        <div class="prose bb-article" id="two-months">
+          <h3>Two months from the farm to a pro fight</h3>
+          <p>Zac met BAM BAM on a coconut farm on the Se San River and offered him a deal. They would swim to an island and wrestle, and if he had what it takes, he could become a fighter. BAM BAM said “Deal” and they got in the water.</p>
+          <p>He could hardly swim 300 metres then. Training was takedowns, the heavy bag and the lake. Seven weeks later he swam 800 metres across Yeak Laom and 800 back.</p>
+          <h3>Three fights in 18 days</h3>
+          <p>On 11 December he lost his first grappling match in Phnom Penh to a slam and an armbar. He took the night bus home and trained. On 18 December he fought a combat veteran on a river island and won by submission. On 28 December he was in the cage at Road to Vortex.</p>
+          <p>Half a minute into round one he was on top against the fence, gloves over Varantak Chanreach’s face, when the referee moved his hands away. The referee stood them up three times in the first two rounds with BAM BAM on top. Between those he lifted Varantak off the mat and brought him down. In round three his overhand right put Varantak on his hands and knees. Varantak got up, finished the fight on top and won the decision. BAM BAM left with Takedown of the Night. “He went the entire distance,” Zac said the next day. “I’m very proud of that, and I’m proud of our team.”</p>
+          <h3>Who pays for it</h3>
+          <p>Local athletes train free at Jungle Grind MMA. <a href="/bam-media">BAM Media</a> sponsors BAM BAM and covers his food, lodging and travel for a year. It is backing five Cambodian fighters under The Jungle Grind. BAM BAM is the first, and four places are open.</p>
+          <h3>If you want to fight in Cambodia</h3>
+          <ul>
+            <li><strong>Cambodian fighters:</strong> message Zac with your experience, your record and your weight. Training is free, and you can ask about the four sponsored places.</li>
+            <li><strong>Fighters from abroad:</strong> train by the day, week or month. With <a href="/mma#prices">Document Your Journey</a> we film your training, and you get an island fight, a bout on a promotion, or both. It’s by application.</li>
+            <li><strong>New to all of it:</strong> start with training and a grappling match. Two months was fast, and Zac tells most people to <a href="https://zaccrush.com/articles/how-long-to-train-before-first-mma-fight/" target="_blank" rel="noopener">take a year or two before a first MMA fight</a>.</li>
+          </ul>
+          <p>The next dates are on the <a href="/competitions">competition schedule</a>.</p>
+        </div>'''
     story = f'''    <section id="story">
       <div class="wrap">
         <span class="eyebrow">{L("His story", "រឿងរបស់គាត់")}</span>
         {two(L("No sports.", "មិនធ្លាប់លេងកីឡា។"), L("All heart.", "តែបេះដូងធំ។"))}
         <div class="bb-story">
           <div>
-            <p class="muted">{L("Dar, known as BAM BAM, is Tampuon, from Banlung in Ratanakiri, in the far northeast of Cambodia. He farmed coconuts. The province didn’t have a single martial arts gym until Jungle Grind MMA opened, and he became the first fighter to train there under Zac Crush.", "ដារ ហៅ BAM BAM ជាជនជាតិទំពួន មកពីបានលុង ខេត្តរតនគិរី ភាគឦសាននៃកម្ពុជា។ គាត់ជាកសិករដូង។ មុនពេល Jungle Grind MMA បើក ខេត្តនេះគ្មានក្លឹបក្បាច់គុនសូម្បីមួយ។ គាត់ជាអ្នកប្រយុទ្ធទីមួយដែលហ្វឹកហាត់ជាមួយ Zac Crush។")}</p>
+            <p class="muted">{L("Dar, known as BAM BAM, is Tampuon, from Banlung in Ratanakiri, in the far northeast of Cambodia. He farmed coconuts. He had never played a sport when Jungle Grind MMA opened in town. He became the first fighter to train there under Zac Crush.", "ដារ ហៅ BAM BAM ជាជនជាតិទំពួន មកពីបានលុង ខេត្តរតនគិរី ភាគឦសាននៃកម្ពុជា។ គាត់ជាកសិករដូង។ មុនពេល Jungle Grind MMA បើក ខេត្តនេះគ្មានក្លឹបក្បាច់គុនសូម្បីមួយ។ គាត់ជាអ្នកប្រយុទ្ធទីមួយដែលហ្វឹកហាត់ជាមួយ Zac Crush។")}</p>
             <p class="muted">{L("He’s soft-spoken. He works hard. BAM Media sponsors him, and he trains for free, like every local in Banlung can.", "គាត់និយាយតិច ធ្វើការខ្លាំង។ BAM Media ឧបត្ថម្ភគាត់ ហើយគាត់ហ្វឹកហាត់ឥតគិតថ្លៃ ដូចប្រជាជនក្នុងតំបន់គ្រប់រូប។")}</p>
             <div class="cta-row">
               {btn("/mma", L("His gym", "ក្លឹបរបស់គាត់"), "btn-primary")}
@@ -178,7 +198,7 @@ def build(km):
             </div>
           </div>
           <img src="/img/bam-bam.webp" width="664" height="1184" loading="lazy" alt="{L("BAM BAM flexing in a navy Cambodia jersey with BAM on the chest, in a green field in Ratanakiri", "BAM BAM ពាក់អាវកម្ពុជា នៅវាលស្រែក្នុងខេត្តរតនគិរី")}">
-        </div>
+        </div>{article}
         <ul class="bb-made">
 {nl.join(f'          <li><a class="cover" href="https://www.youtube.com/shorts/{i}" data-yt="{i}" target="_blank" rel="noopener" aria-label="{L("Play", "ចាក់")}: {e(a)}"><img src="{IMG}{i}.webp" width="360" height="640" loading="lazy" alt=""><i class="play" aria-hidden="true"></i></a><div><b>{e(a)}</b><p class="muted">{e(b)}</p></div></li>' for i, a, b in made)}
         </ul>
@@ -256,9 +276,14 @@ def build(km):
         if g["@type"] == "Person":
             g["image"] = [f"{SITE}{IMG}weigh-in-hero-760.webp", f"{SITE}/img/bam-bam.webp"]
         if g["@type"] == "SportsEvent":
-            g["description"] = "Road to Vortex MMA fight card. BAM BAM (Jungle Grind MMA) vs Varantak Chanreach, catchweight 53 kg: BAM BAM's pro MMA debut. Varantak Chanreach won by decision after three rounds."
+            g["description"] = "Road to Vortex MMA fight card. BAM BAM (Jungle Grind MMA) vs Varantak Chanreach, catchweight 53 kg: BAM BAM's pro MMA debut. Varantak Chanreach won by decision after three rounds. BAM BAM won Takedown of the Night."
         if g["@type"] == "BreadcrumbList":
             g["itemListElement"][-1]["item"] = U
+    graph = [g for g in graph if g["@type"] != "Article"]
+    if not km:
+        graph.append({"@type": "Article", "@id": U + "#two-months", "headline": "BAM BAM: two months from the coconut farm to a pro MMA fight", "description": "How BAM BAM of Jungle Grind MMA trained for two months, fought three times in 18 days and won Takedown of the Night at Road to Vortex in Phnom Penh.",
+                      "url": U + "#two-months", "image": f"{SITE}{IMG}og-result.jpg", "datePublished": "2026-12-29", "dateModified": UPDATED, "inLanguage": "en", "mainEntityOfPage": {"@id": U + "#page"},
+                      "author": {"@type": "Organization", "name": "The Jungle Grind", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "The Jungle Grind", "url": SITE + "/"}, "about": {"@id": SITE + "/bam-bam#athlete"}})
     graph += [{"@type": "VideoObject", "name": n, "description": x, "thumbnailUrl": f"https://i.ytimg.com/vi/{i}/oar2.jpg", "uploadDate": u + "T20:31:00+07:00", "duration": t, "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/shorts/{i}", "about": {"@id": SITE + "/bam-bam#athlete"}} for i, n, x, u, t in vids]
     data["@graph"] = graph
     ld = json.dumps(data, indent=1, ensure_ascii=False)
