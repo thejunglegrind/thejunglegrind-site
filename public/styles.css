@@ -682,7 +682,7 @@ footer.site .wrap { display: grid; gap: 28px; }
 .crumbs { margin-bottom: 18px; font-size: 0.9rem; font-weight: 800; color: var(--muted); }
 .crumbs a { color: var(--sky-2); }
 .watch-layout { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
-.watch-head h1 { margin: 0; font-size: clamp(1.9rem, 8.4vw, 4rem); }
+.watch-head :is(h1, h2) { margin: 0; font-size: clamp(1.9rem, 8.4vw, 4rem); }
 @media (max-width: 319px) { .hub-hero h1 { font-size: 2.6rem; } }
 /* The player loads at its real size, high on the page, so search engines can see it is the main content. */
 .watch-player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; border: 2px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
