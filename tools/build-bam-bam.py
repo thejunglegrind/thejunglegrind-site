@@ -87,6 +87,7 @@ def build(km):
         </div>
         <div class="cta-row center">
           {btn("https://zaccrush.com/km/road-to-vortex/" if km else "https://zaccrush.com/road-to-vortex/", L("All nine fights", "ការប្រកួតទាំង ៩ គូ"), "btn-primary")}
+          {btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", L("Watch the full livestream", "មើលការផ្សាយផ្ទាល់ទាំងមូល"), "btn-sky")}
           {btn("https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/", L("Official post", "ប្រកាសផ្លូវការ"), icon="fb")}
         </div>
       </div>
@@ -138,7 +139,7 @@ def build(km):
           </li>'''
     bouts = [
         bout("road-to-vortex-600.webp", 600, 800, L("Road to Vortex fight card poster", "ផ្ទាំងរូបភាព Road to Vortex"), L("28 Dec 2026", "២៨ ធ្នូ ២០២៦"), L("Loss", "ចាញ់"), "is-lost", L("vs Varantak Chanreach", "ទល់នឹង Varantak Chanreach"), "",
-             L("His first pro MMA fight. He fought all three rounds and lost the decision. Zac, his coach, says the referees kept standing them up when BAM BAM was on top. Thank you to Hun ChanReach for letting him in and treating him well.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ Zac គ្រូរបស់គាត់ និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល BAM BAM នៅខាងលើ។ អរគុណ Hun ChanReach ដែលឱ្យគាត់ចូលរួម ហើយរាក់ទាក់ចំពោះគាត់។"),
+             L("His first pro MMA fight. He fought all three rounds and lost the decision. Zac, his coach, says the referees kept standing them up when BAM BAM was on top. Hun ChanReach, the promoter, told Zac he thought BAM BAM won. Thank you to him for letting him in and treating him well.", "ការប្រកួត MMA អាជីពលើកដំបូងរបស់គាត់។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ Zac គ្រូរបស់គាត់ និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល BAM BAM នៅខាងលើ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បានប្រាប់ Zac ថា គាត់គិតថា BAM BAM ឈ្នះ។ អរគុណគាត់ ដែលឱ្យគាត់ចូលរួម ហើយរាក់ទាក់ចំពោះគាត់។"),
              [btn("https://zaccrush.com/km/road-to-vortex/#result" if km else "https://zaccrush.com/road-to-vortex/#result", L("How it went", "លទ្ធផលប្រកួត"), "btn-primary"), btn("/competitions#vortex", L("The full fight card", "តារាងប្រកួតពេញ"))], [L("Decision", "ពិន្ទុ"), "Road to Vortex", "MMA", L("53 kg", "៥៣ គីឡូ"), "MPL Arena"]),
         bout("../adventures/kayak-crew-540.webp", 540, 720, L("Kayaks on the Se San River on the way to the island fight", "ទូកកាយ៉ាក់លើទន្លេសេសាន"), L("18 Dec 2026", "១៨ ធ្នូ ២០២៦"), L("Win", "ឈ្នះ"), "is-won", L("vs Bong Ah Run", "ទល់នឹង បង Ah Run"), "",
              L("Down the river by kayak to an island, then a fight on the sand against a combat veteran with a Krav Maga black belt. A drone filmed it. BAM BAM made him tap.", "ចុះទូកកាយ៉ាក់តាមទន្លេទៅកោះ រួចប្រកួតលើដីខ្សាច់ ទល់នឹងអតីតទាហានខ្សែក្រវាត់ខ្មៅ Krav Maga។ ដ្រូនថតពីលើអាកាស។ BAM BAM ចាប់ចងគាត់រហូតដល់សុំចុះចាញ់។"),
