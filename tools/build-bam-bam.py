@@ -277,6 +277,12 @@ def build(km):
             g["image"] = [f"{SITE}{IMG}weigh-in-hero-760.webp", f"{SITE}/img/bam-bam.webp"]
         if g["@type"] == "SportsEvent":
             g["description"] = "Road to Vortex MMA fight card. BAM BAM (Jungle Grind MMA) vs Varantak Chanreach, catchweight 53 kg: BAM BAM's pro MMA debut. Varantak Chanreach won by decision after three rounds. BAM BAM won Takedown of the Night."
+            # Google's recommended event fields. Entry was free, from doors at 18:30.
+            fighters = [{"@type": "Person", "@id": SITE + "/bam-bam#athlete", "name": "BAM BAM", "url": SITE + "/bam-bam"}, {"@type": "Person", "name": "Varantak Chanreach"}]
+            g.update({"endDate": "2026-12-28", "url": SITE + "/competitions#vortex", "competitor": fighters, "performer": fighters,
+                      "offers": {"@type": "Offer", "name": "Free entry", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock",
+                                 "validFrom": g["doorTime"], "validThrough": "2026-12-28", "url": SITE + "/competitions#vortex"}})
+            g["organizer"]["url"] = "https://www.facebook.com/kun.khmer.3"
         if g["@type"] == "BreadcrumbList":
             g["itemListElement"][-1]["item"] = U
     graph = [g for g in graph if g["@type"] != "Article"]
