@@ -806,6 +806,7 @@ main div > .text-link { display: inline-flex; align-items: center; min-height: 4
 .cta-row { align-items: center; }
 .cta-row.center { justify-content: center; }
 .lang-btn { display: table; margin: 0 0 18px; padding: 9px 18px; border-radius: 999px; background: rgba(255,250,240,.1); border: 1px solid rgba(255,250,240,.26); font-weight: 800; font-size: .95rem; text-decoration: none; transition: background-color .2s, color .2s; }
+.lang-row { display: flex; flex-wrap: wrap; gap: 0 10px; }
 .lang-btn:hover { background: var(--sun-2); color: #2a1300; }
 .bb #predict, .bb #record, .bb #weigh-in, .bb #next-fight { scroll-margin-top: 64px; }
 @media (max-width: 900px) { .bb #predict, .bb #record, .bb #weigh-in, .bb #next-fight { scroll-margin-top: 112px; } }
@@ -908,6 +909,7 @@ html:lang(km) { --display: "Koulen", "Lilita One", "Khmer OS Muol Light", sans-s
 html:lang(km) body { font-family: "Kantumruy Pro", Nunito, "Khmer OS", "Noto Sans Khmer", system-ui, sans-serif; line-height: 1.75; }
 html:lang(km) main :is(h1, h2, h3, .bb-res b, .bb-corner strong, .bb-made b, .pk h3, .pk-man .n) { line-height: 1.45; letter-spacing: 0; }
 html:lang(km) .bubble { -webkit-text-stroke: 0; text-shadow: none; } html:lang(km) .eyebrow, html:lang(km) .short-card small { letter-spacing: 0; text-transform: none; }
+html:lang(vi) { --display: "Baloo 2", Nunito, sans-serif; } html:lang(vi) main :is(h1, h2, h3, .bb-res b, .bb-corner strong) { font-weight: 800; line-height: 1.25; letter-spacing: 0; } html:lang(vi) .two-line > span { white-space: normal; } /* Lilita One has no Vietnamese letters */
 html:lang(km) .two-line > span { white-space: normal; } html:lang(km) .btn { line-height: 1.5; }
 
 /* ---------- Clean look (Zac, Dec 28, 2026: "text is not easily readable, make it more simple and not as cluttered. cleaner ok", no emoji graphics) ----------

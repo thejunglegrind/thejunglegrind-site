@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds BAM BAM's fighter page in English and Khmer: public/bam-bam.html and public/km/bam-bam.html.
+"""Builds BAM BAM's fighter page in English, Khmer and Vietnamese: public/bam-bam.html, public/km/bam-bam.html and public/vi/bam-bam.html.
+The Vietnamese lines are in tools/bam_bam_vi.py, by their English line; the build stops if one is missing. It has no article and no prediction game.
 
 Both come from this one file, so they always match. Edit here, then run from the repo root:
     python3 tools/build-bam-bam.py && node tools/sync-footer.mjs
@@ -15,6 +16,8 @@ Pictures of the man beside BAM BAM are fine; he isn't named, because Zac hasn't 
 import html, json, re
 from pathlib import Path
 from urllib.parse import quote
+
+from bam_bam_vi import SKIP, VI
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "public"
@@ -81,10 +84,16 @@ META = {k: v.split() for k, v in {
     "DbzSozB1yug": "2026-12-30T07:17:55Z PT4M59S", "KHcWo-VqapA": "2026-11-17T01:05:16Z PT41S", "bLT-2HqB4fI": "2026-12-12T07:26:46Z PT27S", "BRkm3U8KRhk": "2026-12-17T07:43:05Z PT49S", "acvMGlEuY7U": "2026-12-27T13:30:14Z PT24S", "MDIFkahJ2N4": "2026-12-27T13:30:53Z PT43S", "CcElYtIz4PA": "2026-12-16T08:36:27Z PT32S", "1SG9lTHG60I": "2026-11-21T08:15:31Z PT18S", "RXg2d72mgSg": "2026-12-27T13:31:08Z PT32S", "eMmqEaKxBVU": "2026-11-14T13:07:56Z PT44S", "Y9Cx4kVBUO0": "2026-11-12T05:39:15Z PT59S", "oAZqOM_qeNQ": "2026-11-13T00:15:37Z PT1M7S", "u8Bg6pOI6ww": "2026-11-18T16:42:18Z PT47S", "RGVN-nU7z3M": "2026-12-03T00:00:18Z PT53S", "DKiDCMt_LE0": "2026-12-22T00:00:35Z PT40S", "2KcOKHHd9bA": "2026-12-21T04:30:50Z PT23S", "cXLZwCUiG7U": "2026-11-06T10:00:01Z PT5M3S", "5tVYYxE5B3c": "2026-11-30T13:28:34Z PT1M1S", "YYQDNzWUKZU": "2026-12-25T15:19:43Z PT1M31S", "bdvfZTLJluU": "2026-12-31T03:19:30Z PT2M41S", "nACpicLzPs4": "2026-12-27T16:51:43Z PT38S", "fBYSxPm_C48": "2026-12-27T09:02:40Z PT45S", "XPTmuAVczN4": "2026-12-25T01:18:39Z PT32S", "2xo4qQam8m4": "2026-12-23T00:00:01Z PT1M24S", "JSbZ8FUWVfo": "2026-12-14T08:29:15Z PT1M25S", "By6VGM9tQL0": "2026-12-30T07:17:58Z PT30S", "VlVgbTmSZdU": "2026-12-31T05:00:11Z PT27S", "ANi53VFmpWU": "2026-12-05T11:08:13Z PT10S", "w3wrcPkPnXs": "2026-12-07T07:36:57Z PT22S", "zDdS-Tu02vc": "2026-12-10T12:03:23Z PT30S", "G9ZQOtKe8Tg": "2026-12-25T01:22:03Z PT50S", "EOsK3wcVDsc": "2026-11-07T01:00:12Z PT1M6S", "Yv4nSPjyFpY": "2026-11-08T01:13:22Z PT15S", "PLzWJByi09c": "2026-11-11T02:48:29Z PT27S", "W7D8zMGX5AM": "2026-11-12T10:30:19Z PT19S", "TINgL1a4Cvc": "2026-11-13T11:53:35Z PT29S", "doOO6hNhxyE": "2026-11-15T14:09:41Z PT25S", "-ButC55JdGs": "2026-11-19T07:59:52Z PT14S"}.items()}
 
 
-def build(km):
-    L = lambda en, k: k if km else en
+def build(lang):
+    km, vi = lang == "km", lang == "vi"
+    missing = []
+
+    def L(en, k):
+        if vi and en not in VI and en not in SKIP:
+            missing.append(en)
+        return VI.get(en, en) if vi else k if km else en
     e = html.escape
-    here = "/km/bam-bam" if km else "/bam-bam"
+    here = "/bam-bam" if lang == "en" else f"/{lang}/bam-bam"
     U = SITE + here
 
     def btn(href, text, cls="btn-ghost", icon=""):
@@ -103,7 +112,7 @@ def build(km):
     hero = f'''    <section class="page-hero fighter-hero bb-hero">
       <div class="wrap grid-2">
         <div>
-          <a class="lang-btn" href="{'/bam-bam' if km else '/km/bam-bam'}" lang="{'en' if km else 'km'}" hreflang="{'en' if km else 'km'}">{'Read in English' if km else 'អានជាភាសាខ្មែរ'}</a>
+          <div class="lang-row">{"".join(f'<a class="lang-btn" href="{h}" lang="{c}" hreflang="{c}">{t}</a>' for c, h, t in (("en", "/bam-bam", "Read in English"), ("km", "/km/bam-bam", "អានជាភាសាខ្មែរ"), ("vi", "/vi/bam-bam", "Tiếng Việt")) if c != lang)}</div>
           <span class="eyebrow">{L("Fighter #1 · Jungle Grind MMA", "អ្នកប្រយុទ្ធលេខ ១ · Jungle Grind MMA")}</span>
           <h1 class="two-line"><span class="bubble">{L("Meet", "ស្គាល់")}</span><br><span class="sun-text">BAM BAM.</span></h1>
           <p class="muted">{L("Pro MMA fighter from Ratanakiri, Cambodia. He went all three rounds in his debut and won Takedown of the Night.", "អ្នកប្រយុទ្ធ MMA អាជីពមកពីខេត្តរតនគិរី កម្ពុជា។ គាត់ប្រកួតគ្រប់ ៣ ទឹកក្នុងការប្រកួតអាជីពលើកដំបូង ហើយឈ្នះរង្វាន់ Takedown of the Night។")}</p>
@@ -238,7 +247,7 @@ def build(km):
     # ------------------------------------------------------------------ made in the jungle
     # The article (Zac, Dec 29, 2026: "write an article on thejunglegrind.com"). It lives on this page and not on one of its own, because he wants fewer pages.
     # English only until a Khmer speaker can write it. Facts: the record above, Zac's own videos, and /bam-media for the sponsorship.
-    article = "" if km else f'''
+    article = "" if lang != "en" else f'''
         <div class="prose bb-article" id="two-months">
           <h3>Two months from the farm to a pro fight</h3>
           <p>Zac met BAM BAM on a coconut farm on the Se San River and offered him a deal. They would swim to an island and wrestle, and if he had what it takes, he could become a fighter. BAM BAM said “Deal” and they got in the water.</p>
@@ -311,7 +320,7 @@ def build(km):
         <div class="cta-row center">
           {btn(WA, L("Offer a fight on WhatsApp", "ផ្ញើតាម WhatsApp"), "btn-primary")}
           {btn("https://t.me/+15406180904", "Telegram", "btn-sky")}
-          {btn("https://m.me/crushza", "Messenger")}
+          {btn("https://m.me/crushza", "Messenger")}{btn("https://zalo.me/84938964170", "Zalo") if vi else ""}
         </div>
       </div>
     </section>'''
@@ -353,11 +362,11 @@ def build(km):
     names = {"DbzSozB1yug": "From Coconut Farmer to Pro MMA Fight in 2 Months", **{v[0]: v[1] for g in VIDEOS for v in g[2] if v[0] in META}}
     vids = [(i, "BAM BAM: " + names[i], f"{names[i]}. BAM BAM, pro MMA fighter from Jungle Grind MMA in Ratanakiri, Cambodia.", *META[i]) for i in names]
     old = (PUB / "bam-bam.html").read_text()
-    data = json.loads(re.search(r'application/ld\+json">(.*?)</script>', old, re.S).group(1)) if not km else json.loads(EN["ld"])
+    data = json.loads(re.search(r'application/ld\+json">(.*?)</script>', old, re.S).group(1)) if lang == "en" else json.loads(EN["ld"])
     graph = [g for g in data["@graph"] if g["@type"] != "VideoObject"]
     for g in graph:
         if g["@type"] == "ProfilePage":
-            g.update({"@id": U + "#page", "url": U, "name": title, "description": desc, "inLanguage": "km" if km else "en", "dateModified": UPDATED, "primaryImageOfPage": f"{SITE}{IMG}weigh-in-hero-760.webp"})
+            g.update({"@id": U + "#page", "url": U, "name": title, "description": desc, "inLanguage": lang, "dateModified": UPDATED, "primaryImageOfPage": f"{SITE}{IMG}weigh-in-hero-760.webp"})
         if g["@type"] == "Person":
             g.update({"height": {"@type": "QuantitativeValue", "value": 164, "unitCode": "CMT"}, "award": "Takedown of the Night, Road to Vortex, 28 December 2026"})
             g["image"] = [f"{SITE}{IMG}weigh-in-hero-760.webp", f"{SITE}/img/bam-bam.webp"]
@@ -372,14 +381,14 @@ def build(km):
         if g["@type"] == "BreadcrumbList":
             g["itemListElement"][-1]["item"] = U
     graph = [g for g in graph if g["@type"] != "Article"]
-    if not km:
+    if lang == "en":
         graph.append({"@type": "Article", "@id": U + "#two-months", "headline": "BAM BAM: two months from the coconut farm to a pro MMA fight", "description": "How BAM BAM of Jungle Grind MMA trained for two months, fought three times in 18 days and won Takedown of the Night at Road to Vortex in Phnom Penh.",
                       "url": U + "#two-months", "image": f"{SITE}{IMG}og-result.jpg", "datePublished": "2026-12-29", "dateModified": UPDATED, "inLanguage": "en", "mainEntityOfPage": {"@id": U + "#page"},
                       "author": {"@type": "Organization", "name": "The Jungle Grind", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "The Jungle Grind", "url": SITE + "/"}, "about": {"@id": SITE + "/bam-bam#athlete"}})
     graph += [{"@type": "VideoObject", "name": n, "description": x, "thumbnailUrl": f"https://i.ytimg.com/vi/{i}/{'maxresdefault' if i in WIDE else 'oar2'}.jpg", "uploadDate": u, "duration": t, "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/watch?v={i}", "about": {"@id": SITE + "/bam-bam#athlete"}} for i, n, x, u, t in vids]
     data["@graph"] = graph
     ld = json.dumps(data, indent=1, ensure_ascii=False)
-    if not km:
+    if lang == "en":
         EN["ld"] = ld
 
     header = re.search(r'<header class="site">.*?</header>', home, re.S).group(0)
@@ -387,10 +396,10 @@ def build(km):
         for a, b in (("Fighters", "អ្នកប្រយុទ្ធ"), ("Videos", "វីដេអូ"), ("About Zac", "អំពី Zac"), ("Plan your trip", "រៀបចំដំណើរ"), ("Join The Grind", "ចូលរួម")):
             header = header.replace(f">{a}</a>", f">{b}</a>")
     header = header.replace('href="#', 'href="/#').replace(' aria-current="page"', "")
-    fonts = "family=Lilita+One&family=Nunito:wght@400;600;800" + ("&family=Kantumruy+Pro:wght@400;600;700&family=Koulen" if km else "")
+    fonts = "family=Lilita+One&family=Nunito:wght@400;600;800" + ("&family=Kantumruy+Pro:wght@400;600;700&family=Koulen" if km else "&family=Baloo+2:wght@800" if vi else "")
     page = f'''<!DOCTYPE html>
 <!-- Built by tools/build-bam-bam.py. Edit that file, not this one. -->
-<html lang="{'km' if km else 'en'}">
+<html lang="{lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -399,11 +408,12 @@ def build(km):
   <link rel="canonical" href="{U}">
   <link rel="alternate" hreflang="en" href="{SITE}/bam-bam">
   <link rel="alternate" hreflang="km" href="{SITE}/km/bam-bam">
+  <link rel="alternate" hreflang="vi" href="{SITE}/vi/bam-bam">
   <link rel="alternate" hreflang="x-default" href="{SITE}/bam-bam">
   <meta name="theme-color" content="#08251a">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="The Jungle Grind">
-  <meta property="og:locale" content="{'km_KH' if km else 'en_US'}">
+  <meta property="og:locale" content="{'km_KH' if km else 'vi_VN' if vi else 'en_US'}">
   <meta property="og:title" content="{L("BAM BAM: pro MMA fighter from Cambodia", "BAM BAM៖ អ្នកប្រយុទ្ធ MMA អាជីពកម្ពុជា")}">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:url" content="{U}">
@@ -450,7 +460,7 @@ def build(km):
 
 {weigh}
 
-{predict}
+{"" if vi else predict}
 
 {follow}
   </main>
@@ -463,12 +473,14 @@ def build(km):
 </body>
 </html>
 '''
-    out = PUB / ("km/bam-bam.html" if km else "bam-bam.html")
+    if missing:
+        raise SystemExit("No Vietnamese for:\n" + "\n".join(dict.fromkeys(missing)))
+    out = PUB / (here[1:] + ".html")
     out.parent.mkdir(exist_ok=True)
     out.write_text(page)
     print("built", out.relative_to(ROOT), len(page))
 
 
 EN = {}
-build(False)
-build(True)
+for lang in ("en", "km", "vi"):
+    build(lang)
