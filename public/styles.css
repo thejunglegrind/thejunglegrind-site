@@ -877,6 +877,30 @@ a:hover > .cover .play, a.cover:hover .play { transform: scale(1.14); background
 .yt-box::backdrop { background: rgba(3,12,8,.9); }
 .yt-frame { height: min(78dvh, 746px); aspect-ratio: 9 / 16; max-width: 100%; margin: 0 auto 14px; border-radius: 22px; overflow: hidden; background: #000; } .yt-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .yt-x { position: absolute; right: 0; top: -8px; z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--ink); color: #14100a; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+/* BAM BAM's page: the sheet for matchmakers, the full fight, the videos that play in place */
+.bb [hidden] { display: none !important; }
+.bb-sheet { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; margin-top: 26px; }
+.bb-facts { margin: 0; padding: 8px 24px; border-radius: 24px; background: var(--card); }
+.bb-facts > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 14px; padding: 12px 0; } .bb-facts > div + div { border-top: 1px solid var(--line); }
+.bb-facts dt { color: var(--muted); font-weight: 700; } .bb-facts dd { margin: 0; font-weight: 800; }
+.bb-gives { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.bb-gives li { padding: 20px 24px; border-radius: 24px; background: var(--card); } .bb-gives b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; color: var(--sun-2); margin-bottom: 6px; } .bb-gives p { margin: 0; font-size: 1.05rem; }
+.bb-note { margin: 16px 0 0; font-size: .95rem; } .bb-night .bb-note { text-align: center; color: #e6c9be; } .bb-night .bb-note a { color: var(--sun-2); }
+.bb-stage { position: relative; max-width: 960px; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #000; }
+.bb-stage button { width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; } .bb-stage img { width: 100%; height: 100%; object-fit: cover; } .bb-stage iframe { display: block; width: 100%; height: 100%; border: 0; } .bb-stage button:hover .play { transform: scale(1.14); background: var(--sun-2); }
+.bb-times { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 0; padding: 0; }
+.bb-times button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: rgba(255,250,240,.12); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; } .bb-times button:hover { background: var(--sun-2); color: #2a1300; } .bb-times b { margin-right: 4px; font-variant-numeric: tabular-nums; }
+.bb-part { margin: 44px 0 0; } .bb-part b { font-weight: 400; color: var(--sun-2); margin-left: .3em; } .bb-part + .bb-bouts, .bb-part + .shorts { margin-top: 18px; }
+.bb-wall { grid-auto-flow: dense; align-items: start; } .bb-wall .is-wide { grid-column: span 2; } .bb-wall .is-wide img { aspect-ratio: 16 / 9; }
+.bb-film { max-width: 860px; margin: 28px auto 0; } .bb-film img { aspect-ratio: 16 / 9; } .bb-film .meta { padding: 14px 20px 18px; } .bb-film strong { font-size: 1.15rem; }
+.is-playing { position: relative; } .is-playing:hover { transform: none; } .is-playing .cover { aspect-ratio: 9 / 16; background: #000; } .is-playing.is-wide .cover, .is-playing.bb-film .cover { aspect-ratio: 16 / 9; }
+.is-playing :is(iframe, video) { display: block; width: 100%; height: 100%; border: 0; } .bb-wall .is-playing { grid-column: span 2; grid-row: span 2; } .bb-wall .is-playing.is-wide { grid-column: span 3; }
+.bb-x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,250,240,.94); color: #14100a; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.is-playing .meta { padding-right: 60px; } .is-playing .bb-x { top: auto; bottom: 8px; }
+.bb-book { text-align: center; background: radial-gradient(60% 90% at 50% 40%, #8d1408, transparent 70%), linear-gradient(180deg, #1a0504, #0c0303); } .bb-book p { max-width: 56ch; margin: 0 auto 24px; font-size: 1.15rem; font-weight: 700; }
+.bb-weigh.is-photos { grid-template-columns: 1fr 1fr; max-width: 760px; }
+@media (max-width: 859px) { .bb-sheet { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .bb-wall { gap: 12px; grid-template-columns: 1fr 1fr; } .bb-wall.is-small { gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .bb-wall.is-small .meta { padding: 8px 8px 10px; } .bb-wall.is-small strong { font-size: .8rem; } .bb-wall.is-small .play { transform: scale(.7); } .bb-wall .is-wide, .bb-wall .is-playing { grid-column: 1 / -1 !important; } .bb-facts > div { grid-template-columns: 7em minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .play, .short-card, .bb-links a { transition: none; } }
 
 /* Khmer pages: Koulen for headings, Kantumruy Pro for text. Khmer needs taller lines and no outline or letter-spacing. */
