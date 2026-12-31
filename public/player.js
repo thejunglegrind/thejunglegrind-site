@@ -1,6 +1,6 @@
 // Plays a YouTube Short in a window on the page: any link with data-yt="VIDEO_ID". Without JavaScript the link opens YouTube.
 // Inside [data-inline] (BAM BAM's page) it plays where the card is, with no window: one video at a time, and the photo comes back when it ends. data-src is a video file of ours.
-// .bb-stage is Facebook's own player for the full fight; its [data-t] buttons start it at that second.
+// .bb-stage is the official livestream of the full fight (data-live, a YouTube id); its [data-t] buttons start it at that second.
 // Also runs the countdown (.bb-count with data-at and data-w).
 (function () {
   var box, cur = null, shy = matchMedia('(hover: none)').matches;
@@ -9,6 +9,13 @@
   function make(tag, cls, title) { var x = document.createElement(tag); if (cls) x.className = cls; if (title) x.title = title; return x; }
   function frame(src, title) {
     var f = make('iframe', '', title); f.src = src; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f;
+  }
+  function nudge() {                                                            // some phones ignore autoplay in a frame: ask again, then start without sound
+    cur.timer = setInterval(function () {
+      var c = cur; if (!c || c.state === 1 || c.state === 3 || ++c.n > 12) return c && clearInterval(c.timer);
+      c.m.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+      if (c.state !== null) { if (shy && c.n > 5) tell(c.m, 'mute'); tell(c.m, 'playVideo'); }
+    }, 400);
   }
   function here(a) {
     stop();
@@ -20,11 +27,7 @@
     pic.append(m); host.append(pic, a.querySelector('.meta').cloneNode(true), x); a.after(host); a.hidden = true;
     cur = { card: a, host: host, m: m, n: 0, state: null };
     if (m.play) { var p = m.play(); if (p) p.catch(function () {}); }
-    else cur.timer = setInterval(function () {                                  // some phones ignore autoplay in a frame: ask again, then start without sound
-      var c = cur; if (!c || c.state === 1 || c.state === 3 || ++c.n > 12) return c && clearInterval(c.timer);
-      c.m.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
-      if (c.state !== null) { if (shy && c.n > 5) tell(c.m, 'mute'); tell(c.m, 'playVideo'); }
-    }, 400);
+    else nudge();
     host.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   addEventListener('message', function (e) {
@@ -39,8 +42,8 @@
     wrap.addEventListener('click', function (e) {
       var k = e.target.closest('[data-t]'); if (!k || k === g) return;
       stop();
-      var w = Math.min(1280, Math.round(g.clientWidth)), f = frame('https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(g.dataset.fb) + '&show_text=false&autoplay=true&width=' + w + '&height=' + Math.round(w * 9 / 16) + '&t=' + k.dataset.t, g.dataset.title);
-      g.querySelectorAll('iframe').forEach(function (o) { o.remove(); }); b.hidden = true; g.append(f);
+      var f = frame('https://www.youtube-nocookie.com/embed/' + g.dataset.live + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + k.dataset.t, g.dataset.title);
+      b.hidden = true; g.append(f); cur = { card: b, host: f, m: f, n: 0, state: null }; nudge();
       if (k !== b) g.scrollIntoView({ block: 'center' });
     });
   });
@@ -49,8 +52,7 @@
     var a = e.target.closest && e.target.closest('a[data-yt], a[data-src]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (a.closest('[data-inline]')) {
-      e.preventDefault(); document.querySelectorAll('.bb-stage iframe').forEach(function (o) { o.parentNode.querySelector('button').hidden = false; o.remove(); });
-      return here(a);
+      e.preventDefault(); return here(a);
     }
     if (!window.HTMLDialogElement) return;
     e.preventDefault();
