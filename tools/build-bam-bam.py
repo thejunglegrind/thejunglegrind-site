@@ -23,7 +23,7 @@ YT = "https://www.youtube.com/@TheJungleGrindWithZac"
 ZYT = "https://www.youtube.com/@zac_crush"
 IMG = "/img/bam-bam/"
 UPDATED = "2026-12-31"
-LIVE = "https://www.facebook.com/vortexpromma/videos/1797427822102602"      # Road to Vortex's own livestream: embedded, never copied
+LIVE = "xRyDJPANL5w"      # BTV's own livestream on its YouTube channel, Kun Khmer on Bayon TV: embedded, never copied. Road to Vortex's Facebook copy (1797427822102602) can't be embedded, and its times are 13 to 17 seconds earlier
 ZV = "https://zaccrush.com/assets/video/"
 home = (PUB / "index.html").read_text()
 SPRITE = re.search(r"<svg width=\"0\".*?</svg>", home, re.S).group(0)
@@ -146,7 +146,7 @@ def build(km):
 
     # ------------------------------------------------------------------ the next fight + the game
     nl = "\n"
-    moments = [("1:27:53", L("Walkout", "ដើរចូលសង្វៀន")), ("1:34:41", L("Round 1", "ទឹកទី ១")), ("1:36:33", L("Lift and takedown", "លើក និងបោកទម្លាក់")), ("1:41:56", L("Round 2", "ទឹកទី ២")), ("1:49:06", L("Round 3", "ទឹកទី ៣")), ("1:49:21", L("Overhand right, knockdown", "កណ្តាប់ដៃស្តាំ ដៃគូដួល")), ("1:57:12", L("Decision", "លទ្ធផល"))]
+    moments = [("1:28:05", L("Walkout", "ដើរចូលសង្វៀន")), ("1:34:54", L("Round 1", "ទឹកទី ១")), ("1:36:50", L("Lift and takedown", "លើក និងបោកទម្លាក់")), ("1:42:09", L("Round 2", "ទឹកទី ២")), ("1:49:19", L("Round 3", "ទឹកទី ៣")), ("1:49:36", L("Overhand right, knockdown", "កណ្តាប់ដៃស្តាំ ដៃគូដួល")), ("1:57:25", L("Decision", "លទ្ធផល"))]
     fight = f'''    <section id="full-fight" class="bb-night">
       <div class="wrap">
         <div class="bb-vs">
@@ -159,13 +159,13 @@ def build(km):
           </div>
           <div class="bb-corner b"><img src="{IMG}cut-varantak.webp" width="246" height="420" alt=""><strong>Varantak Chanreach</strong><span>Cambodian Top Team</span></div>
         </div>
-        <div class="bb-stage" data-fb="{LIVE}" data-t="5273" data-title="{L("BAM BAM vs Varantak Chanreach, the full fight", "BAM BAM ទល់នឹង Varantak Chanreach ការប្រកួតពេញ")}">
-          <button type="button" class="cover" data-t="5273" aria-label="{L("Play the full fight", "ចាក់ការប្រកួតពេញ")}"><img src="{IMG}fight-stage.webp" width="1120" height="630" loading="lazy" alt="{L("BAM BAM and Varantak Chanreach face to face at the Road to Vortex weigh-in", "BAM BAM និង Varantak Chanreach ប្រឈមមុខគ្នា")}"><i class="play" aria-hidden="true"></i></button>
+        <div class="bb-stage" data-live="{LIVE}" data-t="5285" data-title="{L("BAM BAM vs Varantak Chanreach, the full fight", "BAM BAM ទល់នឹង Varantak Chanreach ការប្រកួតពេញ")}">
+          <button type="button" class="cover" data-t="5285" aria-label="{L("Play the full fight", "ចាក់ការប្រកួតពេញ")}"><img src="{IMG}fight-stage.webp" width="1120" height="630" loading="lazy" alt="{L("BAM BAM and Varantak Chanreach face to face at the Road to Vortex weigh-in", "BAM BAM និង Varantak Chanreach ប្រឈមមុខគ្នា")}"><i class="play" aria-hidden="true"></i></button>
         </div>
         <ul class="bb-times" aria-label="{L("Jump to a moment", "ទៅកាន់ពេលសំខាន់")}">
 {nl.join(f'          <li><button type="button" data-t="{sum(int(x) * m for x, m in zip(c.split(":"), (3600, 60, 1)))}"><b>{c}</b> {e(w)}</button></li>' for c, w in moments)}
         </ul>
-        <p class="bb-note">{L("Road to Vortex’s own livestream on Facebook. If it starts at the beginning, go to the time shown, or", "ការផ្សាយផ្ទាល់ផ្លូវការរបស់ Road to Vortex នៅ Facebook។ បើវាចាប់ផ្តើមពីដើម សូមទៅកាន់ម៉ោងដែលបានបង្ហាញ ឬ")} <a href="{LIVE}" target="_blank" rel="noopener">{L("open it on Facebook", "បើកនៅ Facebook")}</a>.</p>
+        <p class="bb-note">{L("The official livestream, from Bayon TV’s channel. You can also", "ការផ្សាយផ្ទាល់ផ្លូវការ ពីឆានែលរបស់ Bayon TV។ អ្នកក៏អាច")} <a href="https://www.youtube.com/watch?v={LIVE}&amp;t=5285s" target="_blank" rel="noopener">{L("open it on YouTube", "បើកវានៅ YouTube")}</a>.</p>
       </div>
     </section>'''
 
