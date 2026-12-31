@@ -744,6 +744,9 @@ footer.site .wrap { display: grid; gap: 28px; }
 .next-comps { margin-top: 34px; }
 .comp.is-tbc .comp-dow { text-align: center; line-height: 1.3; }
 @media (min-width: 600px) { .comp.is-tbc .comp-date strong { font-size: 2.4rem; } }
+/* A date over two days, like 13–14: small enough to stay on one line. */
+.comp.is-two .comp-date strong { white-space: nowrap; }
+@media (min-width: 600px) { .comp.is-two .comp-date strong { font-size: 2.8rem; } }
 .next-comps ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 600px) { .next-comps ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 999px) { .next-comps li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
