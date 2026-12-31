@@ -8,7 +8,7 @@ Both come from this one file, so they always match. Edit here, then run from the
 L("English", "Khmer") holds every line. The Khmer was written by Claude (Dec 27, 2026): have a native speaker read it.
 After a fight: change the stats in the hero, its line in `bouts`, the "Last fight" block, and PREDICT.result in src/worker.js. Results only when Zac says.
 Dec 31, 2026 (Zac: "it should be enough for a promoter to accept him as a fighter"): the page opens with what a matchmaker needs, then the full fight, the record, every video, and how to book him.
-- Age and height are from Road to Vortex's tale of the tape. Never give the opponent's age. Stance, reach, walk-around weight and passport aren't known yet: ask Zac, don't guess.
+- Age: 30, from Zac (Dec 31, 2026). Road to Vortex's tale of the tape said 22, so don't take it from there again. Height is from that tape. Never give the opponent's age. Stance, reach, walk-around weight and passport aren't known yet: ask Zac, don't guess.
 - The record has three parts: pro MMA, grappling, and the island fight (not a sanctioned bout). The two matches of November 2026 are from Zac's own video, KHcWo-VqapA.
 - Videos: VIDEOS below. Public ones only, played in place. Left out: the four with BTV's pictures of the fight (I0idNpqHFyw, sqNXOmwCeSI, TCu3tv2qCzM, CwUiVuBkLT8), until BTV or Hun Chanreach says yes.
 Pictures of the man beside BAM BAM are fine; he isn't named, because Zac hasn't said who he is.
@@ -105,7 +105,7 @@ def build(lang):
         return f'<{tag} class="two-line"><span class="bubble">{e(a)}</span><br><span class="sun-text">{e(b)}</span></{tag}>'
 
     title = L("BAM BAM, Pro MMA Fighter: Record, Full Fight & Booking | Jungle Grind MMA", "BAM BAM៖ ប្រវត្តិប្រកួត លទ្ធផលប្រកួត MMA អាជីពលើកដំបូង និងវីដេអូ")
-    desc = L("BAM BAM, pro MMA fighter from Ratanakiri, Cambodia. 22 years old, 164 cm, 53 kg. Full record, his full pro debut, his videos, and how to book him for a fight.",
+    desc = L("BAM BAM, pro MMA fighter from Ratanakiri, Cambodia. 30 years old, 164 cm, 53 kg. Full record, his full pro debut, his videos, and how to book him for a fight.",
              "BAM BAM កសិករដូងពីខេត្តរតនគិរី ប្រកួត MMA អាជីពលើកដំបូងគ្រប់ ៣ ទឹក ថ្ងៃទី ២៨ ធ្នូ ២០២៦ ចាញ់ពិន្ទុ ហើយឈ្នះរង្វាន់ Takedown of the Night។ មើលប្រវត្តិប្រកួត រឿង និងវីដេអូរបស់គាត់។")
 
     # ------------------------------------------------------------------ hero
@@ -118,7 +118,7 @@ def build(lang):
           <p class="muted">{L("Pro MMA fighter from Ratanakiri, Cambodia. He went all three rounds in his debut and won Takedown of the Night.", "អ្នកប្រយុទ្ធ MMA អាជីពមកពីខេត្តរតនគិរី កម្ពុជា។ គាត់ប្រកួតគ្រប់ ៣ ទឹកក្នុងការប្រកួតអាជីពលើកដំបូង ហើយឈ្នះរង្វាន់ Takedown of the Night។")}</p>
           <ul class="bb-stats">
             <li><b>0-1</b><span>{L("Pro MMA", "MMA អាជីព")}</span></li>
-            <li><b>22</b><span>{L("Years old", "អាយុ (ឆ្នាំ)")}</span></li>
+            <li><b>30</b><span>{L("Years old", "អាយុ (ឆ្នាំ)")}</span></li>
             <li><b>164<small>{L("cm", "ស.ម")}</small></b><span>{L("Height", "កម្ពស់")}</span></li>
             <li><b>53<small>{L("kg", "គីឡូ")}</small></b><span>{L("Last fight", "ការប្រកួតចុងក្រោយ")}</span></li>
           </ul>
@@ -133,7 +133,7 @@ def build(lang):
 
     # ------------------------------------------------------------------ the sheet a matchmaker reads first
     facts = [(L("Ring name", "ឈ្មោះក្នុងសង្វៀន"), L("BAM BAM", "BAM BAM (បាម បាម)")), (L("Name", "ឈ្មោះ"), L("Dar", "ដារ")),
-             (L("From", "មកពី"), L("Banlung, Ratanakiri, Cambodia (Tampuon)", "បានលុង ខេត្តរតនគិរី កម្ពុជា (ជនជាតិទំពួន)")), (L("Age", "អាយុ"), L("22", "២២ ឆ្នាំ")), (L("Height", "កម្ពស់"), L("164 cm", "១៦៤ ស.ម")),
+             (L("From", "មកពី"), L("Banlung, Ratanakiri, Cambodia (Tampuon)", "បានលុង ខេត្តរតនគិរី កម្ពុជា (ជនជាតិទំពួន)")), (L("Age", "អាយុ"), L("30", "៣០ ឆ្នាំ")), (L("Height", "កម្ពស់"), L("164 cm", "១៦៤ ស.ម")),
              (L("Weight", "ទម្ងន់"), L("MMA debut at 53 kg catchweight. Grappled in a -66 kg match.", "MMA លើកដំបូងនៅ ៥៣ គីឡូ (catchweight)។ ចំបាប់ No-gi នៅ -៦៦ គីឡូ។")),
              (L("Style", "ស្ទីល"), L("Wrestling and no-gi grappling, with a heavy right hand", "ចំបាប់ និង No-gi រួមនឹងកណ្តាប់ដៃស្តាំធ្ងន់")), (L("Pro MMA", "MMA អាជីព"), L("0-1", "ឈ្នះ ០ ចាញ់ ១")),
              (L("Training since", "ហ្វឹកហាត់តាំងពី"), L("November 2026", "ខែវិច្ឆិកា ២០២៦")), (L("Gym", "ក្លឹប"), "Jungle Grind MMA, " + L("Banlung", "បានលុង")), (L("Coach", "គ្រូ"), "Zac Crush"), (L("Sponsor", "អ្នកឧបត្ថម្ភ"), "BAM Media")]
@@ -149,7 +149,7 @@ def build(lang):
           <dl class="bb-facts">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in facts)}</dl>
           <ul class="bb-gives">{"".join(f"<li><b>{e(a)}</b><p>{e(b)}</p></li>" for a, b in gives)}</ul>
         </div>
-        <p class="bb-note muted">{L("Age and height as shown on Road to Vortex’s tale of the tape, 28 December 2026.", "អាយុ និងកម្ពស់ តាមតារាងផ្លូវការរបស់ Road to Vortex ថ្ងៃទី ២៨ ធ្នូ ២០២៦។")}</p>
+        <p class="bb-note muted">{L("Height as shown on Road to Vortex’s tale of the tape, 28 December 2026.", "កម្ពស់ តាមតារាងផ្លូវការរបស់ Road to Vortex ថ្ងៃទី ២៨ ធ្នូ ២០២៦។")}</p>
       </div>
     </section>'''
 

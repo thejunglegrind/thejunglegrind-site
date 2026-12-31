@@ -3,7 +3,7 @@ The build stops when an English line has no Vietnamese one, so change both toget
 VI = {
     # head
     "BAM BAM, Pro MMA Fighter: Record, Full Fight & Booking | Jungle Grind MMA": "BAM BAM, võ sĩ MMA chuyên nghiệp Campuchia: thành tích và trọn trận đấu",
-    "BAM BAM, pro MMA fighter from Ratanakiri, Cambodia. 22 years old, 164 cm, 53 kg. Full record, his full pro debut, his videos, and how to book him for a fight.": "BAM BAM, võ sĩ MMA chuyên nghiệp đến từ Ratanakiri, Campuchia. 22 tuổi, cao 164 cm, 53 kg. Thành tích, trọn trận ra mắt, video và cách mời anh thi đấu.",
+    "BAM BAM, pro MMA fighter from Ratanakiri, Cambodia. 30 years old, 164 cm, 53 kg. Full record, his full pro debut, his videos, and how to book him for a fight.": "BAM BAM, võ sĩ MMA chuyên nghiệp đến từ Ratanakiri, Campuchia. 30 tuổi, cao 164 cm, 53 kg. Thành tích, trọn trận ra mắt, video và cách mời anh thi đấu.",
     "BAM BAM: pro MMA fighter from Cambodia": "BAM BAM: võ sĩ MMA chuyên nghiệp Campuchia",
     # hero
     "Fighter #1 · Jungle Grind MMA": "Võ sĩ số 1 · Jungle Grind MMA", "Meet": "Đây là",
@@ -12,7 +12,7 @@ VI = {
     "Watch the full fight": "Xem trọn trận đấu", "Book BAM BAM": "Mời BAM BAM thi đấu",
     "BAM BAM at the Road to Vortex weigh-in in a red headband and white beads, with a crossbow across his shoulders": "BAM BAM tại buổi cân ký Road to Vortex, quấn khăn đỏ, đeo chuỗi hạt trắng, vác nỏ trên vai",
     # fighter sheet
-    "Ring name": "Tên thi đấu", "BAM BAM": "BAM BAM", "Name": "Tên", "Dar": "Dar", "From": "Quê quán", "Banlung, Ratanakiri, Cambodia (Tampuon)": "Banlung, Ratanakiri, Campuchia (người Tampuon)", "Age": "Tuổi", "22": "22", "164 cm": "164 cm",
+    "Ring name": "Tên thi đấu", "BAM BAM": "BAM BAM", "Name": "Tên", "Dar": "Dar", "From": "Quê quán", "Banlung, Ratanakiri, Cambodia (Tampuon)": "Banlung, Ratanakiri, Campuchia (người Tampuon)", "Age": "Tuổi", "30": "30", "164 cm": "164 cm",
     "Weight": "Hạng cân", "MMA debut at 53 kg catchweight. Grappled in a -66 kg match.": "Trận MMA ra mắt ở mức cân thỏa thuận 53 kg. Từng đấu grappling ở hạng -66 kg.",
     "Style": "Lối đánh", "Wrestling and no-gi grappling, with a heavy right hand": "Vật và grappling no-gi, cùng tay phải nặng đòn", "0-1": "0 thắng, 1 thua",
     "Training since": "Tập luyện từ", "November 2026": "Tháng 11 năm 2026", "Gym": "Phòng tập", "Banlung": "Banlung", "Coach": "Huấn luyện viên", "Sponsor": "Nhà tài trợ",
@@ -21,7 +21,7 @@ VI = {
     "Cardio": "Thể lực", "Three full rounds in his first pro fight. In camp he swam 800 m across a lake and 800 m back.": "Đấu đủ ba hiệp trong trận chuyên nghiệp đầu tiên. Khi tập luyện, anh bơi 800 m qua hồ rồi 800 m trở về.",
     "A walkout": "Màn ra sân", "Tampuon dress, a red headband and a crossbow. BAM Media in Cambodia films his road.": "Trang phục Tampuon, khăn đỏ và chiếc nỏ. BAM Media tại Campuchia ghi hình hành trình của anh.",
     "For matchmakers": "Dành cho nhà tổ chức", "Fighter": "Hồ sơ", "sheet.": "võ sĩ.",
-    "Age and height as shown on Road to Vortex’s tale of the tape, 28 December 2026.": "Tuổi và chiều cao theo bảng thông số chính thức của Road to Vortex, ngày 28 tháng 12 năm 2026.",
+    "Height as shown on Road to Vortex’s tale of the tape, 28 December 2026.": "Chiều cao theo bảng thông số chính thức của Road to Vortex, ngày 28 tháng 12 năm 2026.",
     # the fight
     "Walkout": "Ra sân", "Round 1": "Hiệp 1", "Lift and takedown": "Nhấc bổng và quật ngã", "Round 2": "Hiệp 2", "Round 3": "Hiệp 3", "Overhand right, knockdown": "Overhand tay phải, đối thủ ngã", "Decision": "Kết quả",
     "Jungle Grind MMA, Banlung": "Jungle Grind MMA, Banlung", "Monday, 28 December 2026": "Thứ Hai, ngày 28 tháng 12 năm 2026", "Phnom Penh": "Phnom Penh",
